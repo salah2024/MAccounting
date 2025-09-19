@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.StoreHouseReceipt.Commands.InsertStoreHouseReceiptPayingTypeMixedDocsMedia;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Commands.InsertStoreHouseReceiptPayingTypeMixedDocsMedia;
+
+
+
+public interface IInsertStoreHouseReceiptPayingTypeMixedDocsMediaService
+{
+    ResultDto InsertStoreHouseRecieptPayingTypeMixedDocsMedia(NewStoreHouseRecieptPayingTypeMixedDocsMediaFrm request);
+}

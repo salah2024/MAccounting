@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.ProductSection.PropertySubProperty.Commands.DeleteAllPropertySubPropertyWithPropertyId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.PropertySubProperty.Commands.DeleteAllPropertySubPropertyWithPropertyId;
+
+
+
+public interface IDeleteAllPropertySubPropertyWithPropertyIdService
+{
+    ResultDto DeleteAllPropertySubPropertyWithPropertyId(RequestDeleteAllPropertySubPropertyWithPropertyIdDto request);
+}

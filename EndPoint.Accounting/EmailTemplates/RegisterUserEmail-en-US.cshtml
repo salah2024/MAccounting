@@ -1,0 +1,40 @@
+﻿@model Accounting.Application.Dtos.RegisterUserEmailDto
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Activation</title>
+</head>
+<body style="font-family: Tahoma, Arial, sans-serif; direction: ltr; text-align: left; background-color: #f4f4f4; padding: 20px;">
+
+    <table style="width:100%; background: #fff; border-radius: 10px; border: 2px solid #007bff; padding: 20px;">
+        <tr>
+            <td>
+                <h2 style="color: #333;">Hello @Model.FullName</h2>
+                <p style="color: #555; font-size: 16px;">
+                    Thank you for choosing us.
+                </p>
+                <p style="color: #555; font-size: 16px;">
+                    Password in the system:
+                    @Model.Password
+                </p>
+                <p style="color: #555; font-size: 16px;">
+                    Please click the button below to activate your account:
+                </p>
+                <div style="text-align: center; margin: 20px 0;">
+                    <a href="@Model.ActivationLink"
+                       style="background: #007bff; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 5px; font-size: 16px; display: inline-block;">
+                        Activate Account
+                    </a>
+                </div>
+                <p style="text-align: center; color: #888; font-size: 14px;">
+                    If this request was not made by you, you can safely ignore this email.
+                </p>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

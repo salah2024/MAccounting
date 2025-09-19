@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.BankAndChequeSection.ChequePaper.Queries.GetAllChequePaperWithChequeBookId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.BankAndChequeSection.ChequePaper.Queries.GetAllChequePaperWithChequeBookId;
+
+public interface IGetAllChequePaperWithChequeBookIdService
+{
+    ResultDto<List<ResultGetAllChequePaperWithChequeBookIdDto>> GetAllChequePaperWithChequeBookId (RequestGetAllChequePaperWithChequeBookIdDtto request);
+}

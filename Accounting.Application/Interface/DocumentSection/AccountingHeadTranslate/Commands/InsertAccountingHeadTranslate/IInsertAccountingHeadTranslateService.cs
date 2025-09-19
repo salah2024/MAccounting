@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Services.AccountingHeadSection.AccountingHeadTranslate.Commands.InsertAccountingHeadTranslate;
+using Accounting.Application.Services.AccountingHeadSection.AccountingHeadTranslate.Forms;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.AccountingHeadSection.AccountingHeadTranslate.Commands.InsertAccountingHeadTranslate;
+
+public interface IInsertAccountingHeadTranslateService
+{
+    ResultDto<ResultInsertAccountingHeadTranslateDto> InsertAccountingHeadTranslate(NewAccountingHeadTranslateFrm reqFrm);
+}

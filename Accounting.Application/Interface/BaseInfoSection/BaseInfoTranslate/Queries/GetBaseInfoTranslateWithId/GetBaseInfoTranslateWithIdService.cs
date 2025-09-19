@@ -1,0 +1,9 @@
+﻿using Accounting.Common.Dto;
+using Accounting.Application.Services.BaseInfoSection.BaseInfoTranslate.Queries.GetBaseInfoTranslateWithId;
+
+namespace Accounting.Application.Interface.BaseInfoSection.BaseInfoTranslate.Queries.GetBaseInfoTranslateWithId;
+
+public interface IGetBaseInfoTranslateWithIdService
+{
+    ResultDto<ResultGetBaseInfoTranslateWithIdDto> GetBaseInfoTranslateWithId(RequestGetBaseInfoTranslateWithIdDto Request);
+}

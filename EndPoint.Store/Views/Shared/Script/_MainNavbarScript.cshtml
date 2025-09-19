@@ -1,0 +1,48 @@
+﻿<script>
+var app=new Vue({
+    el:'#app',
+    data:{
+        AllMenus:'',
+    },
+    created:function(){
+        axios.get('/Menu/GetAllMenu')
+        .then(function(response){
+            debugger;
+            app.AllMenus=response.data.data;
+            console.log(app.AllMenus);
+            //str='';
+            //        for (i = 0; i <= AllMenus.length-1;i++) {
+            //        if (AllMenus[i].parentId == null) {
+            //        str += `<div class="droopmenu-tabsection droopmenu-tab-active" id="droopmenutab10">
+            //                                                <a class="droopmenu-tabheader" href="#">کالای دیجیتال</a>
+            //                                                <div class="droopmenu-tabcontent">
+            //                                                    <div class="droopmenu-row">`;
+            //        for (j = 0; j <= AllMenus.length-1; j++)
+            //        {
+            //         str+=`<ul class="droopmenu-col droopmenu-col4">`;
+            //           if (AllMenus[i].id == AllMenus[j].parentId)
+            //           {
+            //                str += `<li><h4>` + AllMenus[j].name + `</h4></li>`
+            //                for(k=0;k<=AllMenus.length-1;k++)
+            //                {
+            //                   if (AllMenus[j].id == AllMenus[k].parentId)
+            //                   {
+            //                       str += `<li><a href="./products.html">` + AllMenus[k].name + `</a></li>`;
+            //                   }
+            //                }
+            //           }
+            //        str+=`</ul>`;
+            //        }
+            //    }
+            //}
+            debugger;
+        })
+        .catch(function(error){
+
+        })
+    },
+    methods:{
+
+    }
+    });
+</script>

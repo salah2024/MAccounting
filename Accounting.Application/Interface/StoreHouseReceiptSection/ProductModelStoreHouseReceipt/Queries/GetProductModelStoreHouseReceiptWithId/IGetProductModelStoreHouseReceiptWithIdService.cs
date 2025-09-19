@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetProductModelStoreHouseReceiptWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetProductModelStoreHouseReceiptWithId;
+
+
+
+public interface IGetProductModelStoreHouseReceiptWithIdService
+{
+    ResultDto<ResultProductModelStoreHouseReceiptWithIdDto> GetProductModelStoreHouseReceiptWithId(RequestProductModelStoreHouseReceiptWithIdDto Request);
+}

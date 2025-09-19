@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Commands.InsertNewProductModelStoreHouseReceipt;
+using Accounting.Application.Services.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Forms;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Commands.InsertNewProductModelStoreHouseReceipt;
+
+
+
+public interface IInsertNewProductModelStoreHouseReceiptService
+{
+    Task<ResultDto<ResultInsertNewProductModelStoreHouseReceiptDto>> InsertNewProductModelStoreHouseReceipt(InsertNewProductModelStoreHouseReceiptFrm reqFrm);
+}

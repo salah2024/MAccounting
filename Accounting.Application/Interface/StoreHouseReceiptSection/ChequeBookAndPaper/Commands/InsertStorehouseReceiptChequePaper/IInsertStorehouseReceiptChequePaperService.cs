@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ChequeBookAndPaper.Commands.InsertStorehouseReceiptChequePaper;
+using Accounting.Application.Services.StoreHouseReceiptSection.ChequeBookAndPaper.Forms;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ChequeBookAndPaper.Commands.InsertStorehouseReceiptChequePaper;
+
+
+
+public interface IInsertStorehouseReceiptChequePaperService
+{
+    ResultDto<ResultInsertStorehouseReceiptChequePaperDto> InsertStorehouseReceiptChequePaper(InsertStorehouseReceiptChequePaperFrm request);
+}

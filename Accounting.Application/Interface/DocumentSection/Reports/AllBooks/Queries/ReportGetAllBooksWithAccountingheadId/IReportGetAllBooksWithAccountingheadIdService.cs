@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.DocumentSection.Reports.AllBooks.Queries.ReportGetAllBooksWithAccountingheadId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.Reports.AllBooks.Queries.ReportGetAllBooksWithAccountingheadId;
+
+public interface IReportGetAllBooksWithAccountingheadIdService
+{
+    ResultDto<List<ReportAllBooksWithAccountingheadIdDto>> ReportGetAllBooksWithAccountingheadId(RequestReportAllBooksWithAccountingheadIdDto Request);
+}

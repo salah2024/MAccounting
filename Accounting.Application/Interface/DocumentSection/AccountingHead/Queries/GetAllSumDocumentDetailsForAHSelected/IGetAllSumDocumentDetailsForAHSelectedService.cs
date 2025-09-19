@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.DocumentSection.AccountingHead.Queries.GetAllSumDocumentDetailsForAHSelected;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAllSumDocumentDetailsForAHSelected;
+
+public interface IGetAllSumDocumentDetailsForAHSelectedService
+{
+    ResultDto<ResultGetAllSumDocumentDetailsForAHSelectedDto> GetAllSumDocumentDetailsForAHSelected(RequestGetAllSumDocumentDetailsForAHSelectedDto request);
+}

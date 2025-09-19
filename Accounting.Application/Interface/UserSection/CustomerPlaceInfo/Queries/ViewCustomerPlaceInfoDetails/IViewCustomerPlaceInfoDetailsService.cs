@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.UserSection.CustomerPlaceInfo.Queries.ViewCustomerPlaceInfoDetails;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.UserSection.CustomerPlaceInfo.Queries.ViewCustomerPlaceInfoDetails;
+
+public interface IViewCustomerPlaceInfoDetailsService
+{
+    ResultDto<ResultCustomerPlaceInfoForDetailsDto> ViewCustomerPlaceInfoDetails(RequestCustomerPlaceInfoForDetailsDto Request);
+}

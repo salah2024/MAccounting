@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.SellFactorSection.SellFactor.Queries.GetAllPayingTypeMixedForInsertSellFactor;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.SellFactorSection.SellFactor.Queries.GetAllPayingTypeMixedForInsertSellFactor;
+
+
+
+public interface IGetAllPayingTypeMixedForInsertSellFactorService
+{
+    ResultDto<List<ResultGetAllPayingTypeMixedForInsertSellFactorDto>> GetAllPayingTypeMixedForInsertSellFactor(string LangId);
+}

@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Forms;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Commands.UpdateProductModelStoreHouseReceipt;
+
+
+
+public interface IUpdateProductModelStoreHouseReceiptService
+{
+    Task<ResultDto> UpdateProductModelStoreHouseReceipt(UpdateProductModelStoreHouseReceiptFrm request);
+}

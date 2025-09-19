@@ -1,0 +1,58 @@
+﻿using Accounting.Application.Interface.DocumentSection.AccountingHead.Commands.DeleteAccountingHead;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Commands.InsertNewAccountingHead;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Commands.UpdateAccountingHead;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Commands.UpdateAccountingHeadParent;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAccountingHeadForDetails;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAccountingHeadRequiredDetailedFields;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAccountingHeadWithId;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAllAccountingHead;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAllCostCenterForAccountingHead;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAllCostCenterGroupForAccountingHead;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAllCostCenterGroupSelectedForAccountingHead;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAllCostCenterSelectedForAccountingHead;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAllNatureForAccountingHead;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAllSumDocumentDetailsForAHSelected;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAllSumDocumentDetailsWithDateForAHSelected;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAllUserGroupForAccountingHead;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAllUserGroupSelectedForAccountingHead;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetGenerateCodeForAccountingHeadInsert;
+using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetInfoFromParentForDefaultDataForAccountingHeadInsert;
+using Accounting.Application.Interface.DocumentSection.AccountingHeadCostCenter.Commands.DeleteAccountingHeadCostCenter;
+using Accounting.Application.Interface.DocumentSection.AccountingHeadCostCenter.Commands.InsertNewAccountingHeadCostCenter;
+using Accounting.Application.Interface.DocumentSection.AccountingHeadCostCenter.Commands.UpdateAccountingHeadCostCenter;
+using Accounting.Application.Interface.DocumentSection.AccountingHeadCostCenter.Queries.GetAccountingHeadCostCenterForDetails;
+using Accounting.Application.Interface.DocumentSection.AccountingHeadCostCenter.Queries.GetAccountingHeadCostCenterForUpdate;
+using Accounting.Application.Interface.DocumentSection.AccountingHeadCostCenter.Queries.GetAccountingHeadCostCenterWithId;
+using Accounting.Application.Interface.DocumentSection.AccountingHeadCostCenter.Queries.GetAllAccountingHeadCostCenter;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.AccountingHead;
+
+public interface IAccountingHeadFacad
+{
+    IInsertNewAccountingHeadService insertNewAccountingHeadService { get; }
+    IUpdateAccountingHeadService updateAccountingHeadService { get; }
+    IDeleteAccountingHeadService deleteAccountingHeadService { get; }
+    IUpdateAccountingHeadParentService updateAccountingHeadParentService { get; }
+    IGetAccountingHeadForDetailsService getAccountingHeadForDetailsService { get; }
+    IGetAccountingHeadWithIdService getAccountingHeadWithIdService { get; }
+    IGetAllAccountingHeadService getAllAccountingHeadService { get; }
+    IGetGenerateCodeForAccountingHeadInsertService getGenerateCodeForInsertService { get; }
+    IInsertNewAccountingHeadCostCenterService insertNewAccountingHeadCostCenterService { get; }
+    IGetAllAccountingHeadCostCenterService getAllAccountingHeadCostCenterService { get; }
+    IGetAccountingHeadCostCenterWithIdService getAccountingHeadCostCenterWithIdService { get; }
+    IGetAccountingHeadCostCenterForUpdateService getAccountingHeadCostCenterForUpdateService { get; }
+    IGetAccountingHeadCostCenterForDetailsService getAccountingHeadCostCenterForDetailsService { get; }
+    IDeleteAccountingHeadCostCenterService deleteAccountingHeadCostCenterService { get; }
+    IUpdateAccountingHeadCostCenterService updateAccountingHeadCostCenterService { get; }
+    IGetAllCostCenterForAccountingHeadService getAllCostCenterForAccountingHeadService { get; }
+    IGetAllCostCenterGroupForAccountingHeadService getAllCostCenterGroupForAccountingHeadService { get; }
+    IGetAllUserGroupSelectedForAccountingHeadService getAllUserGroupSelectedForAccountingHeadService { get; }
+    IGetAllCostCenterSelectedForAccountingHeadService getAllCostCenterSelectedForAccountingHeadService { get; }
+    IGetAllCostCenterGroupSelectedForAccountingHeadService getAllCostCenterGroupSelectedForAccountingHeadService { get; }
+    IGetAllNatureForAccountingHeadService getAllNatureForAccountingHeadService { get; }
+    IGetAllUserGroupForAccountingHeadService getAllUserGroupForAccountingHeadService { get; }
+    IGetInfoFromParentForDefaultDataForAccountingHeadInsertService GetInfoFromParentForDefaultDataForAccountingHeadInsertService { get; }
+    IGetAllSumDocumentDetailsForAHSelectedService GetAllSumDocumentDetailsForAHSelectedService { get; }
+    IGetAllSumDocumentDetailsWithDateForAHSelectedService GetSumDocumentDetailsWithDateForAHSelectedService { get; }
+    IGetAccountingHeadRequiredDetailedFieldsFromBIService GetAccountingHeadRequiredDetailedFieldsFromBIService { get; }
+}

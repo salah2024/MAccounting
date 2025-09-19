@@ -1,0 +1,8 @@
+﻿using Accounting.Application.Services.SalarySection.Personnel.Queries.GetAllOrganizationLevelForPersonnelInsert;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.SalarySection.Personnel.Queries.GetAllOrganizationLevelForPersonnelInsert;
+public interface IGetAllOrganizationLevelForPersonnelInsertService
+{
+    ResultDto<List<ResultGetAllOrganizationLevelForPersonnelInsertDto>> GetAllOrganizationLevelForPersonnelInsert();
+}

@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetProductModelForPMSHR;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetProductModelForPMSHR;
+
+
+
+public interface IGetProductModelForPMSHRService
+{
+    ResultDto<List<ResultGetAllProductModelForPMSHRDto>> GetAllProductModelList(RequestGetAllProductModelForPMSHRDto Request);
+}

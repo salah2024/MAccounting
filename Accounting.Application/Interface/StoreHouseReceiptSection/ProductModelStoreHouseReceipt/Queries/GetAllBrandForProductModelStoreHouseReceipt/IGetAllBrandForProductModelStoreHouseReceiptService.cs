@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetAllBrandForProductModelStoreHouseReceipt;
+using Accounting.Common.Dto;
+using Accounting.Common.Generate.Token;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetAllBrandForProductModelStoreHouseReceipt;
+
+public interface IGetAllBrandForProductModelStoreHouseReceiptService
+{
+    ResultDto<List<ResultBrandForProductModelStoreHouseReceiptDto>> GetAllBrandForProductModelStoreHouseReceipt();
+}

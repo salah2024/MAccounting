@@ -1,0 +1,8 @@
+﻿using Accounting.Application.Services.SalarySection.Personnel.Queries.GetAllWorkplaceStatusForPersonnelInsert;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.SalarySection.Personnel.Queries.GetAllWorkplaceStatusForPersonnelInsert;
+public interface IGetAllWorkplaceStatusForPersonnelInsertService
+{
+    ResultDto<List<ResultGetAllWorkplaceStatusForPersonnelInsertDto>> GetAllWorkplaceStatusForPersonnelInsert();
+}

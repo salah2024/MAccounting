@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.DocumentSection.DocumentDetails.Queries.GetSumAllDebtorAndCreditorAmountForDocumentFromDocumentDetails;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.DocumentDetails.Queries.GetSumAllDebtorAndCreditorAmountForDocumentFromDocumentDetails;
+
+
+
+public interface IGetSumAllDebtorAndCreditorAmountForDocumentFromDocumentDetailsService
+{
+    ResultDto<ResultSumAllDebtorAndCreditorAmountForDocumentFromDocumentDetailsDto> GetSumAllDebtorAndCreditorAmountForDocumentFromDocumentDetails(RequestSumAllDebtorAndCreditorAmountForDocumentFromDocumentDetailsDto request);
+}

@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.StorehouseSection.StorehouseArrangement.Cammands.InsertNewStorehouseArrangement;
+using Accounting.Application.Services.StorehouseSection.StorehouseArrangement.Forms.InsertNewStorehouseArrangement;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StorehouseSection.StorehouseArrangement.Commands.InsertNewStorehouseArrangement;
+
+
+
+public interface IInsertNewStorehouseArrangementService
+{
+    ResultDto<ResultInsertNewStorehouseArrangementDto> InsertNewStorehouseArrangement(NewStorehouseArrangementFrm request);
+}

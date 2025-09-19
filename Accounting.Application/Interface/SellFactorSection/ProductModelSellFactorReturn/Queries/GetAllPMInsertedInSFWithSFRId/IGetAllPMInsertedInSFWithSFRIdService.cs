@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Services.SellFactorSection.ProductModelSellFactorReturn.Forms;
+using Accounting.Application.Services.SellFactorSection.ProductModelSellFactorReturn.Queries.GetAllPMInsertedInSFWithSFRId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.SellFactorSection.ProductModelSellFactorReturn.Queries.GetAllPMInsertedInSFWithSFRId;
+
+public interface IGetAllPMInsertedInSFWithSFRIdService
+{
+    Task<ResultDto<ResultGetSFRInSFWithSFRIdDto>> GetAllPMInsertedInSFWithSFRId(GetAllPMInsertedInSFWithSFRIdFrm request);
+}

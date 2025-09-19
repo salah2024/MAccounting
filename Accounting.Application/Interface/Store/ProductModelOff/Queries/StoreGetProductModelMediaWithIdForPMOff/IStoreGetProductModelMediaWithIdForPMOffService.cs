@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.Store.ProductModelOff.Queries.StoreGetProductModelMediaWithIdForPMOff;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.Store.ProductModelOff.Queries.StoreGetProductModelMediaWithIdForPMOff;
+
+public interface IStoreGetProductModelMediaWithIdForPMOffService
+{
+    ResultDto<ResultStoreGetProductModelMediaWithIdForPMOffDto> GetProductModelMediaWithIdForPMOff(RequestStoreGetProductModelMediaWithIdForPMOffDto Request);
+}

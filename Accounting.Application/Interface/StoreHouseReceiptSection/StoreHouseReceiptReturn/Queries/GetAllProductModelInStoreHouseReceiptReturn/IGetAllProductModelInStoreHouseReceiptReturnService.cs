@@ -1,0 +1,14 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.StoreHouseReceiptReturn.Queries.GetAllProductModelInStoreHouseReceiptReturn;
+using Accounting.Common.Dto;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceiptReturn.Queries.GetAllProductModelInStoreHouseReceiptReturn;
+
+public interface IGetAllProductModelInStoreHouseReceiptReturnService
+{
+    Task<ResultDto<List<ResultGetAllProductModelInStoreHouseReceiptReturnDto>>> GetAllProductModelInStoreHouseReceiptReturn(RequestGetAllProductModelInStoreHouseReceiptReturnDto request);
+}

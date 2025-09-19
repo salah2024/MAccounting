@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetStorehouseReceiptPayingType;
+using Accounting.Common.Dto;
+using Accounting.Common.Generate.Token;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetStorehouseReceiptPayingType;
+
+
+
+public interface IGetStorehouseReceiptPayingTypeService
+{
+    ResultDto<List<ResultGetStorehouseReceiptPayingTypeDto>> GetStorehouseReceiptPayingType(ResultGetTokenDto resultGetTokenDto);
+}

@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.UserSection.CustomerPlaceInfo.Queries.GetAllVisitorPlaceInfoForVisitorConstantRoute;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.UserSection.CustomerPlaceInfo.Queries.GetAllVisitorPlaceInfoForVisitorPlan;
+
+public interface IGetAllVisitorPlaceInfoForVisitorPlanService
+{
+    Task<ResultDto<List<CustomerForVisitorConstantRouteDto>>> ExecuteAsync(RequestGetAllVisitorPlaceInfoForVisitorConstantRouteDto request);
+}

@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetGenerateCodeForStoreHouseReceipt;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetGenerateCodeForStoreHouseReceiptInsert;
+
+
+
+public interface IGetGenerateCodeForStoreHouseReceiptInsertService
+{
+    ResultDto<ResultGetGenerateCodeForStoreHouseReceiptInsertDto> GetGenerateCodeForStoreHouseReceiptInsert();
+}

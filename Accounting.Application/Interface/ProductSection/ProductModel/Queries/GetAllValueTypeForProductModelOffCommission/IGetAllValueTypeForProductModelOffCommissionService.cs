@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.ProductSection.Model.Queries.GetAllValueTypeForProductModel;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.Model.Queries.GetAllValueTypeForProductModelOffCommission;
+
+public interface IGetAllValueTypeForProductModelOffCommissionService
+{
+    ResultDto<List<ResultGetAllValueTypeForProductModelOffCommissionDto>> GetAllValueTypeForProductModelOffCommission();
+}

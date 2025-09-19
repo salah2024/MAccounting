@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.AccountingHeadSection.AccountingHeadTranslate.Commands.DeleteAccountingHeadTranslate;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.AccountingHeadSection.AccountingHeadTranslate.Commands.DeleteAccountingHeadTranslate;
+
+public interface IDeleteAccountingHeadTranslateService
+{
+    ResultDto DeleteAccountingHeadTranslate(RequestDeleteAccountingHeadTranslateDto request);
+}

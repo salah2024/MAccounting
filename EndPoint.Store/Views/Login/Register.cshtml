@@ -1,0 +1,76 @@
+﻿<section class="inner-page" id="contact-page">
+    <div class="container-fluid" id="page-hero">
+        <div class="row" >
+            <div class="col-12">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 px-0">
+                            <h1>عضویت</h1>
+                            <p>با عضویت در سایت از همه امکانات بهره مند شوید.</p>
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="./index.html">صفحه نخست</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">عضویت</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-2 py-md-5" id="app">
+        <div class="row">
+            <div class="col-12 col-sm-10 offset-sm-1">
+                <div class="content">
+                    <div class="row">
+                        <div class="col-12 col-lg-5 text-center">
+                            <img src="assets/images/login.png" alt="">
+                        </div>
+                        <div class="col-12 col-lg-7 pt-5 pt-md-0 align-self-center">
+                            <div class="title">عضویت در فروشگاه آنلاین پخش کاردانی</div>
+                            <p>با ورود به ناحیه کاربری خود از همه امکانات سایت بهره مند شوید.</p>
+                            
+                            <div class="form-group" v-if="phoneNumberInput">
+                                <label for="phoneNumber">موبایل<span class="text-danger"> * </span></label>
+                                <input v-model="phoneNumber" type="text" class="form-control" id="phoneNumber">
+                            </div>
+                            <div>
+                                <p class="text-danger" v-for="error in errors">{{error}}</p>
+                            </div>
+                            <div class="form-group" v-if="confirmCodeInput">
+                                <label for="name"> کد تایید <span class="text-danger"> * </span></label>
+                                <input v-model="confirmCode" type="text" class="form-control" id="name">
+                                <p class="lead">
+                                     کد تایید دریافت شده را وارد نمایید 
+                                </p>
+                            </div>
+
+                            <a v-on:click.prevent="btnSubmit()" href="#">
+                                <input type="submit" :value="btnText" class="btn btn-success">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<partial name="Register/Script/_RegisterScriptLayout" />
+
+@section Scripts{
+    <script type="text/javascript">
+        window.addEventListener("load", (event) => {
+            CurrentLangId = $('#hdfCurrentLangId').val();
+            CurrentLang = localStorage.getItem("ActiveLang");
+            if (CurrentLang == null) {
+                CurrentLang = CurrentLangId;
+            }
+            GetAllKeyForTranslate(CurrentLang);
+            GetAllMenu(CurrentLang);
+        });
+    </script>
+}
+
+ 

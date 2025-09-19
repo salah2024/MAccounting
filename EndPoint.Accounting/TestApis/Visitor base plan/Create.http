@@ -1,0 +1,8 @@
+// Create visitor base plan
+POST {{HostAddress}}/VisitorBasePlan
+Content-Type: application/json
+Authorization: {{UserToken}}
+
+{
+
+}

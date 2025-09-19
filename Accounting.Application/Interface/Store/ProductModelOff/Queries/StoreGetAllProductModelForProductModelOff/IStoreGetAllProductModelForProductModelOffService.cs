@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.Store.ProductModelOff.Queries.StoreGetAllProductModelForProductModelOff;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.Store.ProductModelOff.Queries.StoreGetAllProductModelForProductModelOff;
+
+public interface IStoreGetAllProductModelForProductModelOffService
+{
+    ResultDto<List<ResultGetAllProductModelForProductModelOffDto>> StoreGetAllProductModel(RequestGetAllProductModelForProductModelOffDto Request);
+}

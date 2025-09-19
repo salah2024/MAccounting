@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.Store.Language.Queries.StoreGetTranslateKeyWithLanguageName;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.Store.Language.Queries.StoreGetTranslateKeyWithLanguageName;
+
+public interface IStoreGetTranslateKeyWithLanguageNameService
+{
+    ResultDto<List<ResultGetTranslateKeyWithLanguageNameDto>> StoreGetTranslateKeyWithLanguageName(RequestGetTranslateKeyWithLanguageNameDto Request);
+}

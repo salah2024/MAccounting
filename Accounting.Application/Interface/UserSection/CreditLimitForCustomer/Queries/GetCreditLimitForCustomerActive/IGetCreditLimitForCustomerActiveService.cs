@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.UserSection.CreditLimitForCustomer.Queries.GetCreditLimitForCustomerActive;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.UserSection.CreditLimitForCustomer.Queries.GetCreditLimitForCustomerActive;
+
+public interface IGetCreditLimitForCustomerActiveService
+{
+    ResultDto<List<ResultCreditLimitForCustomerActiveDto>> GetCreditLimitForCustomerActive(RequestCreditLimitForCustomerActiveDto Request);
+}

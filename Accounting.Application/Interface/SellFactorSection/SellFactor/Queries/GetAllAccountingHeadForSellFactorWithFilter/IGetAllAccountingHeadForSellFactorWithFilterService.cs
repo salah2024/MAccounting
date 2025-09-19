@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.SellFactorSection.SellFactor.Queries.GetAllAccountingHeadForSellFactorWithFilter;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.SellFactorSection.SellFactor.Queries.GetAllAccountingHeadForSellFactorWithFilter;
+
+public interface IGetAllAccountingHeadForSellFactorWithFilterService
+{
+    ResultDto<List<ResultGetAllAccountingHeadForSellFactorWithFilterDto>> GetAllAccountingHeadForSellFactorWithFilter(RequestGetAllAccountingHeadForSellFactorWithFilterDto request);
+}

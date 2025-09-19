@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Services.Application.CustomerPlaceInfo.Queries.GetAllCustomerPlaceInfoWithCustomerId;
+using Accounting.Application.Services.Application.Pwa.CustomerPlace.Queries.GetCustomerPlaceWithCustomerPlaceId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.Application.CustomerPlaceInfo.Queries.GetAllCustomerPlaceInfoWithCustomerId;
+
+public interface IGetAllCustomerPlaceInfoWithCustomerIdService
+{
+    Task<ResultDto<List<ResultGetAllCustomerPlaceInfoWithCustomerIdDto>>> GetAllCustomerPlaceInfoWithCustomerIdAsync(RequestGetAllCustomerPlaceInfoWithCustomerIdDto request);
+}

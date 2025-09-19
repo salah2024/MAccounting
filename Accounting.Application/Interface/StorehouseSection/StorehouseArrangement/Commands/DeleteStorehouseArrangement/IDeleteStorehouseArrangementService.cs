@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.StorehouseSection.StorehouseArrangement.Cammands.DeleteStorehouseArrangement;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StorehouseSection.StorehouseArrangement.Commands.DeleteStorehouseArrangement;
+
+public interface IDeleteStorehouseArrangementService
+{
+    ResultDto DeleteStorehouseArrangement(RequestDeleteStorehouseArrangementDto request);
+}

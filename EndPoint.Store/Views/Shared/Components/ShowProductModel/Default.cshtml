@@ -1,0 +1,175 @@
+﻿@using Accounting.Application.Services.Store.ProductModel.Queries.GetAllProductModel
+@using Accounting.Common.Dto
+@model ResultDto<List<ProductModelForStoreDto>>
+<input id="hdfListCount" type="hidden" value="@Model.ListCount" />
+@{
+    bool blnCheck = User.Identity.IsAuthenticated;
+    var Products = Model.Data;
+    if (Products.Count != 0)
+    {
+        foreach (var item in Products)
+        {
+            OffProductModelStockForStoreDto Off = null;
+            @if (item.lstProductModelStockForStore.Count != 0)
+            {
+                Off = item.Off;
+            }
+            <div class="col">
+                <!-- Product Box -->
+                <div class="product-box-row">
+                    @{
+                        string AllPath = item.FilePath + "/" + item.FileName;
+                        if (AllPath == "/")
+                        {
+                            AllPath = "/Medias/ProductModel/no-pic.png";
+                        }
+                    }
+                    <div class="row">
+                        <div class="col-12 col-md-4">
+                        <a href="/ShowProductDetails?Product=@item.AdditionalCode">
+                        <div class="image" style="background-image: url('@AllPath')">
+                            <span class="badge" style="background-color:#1717f3">@item.BrandName</span>
+                            @if (Off != null)
+                            {
+                                @if (Off.lstOffs != null)
+                                {
+                                    decimal OffValue = Off.lstOffs.LastOrDefault().OffValue;
+                                    string OffTypeName = Off.lstOffs.LastOrDefault().OffTypeName;
+                                    <span class="badge on-sale-badge">فروش ویژه - تا @OffValue @OffTypeName تخفیف</span>
+                                }
+                                else if (Off.lstGifts != null)
+                                {
+                                    <span class="badge on-sale-badge">فروش ویژه - جایزه</span>
+                                }
+                            }
+                        </div>
+                        </a>
+                    </div>
+                        <div class="col-12 col-md-8">
+                        <div class="details p-3 px-3">
+                        <div class="category">
+                            <a href="/ShowProductDetails?Product=@item.AdditionalCode">@item.CategoryName</a>
+                            @*&nbsp;/&nbsp; <a href="./products.html">سامسونگ</a>*@
+                        </div>
+                        <a href="/ShowProductDetails?Product=@item.AdditionalCode"><h2>@item.ProductModelShowName</h2></a>
+                        @foreach (var TShow in item.lstTranslateShowName)
+                        {
+                            string strProductModelTranslate = TShow.ProductModelTranslate != null ? TShow.ProductModelTranslate : "";
+                            string strProShow = TShow.ProductTranslate + " - " + strProductModelTranslate;
+                            <div style="font-size: 11px;">
+                                @strProShow
+                            </div>
+                        }
+                        @{
+                            if (item.lstProductModelStockForStore.Count > 0)
+                            {
+
+                                for (int i = 0; i < item.lstProductModelStockForStore.Count; i++)
+                                {
+                                    for (int j = 0; j < item.lstProductModelStockForStore[i].lstPropertySubPropertyNames.Count; j++)
+                                    {
+                                        <span class="category">
+                                            @item.lstProductModelStockForStore[i].lstPropertySubPropertyNames[j].PropertyName :
+                                            <strong> @item.lstProductModelStockForStore[i].lstPropertySubPropertyNames[j].SubPropertyNames </strong>
+                                        </span>
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                for (int j = 0; j < item.lstPropertySubPropertyNames.Count; j++)
+                                {
+                                    <span class="category">
+                                        @item.lstPropertySubPropertyNames[j].PropertyName :
+                                        <strong> @item.lstPropertySubPropertyNames[j].SubPropertyNames </strong>
+                                    </span>
+                                }
+                            }
+                        }
+
+                        @{
+                            Random rnd = new Random();
+                            int rndNum = rnd.Next(10, 1000);
+                        }
+                        <div class="rate">
+                            <i class="fa fa-star-half-alt"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <span class="reviews">(@rndNum رای دهنده)</span>
+                        </div>
+                        @if (!blnCheck)
+                        {
+                            <div class="price">
+                                <span style="font-size: 11px;" translate-key="">
+                                    جهت مشاهده قیمت
+                                    <strong>
+                                        <a style="color:darkblue;cursor:pointer" href="/login">login</a>
+                                    </strong>
+                                    نمایید
+                                </span>
+                            </div>
+                        }
+                        else
+                        {
+
+                            @if (item.lstProductModelStockForStore.Count == 0)
+                            {
+                                <div class="price">ناموجود</div>
+                            }
+                            else
+                            {
+                                decimal SellPrice = item.lstProductModelStockForStore.FirstOrDefault().dStoreSellPrice;
+                                string Value = "";
+                                if (Off != null)
+                                {
+                                    decimal PriceWithOff = 0;
+                                    if (Off.lstOffs != null)
+                                    {
+                                        var OFF = Off.lstOffs.FirstOrDefault();
+                                        if (OFF.OffTypeName == "%")
+                                            PriceWithOff = SellPrice - ((SellPrice * OFF.OffValue) / 100);
+                                        else if (OFF.OffTypeName.ToLower() == "currency")
+                                            PriceWithOff = SellPrice - OFF.OffValue;
+                                        Value = string.Format("{0:#,###0.#}", (long)PriceWithOff);
+                                        <div class="price py-2">
+                                            <span class="discounted">@string.Format("{0:#,###0.#}", (long)SellPrice) تومان</span>
+                                            <br class="d-sm-none">
+                                            <span class="pre">@Value تومان</span>
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    Value = string.Format("{0:#,###0.#}", (long)SellPrice);
+                                    <div class="price">
+                                        @Value تومان
+                                    </div>
+                                }
+                            }
+                        }
+
+                    </div>
+                    </div>
+                    </div>
+                <!-- /Product Box -->
+                </div>
+            </div>
+        }
+
+    }
+    else
+    {
+        <div class="col">محصول با فیلتر اعمال شده یافت نشد</div>
+    }
+}
+<style>
+    strong {
+        font-size: 13px;
+    }
+
+    .product-box .image .on-sale-badge {
+        margin: 0px
+    }
+</style>

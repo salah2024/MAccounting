@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.LanguageSection.Language_LanguageKeyValue.Commands.UpdateLanguage_LanguageKeyValue;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.LanguageSection.Language_LanguageKeyValue.Commands.UpdateLanguage_LanguageKeyValue;
+
+
+
+public interface IUpdateLanguage_LanguageKeyValueService
+{
+    ResultDto UpdateLanguage_LanguageKeyValue(RequestUpdateLanguage_LanguageKeyValueServiceDto request);
+}

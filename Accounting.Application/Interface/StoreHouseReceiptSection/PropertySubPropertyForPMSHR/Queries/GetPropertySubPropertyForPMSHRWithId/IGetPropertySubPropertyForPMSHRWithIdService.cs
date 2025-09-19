@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.PropertySubPropertyForPMSHR.Queries.GetPropertySubPropertyForPMSHRWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.PropertySubPropertyForPMSHR.Queries.GetPropertySubPropertyForPMSHRWithId;
+
+
+
+public interface IGetPropertySubPropertyForPMSHRWithIdService
+{
+    ResultDto<ResultPropertySubPropertyForPMSHRWithIdDto> GetPropertySubPropertyForPMSHRWithId(RequestPropertySubPropertyForPMSHRWithIdDto Request);
+}

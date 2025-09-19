@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.DocumentSection.AccountingHeadRoleDate.Commands.InsertNewAccountingHeadRoleDate;
+using Accounting.Application.Services.DocumentSection.AccountingHeadRoleDate.Forms;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.AccountingHeadRoleDate.Commands.InsertNewAccountingHeadRoleDate;
+
+
+
+public interface IInsertNewAccountingHeadRoleDateService
+{
+    ResultDto<ResultInsertNewAccountingHeadRoleDateDto> InsertNewAccountingHeadRoleDate(NewAccountingHeadRoleDateFrm reqFrm);
+}

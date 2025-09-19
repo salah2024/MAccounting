@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.ProductSection.CategoryTranslate.Queries.GetCategoryTranslateWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.CategoryTranslate.Queries.GetCategoryTranslateWithId;
+
+public interface IGetCategoryTranslateWithIdService
+{
+    ResultDto<ResultGetCategoryTranslateWithIdDto> GetCategoryTranslateWithId(RequestGetCategoryTranslateWithIdDto Request);
+}

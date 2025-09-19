@@ -1,0 +1,10 @@
+﻿using Accounting.Common.Dto;
+using Accounting.Application.Services.RouteSection.ProvinceCityTranslate.Commands.InsertProvinceCityTranslate;
+using Accounting.Application.Services.RouteSection.ProvinceCityTranslate.Forms;
+
+namespace Accounting.Application.Interface.RouteSection.ProvinceCityTranslate.Commands.InsertProvinceCityTranslate;
+
+public interface IInsertProvinceCityTranslateService
+{
+    ResultDto<ResultInsertProvinceCityTranslateDto> InsertProvinceCityTranslate(NewProvinceCityTranslateFrm reqFrm);
+}

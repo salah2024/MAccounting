@@ -1,0 +1,55 @@
+﻿<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <partial name="_MetaTags"/>
+    <title>فروشگاه آنلاین پخش کاردانی</title>
+    <!-- CSS Styles -->
+    <partial name="_Styles" />
+    <!-- /CSS Styles -->
+</head>
+<body>
+    <div id="divWaiting">
+    <div class="d-flex justify-content-center align-items-center" style="width: 100%;height: 100%;background-color: #fff;z-index: 2555;position: fixed;opacity: 0.97;">
+        <img src="~/assets/images/loading.gif" style="width:150px;" />
+        </div>
+    </div>
+    <div id="modelDark" style="width: 100%;height: 100%;background-color: rgba(0,0,0,0.75);z-index: 3;position: fixed;display:none">
+    </div>
+<!-- Header -->
+<section id="header">
+<!-- Top NavBar -->
+<partial name="_TopNavBar"/>
+<!-- /Top NavBar -->
+<!-- Search NavBar -->
+<partial name="_SearchNavbar"/>
+<!-- /Search NavBar -->
+<!-- Main NavBar -->
+        
+        <div id="divMenu">
+        </div>
+@*<partial name="_MainNavBar"/>*@
+<div id="divBrand">
+    @*<vc:view-brand></vc:view-brand>*@
+</div>
+
+<div id="divGuild">
+    @* <vc:view-guild></vc:view-guild> *@
+</div>
+<!-- Main NavBar -->
+</section>
+<!-- /Header -->
+@RenderBody()
+<!-- Footer -->
+    <partial name="_Footer" />
+<!-- /Footer -->
+<!-- Copyright -->
+<partial name="_CoptyRight" />
+    
+<!-- Copyright -->
+<!-- Scripts -->
+    <partial name="_Script" />
+    @RenderSection("Scripts", required: false)
+<!-- /Scripts -->
+</body>
+</html>
+

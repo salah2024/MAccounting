@@ -1,0 +1,40 @@
+﻿@model Accounting.Application.Dtos.RegisterUserEmailDto
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفعيل الحساب</title>
+</head>
+<body style="font-family: Tahoma, Arial, sans-serif; direction: rtl; text-align: right; background-color: #f4f4f4; padding: 20px;">
+
+    <table style="width:100%; background: #fff; border-radius: 10px; border: 2px solid #007bff; padding: 20px;">
+        <tr>
+            <td>
+                <h2 style="color: #333;">مرحبًا @Model.FullName</h2>
+                <p style="color: #555; font-size: 16px;">
+                    شكرًا لاختياركم خدمتنا.
+                </p>
+                <p style="color: #555; font-size: 16px;">
+                    كلمة المرور في النظام:
+                    @Model.Password
+                </p>
+                <p style="color: #555; font-size: 16px;">
+                    يرجى النقر على الزر أدناه لتفعيل حسابك:
+                </p>
+                <div style="text-align: center; margin: 20px 0;">
+                    <a href="@Model.ActivationLink"
+                       style="background: #007bff; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 5px; font-size: 16px; display: inline-block;">
+                        تفعيل الحساب
+                    </a>
+                </div>
+                <p style="text-align: center; color: #888; font-size: 14px;">
+                    إذا لم تقم بطلب هذا البريد الإلكتروني، يمكنك تجاهله دون اتخاذ أي إجراء.
+                </p>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

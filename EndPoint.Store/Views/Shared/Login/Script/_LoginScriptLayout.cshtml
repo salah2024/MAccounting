@@ -1,0 +1,90 @@
+﻿<script>
+
+	var app = new Vue({
+		el: '#app',
+		data: {
+			message: 'ورود به ناحیه کاربری',
+			UserName : '',
+			Password : '',
+			validateMessage:'',
+			BtnText :'ورود'
+		},
+		methods: {
+			btnSubmit: function () {
+
+				if (this.UserName == '') {
+					this.validateMessage = "نام کاربری را وارد نمایید";
+					Swal.fire({
+						text: "نام کاربری را وارد نمایید",
+						icon: 'info',
+						confirmButtonText: 'تایید'
+					});
+					return false;
+				}
+				if (this.Password == '') {
+					this.validateMessage = "کلمه عبور را وارد نمایید";
+					Swal.fire({
+						text: "کلمه عبور را وارد نمایید",
+						icon: 'info',
+						confirmButtonText: 'تایید'
+					});
+					return false;
+				} else {
+					this.validateMessage = "";
+					this.BtnText = "در حال ورود ...";
+
+					axios.post('/login/index', {
+						UserName: this.UserName,
+						Password: this.Password
+					})
+						.then(function (response) {
+							
+							if (response.data == 0) {
+								return window.location.href = "/home";
+							}
+							
+							else if (response.data == 1) {
+								app.BtnText = "ورود";
+								Swal.fire({
+									title: 'ورود ناموفق!',
+									text: "نام کاربری یا کلمه عبور صحیح نیست",
+									icon: 'warning',
+									confirmButtonText: 'تایید'
+								});
+							} else if (response.data == 2) {
+								app.BtnText = "ورود";
+								Swal.fire({
+									title: 'ورود ناموفق!',
+									text: "حساب کاربری شما غیر فعال شده است",
+									icon: 'warning',
+									confirmButtonText: 'تایید'
+								});
+							}else if (response.data == 3) {
+								app.BtnText = "ورود";
+								Swal.fire({
+									title: 'ورود موفق ، بدون فروشگاه!',
+									text: "فروشگاه شما در سیستم ثبت نشده است جهت ثبت فروشگاه با پشتیبانی تماس بگیرید",
+									icon: 'warning',
+									confirmButtonText: 'تایید'
+								});
+							}else if (response.data == 4) {
+								app.BtnText = "ورود";
+								Swal.fire({
+									title: 'ورود ناموفق!',
+									text: "خطایی رخ داده ست",
+									icon: 'warning',
+									confirmButtonText: 'تایید'
+								});
+							}
+						})
+						.catch(function (error) {
+							console.log(error);
+						});
+				}
+			}
+		}
+		
+	})
+</script>
+<script src="/assets/plugins/jquery/dist/jquery.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>

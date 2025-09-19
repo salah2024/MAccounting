@@ -1,0 +1,15 @@
+﻿using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactorReturn.Commands.InsertNewProductModelSellFactorReturn;
+using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactorReturn.Commands.UpdateProductModelSellFactorReturn;
+using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactorReturn.Queries.GetAllPMInsertedInSellFactorReturn;
+using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactorReturn.Queries.GetAllPMInsertedInSFForSellFactorReturn;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.SellFactor;
+
+public interface IProductModelSellFactorReturnFacad
+{
+
+    IInsertNewProductModelSellFactorReturnService insertProductModelSellFactorReturnService { get; }
+    IUpdateProductModelSellFactorReturnService updateProductModelSellFactorService { get; }
+    IGetAllPMInsertedInSFForSellFactorReturnService getAllPMInsertedInSFForSellFactorReturnService { get; }
+    IGetAllPMInsertedInSellFactorReturnService getAllPMInsertedInSellFactorReturnService { get; }
+}

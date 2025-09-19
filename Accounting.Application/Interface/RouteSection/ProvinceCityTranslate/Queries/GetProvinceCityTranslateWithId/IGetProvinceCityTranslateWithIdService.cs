@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.RouteSection.ProvinceCityTranslate.Queries.GetProvinceCityTranslateWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.RouteSection.ProvinceCityTranslate.Queries.GetProvinceCityTranslateWithId;
+
+public interface IGetProvinceCityTranslateWithIdService
+{
+    ResultDto<ResultGetProvinceCityTranslateWithIdDto> GetProvinceCityTranslateWithId(RequestGetProvinceCityTranslateWithIdDto reqFrm);
+}

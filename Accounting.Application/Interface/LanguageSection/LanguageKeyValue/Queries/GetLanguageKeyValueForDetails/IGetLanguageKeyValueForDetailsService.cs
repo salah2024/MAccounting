@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.LanguageSection.LanguageKeyValue.Queries.GetLanguageKeyValueForDetails;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.LanguageSection.LanguageKeyValue.Queries.GetLanguageKeyValueForDetails;
+
+public interface IGetLanguageKeyValueForDetailsService
+{
+    public ResultDto<ResultLanguageKeyValueForDetailsDto> GetLanguageKeyValueForDetails(RequestLanguageKeyValueForDetailsDto request);
+}

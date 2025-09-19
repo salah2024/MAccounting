@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.Supplier.SupplierCorrespondence.Queries.GetMediaTypeForSupplierCorrespondenceMedia;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.Supplier.SupplierCorrespondence.Queries.GetMediaTypeForSupplierCorrespondenceMedia;
+
+public interface IGetMediaTypeForSupplierCorrespondenceMediaService
+{
+    Task<ResultDto<List<ResultMediaTypeForSupplierCorrespondenceMediaDto>>> GetMediaTypeForSupplierCorrespondenceMedia();
+}

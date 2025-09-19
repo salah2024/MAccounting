@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.ProductSection.ProductModel.Queries.GetAllCommissionOffTabletShowForProductModel;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.ProductModel.Queries.GetAllCommissionOffTabletShowForProductModel;
+
+
+
+public interface IGetAllCommissionOffTabletShowForProductModelService
+{
+    ResultDto<List<ResultGetAllCommissionOffTabletShowForProductModelDto>> GetAllCommissionOffTabletShowForProductModel();
+}

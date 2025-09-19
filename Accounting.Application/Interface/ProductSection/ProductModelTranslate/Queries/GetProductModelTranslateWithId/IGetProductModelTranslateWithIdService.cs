@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.ProductSection.ProductModelTranslate.Queries.GetProductModelTranslateWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.ProductModelTranslate.Queries.GetProductModelTranslateWithId;
+
+public interface IGetProductModelTranslateWithIdService
+{
+    ResultDto<ResultGetProductModelTranslateWithIdDto> GetProductModelTranslateWithId(RequestGetProductModelTranslateWithIdDto Request);
+}

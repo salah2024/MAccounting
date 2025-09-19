@@ -1,0 +1,34 @@
+﻿using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Commands.DeleteProductModelStoreHouseReceipt;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Commands.InsertNewProductModelStoreHouseReceipt;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Commands.UpdateCarryPriceProductModelSHR;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Commands.UpdateProductModelStoreHouseReceipt;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetAllBrandForProductModelStoreHouseReceipt;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetAllProductAndProductModelForPMSHR;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetAllProductForPMSHR;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetAllProductModelStoreHouseReceipt;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetCategoryForPMSHR;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetPercentOrCurrencyForInsertPMSHR;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetProductModelForPMSHR;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetProductModelStoreHouseReceiptWithId;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetTaxAndTollForInsertPMSHR;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.ProductModelStoreHouseReceipt.ProductModelStoreHouseReceipt;
+
+
+
+public interface IProductModelStoreHouseReceiptFacad
+{
+    IInsertNewProductModelStoreHouseReceiptService insertNewProductModelStoreHouseReceiptService { get; }
+    IUpdateProductModelStoreHouseReceiptService updateProductModelStoreHouseReceiptService { get; }
+    IDeleteProductModelStoreHouseReceiptService deleteProductModelStoreHouseReceiptService { get; }
+    IGetAllProductModelStoreHouseReceiptService getAllProductModelStoreHouseReceiptService { get; }
+    IGetProductModelStoreHouseReceiptWithIdService getProductModelStoreHouseReceiptWithIdService { get; }
+    IGetCategoryForPMSHRService getCategoryForPMSHRService { get; }
+    IGetAllProductForPMSHRService getAllProductForPMSHRService { get; }
+    IGetProductModelForPMSHRService getProductModelForPMSHRService { get; }
+    IGetAllProductAndProductModelForPMSHRService getAllProductAndProductModelForPMSHRService { get; }
+    IGetTaxAndTollForInsertPMSHRService getTaxAndTollForInsertPMSHRService { get; }
+    IGetPercentOrCurrencyForInsertPMSHRService getPercentOrCurrencyForInsertPMSHRService { get; }
+    IGetAllBrandForProductModelStoreHouseReceiptService getAllBrandForProductModelStoreHouseReceiptService { get; }
+    IUpdateCarryPriceProductModelSHRService updateCarryPriceProductModelSHRService { get; }
+}

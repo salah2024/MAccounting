@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StorehouseSection.StorehouseArrangement.Queries.GetStorehouseArrangementWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StorehouseSection.StorehouseArrangement.Queries.GetStorehouseArrangementWithId;
+
+
+
+public interface IGetStorehouseArrangementWithIdService
+{
+    ResultDto<ResultGetStorehouseArrangementWithIdDto> GetStorehouseArrangementWithId(RequestGetStorehouseArrangementWithIdDto Request);
+}

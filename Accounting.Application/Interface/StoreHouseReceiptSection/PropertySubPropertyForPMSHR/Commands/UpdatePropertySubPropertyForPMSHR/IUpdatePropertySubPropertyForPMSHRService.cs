@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.PropertySubPropertyForPMSHR.Commands.UpdatePropertySubPropertyForPMSHR;
+using Accounting.Common.Dto;
+using Accounting.Common.Generate.Token;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.PropertySubPropertyForPMSHR.Commands.UpdatePropertySubPropertyForPMSHR;
+
+
+
+public interface IUpdatePropertySubPropertyForPMSHRService
+{
+    ResultDto UpdatePropertySubPropertyForPMSHR(UpdatePropertySubPropertyForPMSHRFrm request, ResultGetTokenDto resultGetTokenDto);
+}

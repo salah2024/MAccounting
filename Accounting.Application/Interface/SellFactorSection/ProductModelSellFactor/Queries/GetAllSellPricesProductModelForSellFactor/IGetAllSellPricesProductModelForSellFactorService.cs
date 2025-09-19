@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.SellFactorSection.ProductModelSellFactor.Queries.GetAllSellPricesProductModelForSellFactor;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Queries.GetAllSellPricesProductModelForSellFactor;
+
+
+
+public interface IGetAllSellPricesProductModelForSellFactorService
+{
+    ResultDto<List<ResultGetAllSellPricesProductModelForSellFactorDto>> GetAllSellPricesProductModelForSellFactor(RequestGetAllSellPricesProductModelForSellFactorDto Request);
+}

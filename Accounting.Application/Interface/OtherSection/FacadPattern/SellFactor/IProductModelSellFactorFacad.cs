@@ -1,0 +1,30 @@
+﻿using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Commands.DeleteProductModelSellFactor;
+using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Commands.InsertNewProductModelSellFactor;
+using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Commands.UpdateProductModelSellFactor;
+using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Queries.GetAllBrandForProductModelSellFactor;
+using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Queries.GetAllCategoryForProductModelSellFactor;
+using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Queries.GetAllOffTypeForProductModelSellFactorInsert;
+using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Queries.GetAllProductModelFromProductModelStock;
+using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Queries.GetAllProductModelInsertedInSellFactor;
+using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Queries.GetAllSellPricesProductModelForSellFactor;
+using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Queries.GetAllUnitProductForProductModelSellFactor;
+using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Queries.GetAllVisitorPoorsantForProductModelSellFactorInsert;
+using Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Queries.GetProductModelSellFactorWithId;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.SellFactor;
+
+public interface IProductModelSellFactorFacad
+{
+    IGetAllCategoryForProductModelSellFactorService GetAllCategoryForProductModelSellFactorService { get; }
+    IGetAllOffTypeForProductModelSellFactorInsertService GetAllOffTypeForProductModelSellFactorInsertService { get; }
+    IGetAllVisitorPoorsantTypeForProductModelSellFactorInsertService getAllVisitorPoorsantForProductModelSellFactorInsertService { get; }
+    IGetAllUnitProductForProductModelSellFactorService GetAllUnitProductForProductModelSellFactorService { get; }
+    IGetAllProductModelFromProductModelStockService getAllProductModelFromProductModelStockService { get; }
+    IGetAllBrandForProductModelSellFactorService getAllBrandForProductModelSellFactorService { get; }
+    IGetAllSellPricesProductModelForSellFactorService getAllSellPricesProductModelForSellFactorService { get; }
+    IGetAllProductModelInsertedInSellFactorService getAllProductModelInsertedInSellFactorService { get; }
+    IInsertNewProductModelStockSellFactorService insertNewProductModelStockSellFactorService { get; }
+    IGetProductModelSellFactorWithIdService getProductModelSellFactorWithIdService { get; }
+    IUpdateProductModelSellFactorService updateProductModelSellFactorService { get; }
+    IDeleteProductModelSellFactorService deleteProductModelSellFactorService { get; }
+}

@@ -1,0 +1,29 @@
+// Create visitor target
+POST {{HostAddress}}/VisitorTarget
+Content-Type: application/json
+Authorization: {{UserToken}}
+
+{
+    "visitorId": "d32a7ea9-a112-4e5b-b9b2-f366ae330248",
+    "month": 5,
+    "products": [
+        {
+            "productModelId": "A9156EF2-5D2D-4D0F-9CA8-A68F756AEAB0",
+            "targetDetails": [
+                {
+                  "unitId": "FB55901D-82E0-44D1-9A67-82C3549A266F",
+                  "volumeTarget": 1
+                }
+            ]
+        },
+        {
+          "productModelId": "978CD407-7F4F-4BD3-A26A-176E1195D6AE",
+          "targetDetails": [
+            {
+              "volumeTarget": 10,
+              "unitId": "D0A63540-0B19-4E5A-AC60-0830D821A13C"
+            }
+          ]
+        }
+    ]
+}

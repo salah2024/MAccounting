@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.Store.ProductModelStock.Commands.DeleteProductModelStockOffInDateDetailsGift;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.Store.ProductModelStock.Commands.DeleteProductModelStockOffInDateDetailsGift;
+
+public interface IDeleteProductModelStockOffInDateDetailsGiftService
+{
+    ResultDto DeleteProductModelStockOffInDateDetailsGift(RequestDeleteProductModelStockOffInDateDetailsGiftDto Request);
+}

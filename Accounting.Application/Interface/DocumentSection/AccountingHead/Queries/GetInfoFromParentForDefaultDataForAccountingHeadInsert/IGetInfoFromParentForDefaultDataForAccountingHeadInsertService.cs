@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.DocumentSection.AccountingHead.Queries.GetInfoFromParentForDefaultDataForAccountingHeadInsert;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetInfoFromParentForDefaultDataForAccountingHeadInsert;
+
+
+
+public interface IGetInfoFromParentForDefaultDataForAccountingHeadInsertService
+{
+    ResultDto<ResultGetInfoFromParentForDefaultDataForAccountingHeadInsertDto>
+        GetInfoFromParentForDefaultDataForAccountingHeadInsert(RequestGetInfoFromParentForDefaultDataForAccountingHeadInsertDto request);
+}

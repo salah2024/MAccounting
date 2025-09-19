@@ -1,0 +1,8 @@
+﻿using Accounting.Application.Services.Application.Pwa.CustomerPlace.Queries.GetCustomerPlaceWithCustomerPlaceId;
+
+namespace Accounting.Application.Interface.Application.Pwa.CustomerPlace.Queries.GetCustomerPlaceWithCustomerPlaceId;
+
+public interface IGetCustomerPlaceWithCustomerPlaceIdService
+{
+    Task<ResultGetCustomerPlaceWithCustomerPlaceIdDto?> GetCustomerPlaceWithCustomerPlaceIdAsync(RequestGetCustomerPlaceWithCustomerPlaceIdDto request);
+}

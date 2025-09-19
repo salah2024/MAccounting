@@ -1,0 +1,13 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.SellPricesProductModelReceipt.Commands.InsertNewSellPricesProductModelReceipt;
+using Accounting.Application.Services.StoreHouseReceiptSection.SellPricesProductModelReceipt.Forms;
+using Accounting.Common.Dto;
+using Accounting.Common.Generate.Token;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.SellPricesProductModelReceipt.Commands.InsertNewSellPricesProductModelReceipt;
+
+
+
+public interface IInsertNewSellPricesProductModelReceiptService
+{
+    ResultDto<ResultInsertNewSellPricesProductModelReceiptDto> InsertNewSellPricesProductModelReceipt(InsertNewSellPricesProductModelReceiptFrm reqFrm, ResultGetTokenDto resultGetTokenDto);
+}

@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ChequeBookAndPaper.Commands.DeleteStorehouseReceiptChequePaper;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ChequeBookAndPaper.Commands.DeleteStorehouseReceiptChequePaper;
+
+
+
+public interface IDeleteStorehouseReceiptChequePaperService
+{
+    Task<ResultDto> DeleteStorehouseReceiptChequePaper(RequestDeleteStorehouseReceiptChequePaperDto request);
+}

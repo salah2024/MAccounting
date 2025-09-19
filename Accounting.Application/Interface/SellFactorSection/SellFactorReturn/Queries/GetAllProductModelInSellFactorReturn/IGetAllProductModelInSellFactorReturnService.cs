@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.SellFactorSection.SellFactorReturn.Queries.GetAllProductModelInSellFactorReturn;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.SellFactorSection.SellFactorReturn.Queries.GetAllProductModelInSellFactorReturn;
+
+public interface IGetAllProductModelInSellFactorReturnService
+{
+    Task<ResultDto<List<ResultGetAllProductModelInSellFactorReturnDto>>> GetAllProductModelInSellFactorReturn(RequestGetAllProductModelInSellFactorReturnDto request);
+}

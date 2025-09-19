@@ -1,0 +1,26 @@
+﻿using Accounting.Application.Interface.DocumentDetailsSection.DocumentDetails.Queries.GetDocumentDetailsCurrencyType;
+using Accounting.Application.Interface.DocumentSection.DocumentDetails.Commands.DeleteDocumentDetails;
+using Accounting.Application.Interface.DocumentSection.DocumentDetails.Commands.UpdateDocumentDetails;
+using Accounting.Application.Interface.DocumentSection.DocumentDetails.InsertNewDocumentDetails;
+using Accounting.Application.Interface.DocumentSection.DocumentDetails.Queries.GetAllAccountingHeadForDocumentDetails;
+using Accounting.Application.Interface.DocumentSection.DocumentDetails.Queries.GetAllDocumentDetails;
+using Accounting.Application.Interface.DocumentSection.DocumentDetails.Queries.GetAllUserGroupSelectedInAccountingHeadUserGroupForDocumentDetails;
+using Accounting.Application.Interface.DocumentSection.DocumentDetails.Queries.GetDocumentDetailsWithId;
+using Accounting.Application.Interface.DocumentSection.DocumentDetails.Queries.GetSumAllDebtorAndCreditorAmountForDocumentFromDocumentDetails;
+using Accounting.Application.Interface.DocumentSection.DocumentDetails.Queries.SearchInAccountingHeadWithCodeForDocumentDetails;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.Document;
+
+public interface IDocumentDetailsFacad
+{
+    IInsertNewDocumentDetailsService insertNewDocumentDetailsService { get; }
+    IUpdateDocumentDetailsService updateDocumentDetailsService { get; }
+    IDeleteDocumentDetailsService deleteDocumentDetailsService { get; }
+    IGetAllDocumentDetailsService getAllDocumentDetailsService { get; }
+    IGetDocumentDetailsWithIdService getDocumentDetailsWithIdService { get; }
+    IGetSumAllDebtorAndCreditorAmountForDocumentFromDocumentDetailsService getSumAllDebtorAndCreditorAmountForDocumentFromDocumentDetailsService { get; }
+    IGetAllAccountingHeadForDocumentDetailsService getAllAccountingHeadForDocumentDetailsService { get; }
+    ISearchInAccountingHeadWithCodeForDocumentDetailsService searchInAccountingHeadWithCodeForDocumentDetailsService { get; }
+    IGetAllUserGroupSelectedInAccountingHeadUserGroupForDocumentDetailsService getAllUserGroupSelectedInAccountingHeadUserGroupForDocumentDetailsService { get; }
+    IGetDocumentDetailsCurrencyTypeService getDocumentDetailsCurrencyTypeService { get; }
+}

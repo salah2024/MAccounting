@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.IraqSection.UserSection.Customer.Queries.GetCustomerWithFullNameOrMobileForSiteApp;
+using Accounting.Application.Services.UserSection.Customer.Queries.GetCustomerWithFullNameOrMobileForSiteApp;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.IraqSection.UserSection.Customer.Queries.GetCustomerWithFullNameOrMobileForSiteApp;
+
+public interface IGetCustomerWithFullNameOrMobileForSiteAppIraqService
+{
+    ResultDto<List<ResultGetCustomerWithFullNameOrMobileForSiteAppIraqDto>> GetCustomerWithFullNameOrMobileForSiteAppIraq(
+        RequestGetCustomerWithFullNameOrMobileForSiteAppIraqDto request);
+}

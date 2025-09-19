@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.WorkFollowSection.WorkFollow.Queries.GetAllWorkFollowTypeForWorkFollowInsert;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.WorkFollowSection.WorkFollow.Queries.GetAllWorkFollowTypeForWorkFollowInsert;
+
+public interface IGetAllWorkFollowTypeForWorkFollowInsertService
+{
+    ResultDto<List<ResultAllWorkFollowTypeForWorkFollowInsertDto>> GetAllWorkFollowTypeForWorkFollowInsert();
+}

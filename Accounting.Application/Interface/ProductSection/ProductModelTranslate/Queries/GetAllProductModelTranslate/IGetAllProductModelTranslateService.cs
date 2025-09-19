@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.ProductSection.ProductModelTranslate.Queries.GetAllProductModelTranslate;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.ProductModelTranslate.Queries.GetAllProductModelTranslate;
+
+public interface IGetAllProductModelTranslateService
+{
+    ResultDto<List<ResultGetAllProductModelTranslateDto>> GetAllProductModelTranslate(RequestGetAllProductModelTranslateDto Request);
+}

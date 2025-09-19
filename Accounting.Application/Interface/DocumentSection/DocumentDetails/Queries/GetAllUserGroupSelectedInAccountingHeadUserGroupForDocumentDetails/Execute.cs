@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.DocumentSection.DocumentDetails.Queries.GetAllUserGroupSelectedInAccountingHeadUserGroupForDocumentDetails;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.DocumentDetails.Queries.GetAllUserGroupSelectedInAccountingHeadUserGroupForDocumentDetails;
+
+
+
+public interface IGetAllUserGroupSelectedInAccountingHeadUserGroupForDocumentDetailsService
+{
+    ResultDto<List<ResultGetAllUserGroupSelectedInAccountingHeadUserGroupForDocumentDetailsDto>>
+        GetAllUserGroupSelectedInAccountingHeadUserGroupForDocumentDetails(RequestGetAllUserGroupSelectedInAccountingHeadUserGroupForDocumentDetailsDto Request);
+}

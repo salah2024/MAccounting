@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.StoreHouseReceipt.Commands.DeleteStoreHouseReceiptPayingTypeMixedDocsMedia;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Commands.DeleteStoreHouseReceiptPayingTypeMixedDocsMedia;
+
+
+
+public interface IDeleteStoreHouseReceiptPayingTypeMixedDocsMediaService
+{
+    ResultDto DeleteStoreHouseReceiptPayingTypeMixedDocsMedia(RequestDeleteStoreHouseReceiptPayingTypeMixedDocsMediaDto request);
+}

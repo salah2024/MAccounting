@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.Store.ProductModelOff.Queries.StoreGetUnitForProductModelOff;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.Store.ProductModelOff.Queries.StoreGetUnitForProductModelOff;
+
+public interface IStoreGetUnitForInsertProductModelOffService
+{
+    ResultDto<ResultUnitsForInsertProductModelOffDto> GetUnitForInsertProductModelOff(RequestUnitsForInsertProductModelOffDto Request);
+}

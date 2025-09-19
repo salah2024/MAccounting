@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.SellFactorSection.SellFactor.Queries.GetAccountingHeadDefaultForSellFactor;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.SellFactorSection.SellFactor.Queries.GetAccountingHeadDefaultForSellFactor;
+
+public interface IGetAccountingHeadDefaultForSellFactorService
+{
+    ResultDto<List<ResultGetAccountingHeadDefaultForSellFactorDto>> GetAccountingHeadDefaultForSellFactor();
+}

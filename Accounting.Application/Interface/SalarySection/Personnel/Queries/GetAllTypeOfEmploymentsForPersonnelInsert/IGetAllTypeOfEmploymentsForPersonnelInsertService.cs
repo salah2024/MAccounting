@@ -1,0 +1,8 @@
+﻿using Accounting.Application.Services.SalarySection.Personnel.Queries.GetAllTypeOfEmploymentsForPersonnelInsert;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.SalarySection.Personnel.Queries.GetAllTypeOfEmploymentsForPersonnelInsert;
+public interface IGetAllTypeOfEmploymentsForPersonnelInsertService
+{
+    ResultDto<List<ResultGetAllTypeOfEmploymentsForPersonnelInsertDto>> GetAllTypeOfEmploymentsForPersonnelInsert();
+}

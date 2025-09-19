@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.SellPricesProductModelReceipt.Forms;
+using Accounting.Common.Dto;
+using Accounting.Common.Generate.Token;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.SellPricesProductModelReceipt.Commands.UpdateSellPricesProductModelReceipt;
+
+
+
+public interface IUpdateSellPricesProductModelReceiptService
+{
+    ResultDto UpdateSellPricesProductModelReceipt(SellPricesProductModelReceiptFrm reqFrm, ResultGetTokenDto resultGetTokenDto);
+}

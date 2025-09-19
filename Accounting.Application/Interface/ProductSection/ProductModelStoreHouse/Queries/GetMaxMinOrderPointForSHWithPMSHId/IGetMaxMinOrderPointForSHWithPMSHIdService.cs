@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Services.ProductSection.ProductModelStoreHouse.Queries.GetMaxMinOrderPointForSHWithPMSHId;
+using Accounting.Common.Dto;
+using Accounting.Common.Generate.Token;
+
+namespace Accounting.Application.Interface.ProductSection.ProductModelStoreHouse.Queries.GetMaxMinOrderPointForSHWithPMSHId;
+
+public interface IGetMaxMinOrderPointForSHWithPMSHIdService
+{
+    ResultDto<ResultMaxMinOrderPointForSHDto> GetMaxMinOrderPointForSHWithPMSHId(RequestMaxMinOrderPointForSHDto Request, ResultGetTokenDto resultGetTokenDto);
+}

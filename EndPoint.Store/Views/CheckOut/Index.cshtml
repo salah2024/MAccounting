@@ -1,0 +1,374 @@
+﻿<section class="inner-page" id="checkout-page">
+    <div class="container-fluid" id="page-hero">
+        <div class="row">
+            <div class="col-12">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 px-0">
+                            <h1 translate-key="PreFactor">پیش فاکتور</h1>
+                            <p translate-key="CompleteYourPurchaseByPayingTheInvoice">با تکیمل پرداخت فاکتور، خرید خود را تکمیل کنید.</p>
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="/" translate-key="FirstPage">صفحه نخست</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page" translate-key="PreFactor">پیش فاکتور</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="content">
+                    <div class="row" id="divCheckout">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<div id="ex1" class="modal">
+    <div class="row" style="background-color: #5c528e;height: 40px;color: #fff;padding: 10px 15px;">
+        <div class="col-12">
+            <div class="row">
+                <div class="col-6" style="text-align:right">
+                    <span>افزودن آدرس</span>
+                </div>
+                <div class="col-6" style="text-align:left">
+                    <a class="closeModalStyle" href="#" onclick="CloseModal()"> X </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12" style="background-color: #e3f1ff;">
+        <div class="row" style="margin:0px">
+            <div class="col-4" style="padding: 5px 10px;">
+                <input class="btn btn-success w-100" type="button" value="ذخیره" onclick="SaveAddress()" />
+            </div>
+        </div>
+    </div>
+    <div class="co-12 col-md-12 col-sm-12" style="padding: 10px 20px;">
+        <div class="row">
+            <div class="col-4 col-md-4 col-sm-4"><span class="spanStyleTitle" translate-key="telephone" style="text-align:left">تلفن: </span></div>
+            <div class="col-8 col-md-8 col-sm-8"><input class="form-control text-center order-number" id="Tel" type="text" /></div>
+        </div>
+        <div class="row" style="margin-top:5px">
+            <div class="col-4 col-md-4 col-sm-4"><span class="spanStyleTitle" translate-key="postalcode" style="text-align:left">کد پستی: </span></div>
+            <div class="col-8 col-md-8 col-sm-8"><input class="form-control text-center order-number" id="PostalCode" type="text" /></div>
+        </div>
+        <div class="row" style="margin-top:5px">
+            <div class="col-4 col-md-4 col-sm-4"><span class="spanStyleTitle" translate-key="postalcode">آدرس: </span></div>
+            <div class="col-12 col-md-12 col-sm-12">
+                <textarea class="form-control text-center order-number" id="Address">
+                </textarea>
+            </div>
+            <hr />
+            <div class="row"><span class="spanStyleTitle" translate-key="selectplace">انتخاب محل: </span></div>
+            <div class="row" id="divRoute" style="max-height:200px;overflow:auto;font-size: 13px;">
+            </div>
+        </div>
+        <input type="hidden" id="hdfRouteId" />
+        <input type="hidden" id="hdfATSActive" />
+        <input type="hidden" id="hdfATSTypeActive" />
+        @*<div class="row" style="background-color: #0a003c;height: 40px;color: #fff;padding: 10px 15px;">
+        <div class="col-12 col-md-12">
+        <div class="row">
+        <div class="col-3 col-md-3">
+        <input type="button" value="ذخیره" />
+        </div>
+        <div class="col-3 col-md-3">
+        <input type="button" value="بستن" />
+        </div>
+        </div>
+        </div>
+        </div>*@
+    </div>
+</div>
+<style>
+    .modal {
+        display: none;
+        position: fixed;
+        max-width: 400px;
+        box-sizing: border-box;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 10px #000;
+        text-align: right;
+        top: 10%;
+        right: calc(50vw - (400px / 2));
+        height: 600px;
+        z-index: 4;
+    }
+
+    .form-control {
+        padding: .17rem .75rem;
+    }
+
+    .spanStyleTitle {
+        font-size: 13px;
+    }
+
+    .address-to-send-active {
+        background-color: #cbcbff;
+    }
+
+    .address-to-send {
+        border: 1px solid #e8cbff !important;
+        margin-top: 2px;
+    }
+
+        .address-to-send:hover {
+            cursor: pointer;
+            background-color: #fafaff;
+            border: 1px solid #e8cbff !important;
+            margin-top: 2px;
+        }
+
+    .closeModalStyle {
+    }
+
+        .closeModalStyle:hover {
+            cursor: pointer;
+            color: red;
+        }
+
+    .unitNumStyle {
+        background-color: #f45050;
+        color: #fff;
+        padding: 1px 3px;
+        border-radius: 6px;
+        font-size: 11px;
+    }
+
+    .unitStyle {
+        background-color: #3834b0;
+        color: #fff;
+        padding: 1px 3px;
+        border-radius: 6px;
+        font-size: 11px;
+    }
+
+    .NotFilledStyle {
+        border: 1px solid red;
+    }
+</style>
+@section Scripts
+    {
+    <script>
+        window.addEventListener("load", (event) => {
+            CurrentLangId = $('#hdfCurrentLangId').val();
+            CurrentLang = localStorage.getItem("ActiveLang");
+            if (CurrentLang == null) {
+                CurrentLang = CurrentLangId;
+            }
+            $('#hdfCurrentLangId').val(CurrentLang);
+            //GetAllKeyForTranslate(CurrentLang);
+            GetAllMenu(CurrentLang);
+            GetCheckout(CurrentLang);
+            GetBrnds(CurrentLang);
+
+            $('#Tel').change(function () {
+                $('#Tel').removeClass('NotFilledStyle');
+            });
+
+            $('#PostalCode').change(function () {
+                $('#PostalCode').removeClass('NotFilledStyle');
+            });
+        });
+
+
+        function ATSActive(Id, Type, Obj) {
+            $('.address-to-send-active').each(function () {
+                this.removeClass('address-to-send-active');
+            });
+            $(Obj).addClass('address-to-send-active');
+            $('#hdfATSActive').val(Id);
+            $('#hdfATSTypeActive').val(Type);
+        }
+
+        function isNumber(value) {
+            return !isNaN(parseFloat(value)) && isFinite(value);
+        }
+
+
+        function SaveAddress() {
+            Tel = '';
+            PostalCode = '';
+            Address = '';
+            RouteId = $('#hdfRouteId').val();
+            if (RouteId != "") {
+                Tel = $('#Tel').val();
+                PostalCode = $('#PostalCode').val();
+                debugger;
+                if (Tel != '' && PostalCode != '') {
+                    if (isNumber(Tel) && isNumber(PostalCode)) {
+                        Address = $('#Address').val();
+                        Reciever = $('#Reciever').val();
+                        $.ajax({
+                            type: "POST",
+                            url: "Home/SaveUserAddress",
+                            contentType: "application/json; charset=utf-8",
+                            async: false,
+                            data: JSON.stringify({
+                                RouteId: RouteId,
+                                Tel: Tel,
+                                PostalCode: PostalCode,
+                                Address: Address,
+                                Reciever: Reciever
+                            }),
+                            success: function (response) {
+                                debugger;
+                                if (response != false) {
+                                    Swal.fire({
+                                        text: "آدرس بدرستی ثبت گردید",
+                                        icon: 'success',
+                                        confirmButtonText: 'تایید'
+                                    });
+                                    $('#hdfATSActive').val(response);
+                                    $('#hdfATSTypeActive').val('Self');
+                                    $('a.closeModalStyle').click();
+                                    CurrentLang = $('#hdfCurrentLangId').val();
+                                    GetCheckout(CurrentLang);
+                                }
+                                else {
+                                    Swal.fire({
+                                        text: "مشکل در درج",
+                                        icon: 'error',
+                                        confirmButtonText: 'تایید'
+                                    });
+                                }
+                            },
+                            error: function (response) {
+                            }
+                        });
+                    }
+                    else {
+                        $('#Tel').addClass('NotFilledStyle');
+                        $('#PostalCode').addClass('NotFilledStyle');
+                        Swal.fire({
+                            text: "موارد مشخص شده بایستی بصورت عدد وارد گردد",
+                            icon: 'warning',
+                            confirmButtonText: 'تایید'
+                        });
+                    }
+                }
+                else {
+                    $('#Tel').addClass('NotFilledStyle');
+                    $('#PostalCode').addClass('NotFilledStyle');
+                    Swal.fire({
+                        text: "لطفا موارد مشخص شده پر نمایید",
+                        icon: 'warning',
+                        confirmButtonText: 'تایید'
+                    });
+                }
+            }
+            else {
+                Swal.fire({
+                    text: "لطفا یک مسیر را انتخاب نمایید",
+                    icon: 'warning',
+                    confirmButtonText: 'تایید'
+                });
+            }
+        }
+
+        function modalShow() {
+            GetAllCountry();
+            $('#modelDark').show();
+            $('#ex1').show();
+        }
+
+        function CloseModal() {
+            $('#modelDark').hide();
+            $('#ex1').hide();
+        }
+
+        function GetAllCountry() {
+            CurrentLang = $('#hdfCurrentLangId').val();
+            $.ajax({
+                type: "POST",
+                url: "Home/GetAllCountryProvinceCityAreaRoute",
+                contentType: "application/json; charset=utf-8",
+                async: false,
+                data: JSON.stringify({
+                    LangName: CurrentLang
+                }),
+                success: function (response) {
+                    $('#divRoute').on('changed.jstree', function (e, data) {
+                        id = data.selected;
+                        $('#hdfRouteId').val(id[0]);
+                    }).jstree({
+                        'core': {
+                            "themes": { "icons": false },
+                            'data': response
+                        }
+                    });
+                },
+                error: function (response) {
+                }
+            });
+        }
+
+        function GetCheckout(CurrentLang) {
+            $.ajax({
+                type: "POST",
+                url: "CheckOut/GetAllCheckout",
+                contentType: "application/json; charset=utf-8",
+                async: false,
+                data: JSON.stringify({
+                    LangName: CurrentLang
+                }),
+                success: function (response) {
+                    $('#divCheckout').html(response);
+                },
+                error: function (response) {
+                }
+            });
+        }
+
+        function SaveOrder() {
+            Id = $('#hdfATSActive').val();
+            Type = $('#hdfATSTypeActive').val();
+            debugger;
+            if (Id != "") {
+                $.ajax({
+                    type: "POST",
+                    url: "Home/SaveOrder",
+                    contentType: "application/json; charset=utf-8",
+                    async: false,
+                    data: JSON.stringify({
+                        AddressId: Id,
+                        AddressType: Type
+                    }),
+                    success: function (response) {
+                        if (response.state == 'Success') {
+                            Swal.fire({
+                                text: "با تشکر، سفارش شما بدرستی ثبت گردید",
+                                icon: 'info',
+                                confirmButtonText: 'تایید'
+                            });
+                        }
+                        else {
+                            Swal.fire({
+                                text: response.message,
+                                icon: 'error',
+                                confirmButtonText: 'تایید'
+                            });
+                        }
+                    },
+                    error: function (response) {
+                    }
+                });
+            }
+            else {
+                Swal.fire({
+                    text: "آدرسی را جهت ارسال انتخاب نمایید",
+                    icon: 'warning',
+                    confirmButtonText: 'تایید'
+                });
+            }
+        }
+    </script>
+}

@@ -1,0 +1,22 @@
+﻿using Accounting.Application.Interface.StoreHouseReceiptSection.ChequeBookAndPaper.Commands.DeleteStorehouseReceiptChequePaper;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ChequeBookAndPaper.Commands.InsertStorehouseReceiptChequePaper;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ChequeBookAndPaper.Commands.UpdateStorehouseReceiptChequePaper;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ChequeBookAndPaper.Queries.GetActiveChequePaperWithChequeBookId;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ChequeBookAndPaper.Queries.GetAllChequeBook;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ChequeBookAndPaper.Queries.GetAllChequePaperWithChequeBookId;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ChequeBookAndPaper.Queries.GetAllStorehouseReceiptChequePaper;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ChequeBookAndPaper.Queries.GetStorehouseReceiptChequePaperWithId;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.StoreHouseReceipt.ChequeBookAndPaper;
+
+public interface IChequeBookAndPaperFacad
+{
+    IGetAllChequeBookService getAllChequeBookService { get; }
+    IGetAllChequePaperWithChequeBookIdService getAllChequePaperWithChequeBookIdService { get; }
+    IGetActiveChequePaperWithChequeBookIdService getActiveChequePaperWithChequeBookIdService { get; }
+    IGetStorehouseReceiptChequePaperWithIdService getStorehouseReceiptChequePaperWithIdService { get; }
+    IInsertStorehouseReceiptChequePaperService insertStorehouseReceiptChequePaperService { get; }
+    IGetAllStorehouseReceiptChequePaperService getAllStorehouseReceiptChequePaperService { get; }
+    IUpdateStorehouseReceiptChequePaperService updateStorehouseReceiptChequePaperService { get; }
+    IDeleteStorehouseReceiptChequePaperService deleteStorehouseReceiptChequePaperService { get; }
+}

@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.DocumentSection.Reports.Persons.Queries.GetAllUsersWithUserGroupForAllPersonsAccount;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.Reports.Persons.Queries.GetAllUsersWithUserGroupForAllPersonsAccount;
+
+public interface IGetAllUsersWithUserGroupForAllPersonsAccountService
+{
+    ResultDto<List<ResultGetAllUsersWithUserGroupForAllPersonsAccountDto>> GetAllUsersWithUserGroupForAllPersonsAccount();
+}

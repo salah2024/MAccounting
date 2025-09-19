@@ -1,0 +1,70 @@
+﻿<partial name="Login/_LoginStyles" />
+<section class="inner-page" id="contact-page" >
+    <div class="container-fluid" id="page-hero">
+        <div class="row">
+            <div class="col-12">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 px-0">
+                            <h1 translate-key="EnterToUserArea">ورود به ناحیه کاربری</h1>
+                            <p translate-key="EnterToSelfArea">وارد ناحیه کاربری خود شوید.</p>
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a href="/" translate-key="FirstPage">صفحه نخست</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page" translate-key="Login">ورود</li>
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-2 py-md-5" >
+        <div class="row" id="app">
+            
+            <div class="col-12 col-sm-10 offset-sm-1">
+                <div class="content">
+                    <div class="row">
+                        <div class="col-12 col-lg-5 text-center">
+                            <img src="assets/images/login.png" alt="">
+                        </div>
+                        <div class="col-12 col-lg-7 pt-5 pt-md-0 align-self-center">
+                            <div class="title">{{message}}</div>
+                            <p>با عضویت در سایت از همه امکانات سایت بهره مند شوید.</p>
+                            <div class="form-group">
+                                <label for="email" translate-key="UserName">نام کاربری :</label>
+                                <input v-model="UserName" type="text" class="form-control" >
+                            </div>
+                            <div class="form-group">
+                                <label for="password" translate-key="PassWord">کلمه عبور :</label>
+                                <input v-model="Password" type="password" class="form-control" id="password">
+                            </div>
+                            <div class="form-group">
+                                <a v-on:click.prevent="btnSubmit()" href="profile/personal-info.html">
+                                    <input type="submit" translate-key="EnterToUserArea" value="ورود به ناحیه کاربری" class="btn btn-success">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<partial name="Login/Script/_LoginScriptLayout"/>
+
+@section Scripts{
+    <script type="text/javascript">
+        window.addEventListener("load", (event) => {
+            CurrentLangId = $('#hdfCurrentLangId').val();
+            CurrentLang = localStorage.getItem("ActiveLang");
+            if (CurrentLang == null) {
+                CurrentLang = CurrentLangId;
+            }
+            GetAllKeyForTranslate(CurrentLang);
+            GetAllMenu(CurrentLang);
+        });
+    </script>
+}

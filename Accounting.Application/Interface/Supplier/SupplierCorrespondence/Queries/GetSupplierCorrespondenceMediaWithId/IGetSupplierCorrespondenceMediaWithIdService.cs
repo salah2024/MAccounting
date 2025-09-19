@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.Supplier.SupplierCorrespondence.Queries.GetSupplierCorrespondenceMediaWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.Supplier.SupplierCorrespondence.Queries.GetSupplierCorrespondenceMediaWithId;
+
+public interface IGetSupplierCorrespondenceMediaWithIdService
+{
+    Task<ResultDto<ResultSupplierCorrespondenceMediaWithIdDto>> GetSupplierCorrespondenceMediaWithId(RequestSupplierCorrespondenceMediaWithIdDto Request);
+}

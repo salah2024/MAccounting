@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Services.IraqSection.UserSection.Customer.Queries.GetOwnershipTypeForCustomerPlace;
+using Accounting.Application.Services.UserSection.CustomerPlaceInfo.Queries.GetOwnershipTypeForCustomerPlace;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.IraqSection.UserSection.CustomerPlaceInfo.Queries.GetOwnershipTypeForCustomerPlace;
+
+public interface IGetOwnershipTypeForCustomerPlaceIraqService
+{
+    ResultDto<List<ResultOwnershipTypeForCustomerPlaceIraqDto>> GetOwnershipTypeForCustomerPlaceIraq();
+}

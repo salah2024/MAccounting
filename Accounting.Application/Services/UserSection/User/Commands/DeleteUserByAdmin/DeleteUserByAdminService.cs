@@ -1,0 +1,78 @@
+﻿using Accounting.Application.Interface.DateTimeSection;
+using Accounting.Application.Interface.OtherSection.Context;
+using Accounting.Application.Interface.UserSection.User.Commands.DeleteUserByAdmin;
+using Accounting.Common.Constants;
+using Accounting.Common.Dto;
+using Accounting.Common.IdentityToolkit;
+using Accounting.Domain.Entities.Identity;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+
+namespace Accounting.Application.Services.UserSection.User.Commands.DeleteUserByAdmin;
+
+public class DeleteUserByAdminService(IDataBaseContext context, IHttpContextAccessor httpContextAccessor, IDateTimeService dateTimeService) : IDeleteUserByAdminService
+{
+    private readonly IDataBaseContext _context = context;
+    private readonly Guid? _userId = httpContextAccessor.HttpContext != null ? httpContextAccessor.HttpContext.GetLoggedInUserId() : null;
+    private readonly DateTime _now = dateTimeService.GetDateTimeNow();
+
+    public async Task<ResultDto> DeleteUserByAdmin(RequestDeleteUserDto Request)
+    {
+        clsUserInfo? CurrentUserInfo = await _context.Users.FirstOrDefaultAsync(x => x.Id == Request.UserInfoId);
+        if (CurrentUserInfo != null)
+        {
+            bool blnHasSellFactor = await _context.SellFactors.AnyAsync(x => x.BuyerId == Request.UserInfoId);
+            if (blnHasSellFactor)
+            {
+                string strMessageHasSellFactor = "Can Not Delete This User, has SellFactor";
+                return new ResultDto
+                {
+                    IsSuccess = false,
+                    Message = strMessageHasSellFactor,
+                };
+            }
+
+            bool blnHasStorehouseReceipt = await _context.StoreHouseReceipts.AnyAsync(x => x.UserInfoId == Request.UserInfoId);
+            if (blnHasStorehouseReceipt)
+            {
+                string strMessageHasStorehouseReceipt = "Can Not Delete This User, has StorehouseReceipt";
+                return new ResultDto
+                {
+                    IsSuccess = false,
+                    Message = strMessageHasStorehouseReceipt,
+                };
+            }
+
+            bool blnHasDocument = await _context.DocumentDetailses.AnyAsync(x => x.UserInfoId == Request.UserInfoId);
+            if (blnHasDocument)
+            {
+                string strMessageHasDocument = "Can Not Delete This User, has Document";
+                return new ResultDto
+                {
+                    IsSuccess = false,
+                    Message = strMessageHasDocument,
+                };
+            }
+
+            CurrentUserInfo.IsDeleted = true;
+            CurrentUserInfo.DeleterId = _userId;
+            CurrentUserInfo.RemoveDateTime = _now;
+            await _context.SaveChangesAsync();
+            string strMessage = ConstantKeys.DeleteDoneSuccessfully; //"Delete was successful";
+            return new ResultDto
+            {
+                IsSuccess = true,
+                Message = strMessage,
+            };
+        }
+        else
+        {
+            string strMessage = ConstantKeys.RecordNotFound; //"The record was not found";
+            return new ResultDto
+            {
+                IsSuccess = false,
+                Message = strMessage,
+            };
+        }
+    }
+}

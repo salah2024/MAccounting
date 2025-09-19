@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.Store.ProductModelOff.Queries.StoreGetAllUnitsForInsertProductModelOffGift;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.Store.ProductModelOff.Queries.StoreGetAllUnitsForInsertProductModelOffGift;
+
+public interface IStoreGetAllUnitsForInsertProductModelOffGiftService
+{
+    ResultDto<List<ResultUnitsForInsertProductModelOffGiftsDto>> GetUnitsForInsertProductModelOffGift(RequestUnitsForInsertProductModelOffGiftsDto Request);
+}

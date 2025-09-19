@@ -1,0 +1,40 @@
+﻿@model Accounting.Application.Dtos.RegisterUserEmailDto
+
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چالاککردنی هەژماری</title>
+</head>
+<body style="font-family: Tahoma, Arial, sans-serif; direction: rtl; text-align: right; background-color: #f4f4f4; padding: 20px;">
+
+    <table style="width:100%; background: #fff; border-radius: 10px; border: 2px solid #007bff; padding: 20px;">
+        <tr>
+            <td>
+                <h2 style="color: #333;">سڵاو @Model.FullName</h2>
+                <p style="color: #555; font-size: 16px;">
+                    سوپاس بۆ هەڵبژاردنی ئیشکردنی مەنا.
+                </p>
+                <p style="color: #555; font-size: 16px;">
+                    تێکەڵەی تێپەڕەوە لە سیستەم:
+                    @Model.Password
+                </p>
+                <p style="color: #555; font-size: 16px;">
+                    تکایە بەرەوپێشکردنی هەژمارت بەرەو دکەمه‌یه‌کی لەخوارەوە کرابە:
+                </p>
+                <div style="text-align: center; margin: 20px 0;">
+                    <a href="@Model.ActivationLink"
+                       style="background: #007bff; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 5px; font-size: 16px; display: inline-block;">
+                        چالاککردنی هەژماری
+                    </a>
+                </div>
+                <p style="text-align: center; color: #888; font-size: 14px;">
+                    ئەگەر ئیمەیڵەکەیە کە تۆ داواکردووتەوە، دەتوانیت بێ بەرەوپێشکردنی هیچ چالاکی بێنێیتەوە.
+                </p>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>

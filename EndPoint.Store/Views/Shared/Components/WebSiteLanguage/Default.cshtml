@@ -1,0 +1,25 @@
+﻿@using Accounting.Application.Services.Store.Language.Queries.StoreGetAllLanguages
+@model List<ResultGetAllLanguagesForStoreDto>
+
+@{
+    int Count = 1;
+    string CurrentLangId = "";
+}
+@foreach (var item in Model)
+{
+    if (item.Name!="en-US")
+    {
+    string ID = "Lang" + item.Name;
+    if (Count == 1)
+    {
+            CurrentLangId = item.Name;
+            <span id="@ID" class="spanLang" onclick="setActiveLang('@item.Name',this)">@item.Name | </span>
+    }
+    else
+    {
+        <span id="@ID" class="spanLang" onclick="setActiveLang('@item.Name',this)">@item.Name | </span>
+    }
+    Count++;
+    }
+}
+<input id="hdfCurrentLangId" type="hidden" value="@CurrentLangId"/>

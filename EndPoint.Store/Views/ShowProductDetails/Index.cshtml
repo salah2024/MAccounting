@@ -1,0 +1,170 @@
+﻿<div id="divProductDetails">
+</div>
+
+<input type="hidden" id="hdfAdditionalCode" />
+
+<style>
+    .boxUnitStyle {
+    }
+
+    .unitStyle {
+        position: relative;
+        top: -60px;
+        right: 50%;
+        z-index: 5;
+        background-color: #3834b0;
+        color: #fff;
+        padding: 5px;
+        border-radius: 6px;
+        font-size: 11px;
+    }
+</style>
+@section Scripts
+    {
+    <script type="text/javascript">
+        window.addEventListener("load", (event) => {
+            QS = getQueryParams(window.location.href);
+            QSValue = GetValueOffQueryString(QS);
+            $('#hdfAdditionalCode').val(QSValue);
+            CurrentLangId = $('#hdfCurrentLangId').val();
+            CurrentLang = localStorage.getItem("ActiveLang");
+            if (CurrentLang == null) {
+                CurrentLang = CurrentLangId;
+            }
+            ShowProductDetails(CurrentLang);
+            GetAllKeyForTranslate(CurrentLang);
+            GetAllMenu(CurrentLang);
+            Change();
+        });
+
+        function setActiveLang(Lang, Obj) {
+            localStorage.setItem("ActiveLang", Lang);
+            OldObj = $('.spanLangActive');
+            OldObj.removeClass('spanLangActive');
+            OldObj.addClass('spanLang');
+            $('#hdfCurrentLangId').val(Lang);
+            GetAllKeyForTranslate(Lang);
+            GetAllMenu(Lang);
+            GetBrnds(Lang);
+            ShowProductDetails(Lang);
+        }
+
+        function GetValueOffQueryString(QS) {
+            for (var i = 0; i < QS.length; i++) {
+                var urlparam = QS[i].split('=');
+                if (urlparam[0] == 'Product') {
+                    return urlparam[1];
+                }
+            }
+        }
+
+
+
+        function Change() {
+            var unit = $('#hdfUnits').val();
+            var unitCount = $('#hdfUnitCount').val();
+            var lstUnits = [];//["number","Package","Carton"];
+            var lstUnitCount = [];//[1,20,80];
+
+            var UnitSplit = unit.split(',');
+            for (i = UnitSplit.length - 2; i >= 0; i--) {
+                lstUnits.push(UnitSplit[i]);
+            }
+            var UnitCountSplit = unitCount.split(',');
+            for (i = UnitCountSplit.length - 2; i >= 0; i--) {
+                lstUnitCount.push(UnitCountSplit[i]);
+            }
+
+            var lstPMUOffsOffType = $('#hdfOffTypeName').val().split(',');//['%', '%', '%', '%', '%', '%', '%'];
+            var lstPMUOffsOffValue = $('#hdfOffValue').val().split(',');//[1,2,3,4,5,6,7];
+            var lstPMUOffsValue = $('#hdfValue').val().split(',');//[0.5,1,1.5,2,3,4,5];
+            var AllCount = $('#inputTedad').val();
+            //$('#divUnits').find('input').each(function () {
+            //    val = parseInt(this.value);
+            //    id=this.id;
+            //    UnitCount=0;
+            //    for(var i=0;i<=lstUnits.length-1;i++)
+            //    {
+            //        if(lstUnits[i]==id)
+            //           {
+            //               UnitCount=lstUnitCount[i];
+            //               break;
+            //           }
+            //    }
+            //    AllCount += UnitCount*val;
+            //});
+
+            debugger;
+            var LastLevelUnitCount = $('#hdfCountOfTopLevel').val();
+            var counter = 0;
+            var Count = AllCount;
+            var CountInOff = 0;
+            var CurrentOff = 0;
+            var CurrentOffType = 0;
+            var dStoreSellPrice = $('#hdfSellPrice').val();;
+            do {
+                CurrentOff = lstPMUOffsOffValue[counter];
+                CurrentOffType = lstPMUOffsOffType[counter];
+                CountInOff = lstPMUOffsValue[counter++] * LastLevelUnitCount;
+            } while ((CountInOff < Count) && (counter < lstPMUOffsValue.length - 1))
+            var AllOffItem = (CurrentOff / 100) * Count * dStoreSellPrice;
+            var FinalPrice = (Count * dStoreSellPrice) - AllOffItem;
+            $('#spanCurrentOff').html('  ' + CurrentOff + '  ' + CurrentOffType);
+            $('#spanAllCount').html('  ' + numberWithCommas(AllCount));
+            $('#spanOff').html('  ' + numberWithCommas(parseInt(AllOffItem)));
+            $('#spanFinalPrice').html('  ' + numberWithCommas(FinalPrice));
+
+            debugger;
+            lst = [];
+            for (var i = lstUnits.length - 1; i >= 0; i--) {
+                Count = Math.floor(AllCount / lstUnitCount[i]);
+                lst.push(Count);
+                Remain = AllCount % lstUnitCount[i];
+                AllCount = Remain;
+            }
+            co = lstUnits.length - 1;
+            $('#divUnits').find('input').each(function () {
+                this.value = lst[co--];
+            });
+        }
+
+        function AddToBascket(Code) {
+            ProductDate = $('#hdfProductDate').val();
+            ExpireDate = $('#hdfExpireDate').val();
+            PMSIds = $('#hdfPMPSIds').val();
+            strUnit = '';
+            debugger;
+            $('#divUnits').find('input').each(function () {
+                debugger;
+                id = this.id;
+                val = this.value;
+                strUnit += id + '_' + val + ',';
+            });
+            $.ajax({
+                type: "POST",
+                url: "Home/AddProductModelToCookie",
+                contentType: "application/json; charset=utf-8",
+                async: false,
+                data: JSON.stringify({
+                    ProductModelAdditionalCode: Code,
+                    UnitCount: strUnit,
+                    ProductDate: ProductDate,
+                    ExpireDate: ExpireDate,
+                    PMSIds: PMSIds
+                }),
+                success: function (response) {
+                    $('#divBasketCount').html(response);
+                    Swal.fire({
+                        text: "محصول به سبد شما اضافه گردید",
+                        icon: 'info',
+                        confirmButtonText: 'تایید'
+                    });
+                },
+                error: function (response) {
+                    debugger;
+                    console.log(response);
+                }
+            });
+        }
+    </script>
+}

@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.LanguageSection.Language_LanguageKeyValue.Queries.GetLanguageAndLanguageKeyValueEqualAll;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.LanguageSection.Language_LanguageKeyValue.Queries.GetLanguageAndLanguageKeyValueEqualAll;
+
+
+
+public interface IGetLanguageAndLanguageKeyValueEqualAllService
+{
+    public ResultDto<List<ResultGetAllLanguageAndLanguageKeyValueEqualDto>> GetLanguageAndLanguageKeyValueEqualAll(RequestGetAllLanguageAndLanguageKeyValueEqualDto Request);
+}

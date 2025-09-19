@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Services.DocumentSection.DocumentDetailsFiles.Commands.InsertNewDocumentDetailsFiles;
+using Accounting.Application.Services.DocumentSection.DocumentDetailsFiles.Forms;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.DocumentDetailsFiles.Commands.InsertNewDocumentDetailsFiles;
+
+public interface IInsertNewDocumentDetailsFilesService
+{
+    ResultDto<ResultAddNewDocumentDetailsFilesDto> InsertNewDocumentDetailsFiles(NewDocumentDetailsFilesFrm request);
+}

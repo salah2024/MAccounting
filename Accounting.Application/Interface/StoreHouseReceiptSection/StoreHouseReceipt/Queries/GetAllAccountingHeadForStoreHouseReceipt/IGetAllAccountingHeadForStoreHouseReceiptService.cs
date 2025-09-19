@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetAllAccountingHeadForStoreHouseReceipt;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetAllAccountingHeadForStoreHouseReceipt;
+
+
+
+public interface IGetAllAccountingHeadForStoreHouseReceiptService
+{
+    ResultDto<List<ResultGetAllAccountingHeadForStoreHouseReceiptDto>> GetAllAccountingHeadForStoreHouseReceipt();
+}

@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.ProductSection.ProductModelStoreHouse.Commands.DeleteProductModelStoreHouse;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.ProductModelStoreHouse.Commands.DeleteProductModelStoreHouse;
+
+public interface IDeleteProductModelStoreHouseService
+{
+    ResultDto DeleteProductModelStoreHouse(RequestDeleteProductModelStoreHouseDto request);
+}

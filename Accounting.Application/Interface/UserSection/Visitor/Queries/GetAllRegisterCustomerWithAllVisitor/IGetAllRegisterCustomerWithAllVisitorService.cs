@@ -1,0 +1,5 @@
+﻿namespace Accounting.Application.Interface.UserSection.Visitor.Queries.GetAllRegisterCustomerWithAllVisitor;
+
+public interface IGetAllRegisterCustomerWithAllVisitorService
+{
+}

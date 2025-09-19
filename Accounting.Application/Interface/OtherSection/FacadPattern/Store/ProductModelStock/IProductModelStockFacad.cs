@@ -1,0 +1,42 @@
+﻿using Accounting.Application.Interface.Store.ProductModelStock.Commands.DeleteProductModelStockOffInDate;
+using Accounting.Application.Interface.Store.ProductModelStock.Commands.DeleteProductModelStockOffInDateDetailsGift;
+using Accounting.Application.Interface.Store.ProductModelStock.Commands.DeleteProductModelStockOffInDateDetailsOff;
+using Accounting.Application.Interface.Store.ProductModelStock.Commands.InsertProductModelStock;
+using Accounting.Application.Interface.Store.ProductModelStock.Commands.StoreInsertProductModelOffForPMStock;
+using Accounting.Application.Interface.Store.ProductModelStock.Commands.StoreUpdateProductModelStock;
+using Accounting.Application.Interface.Store.ProductModelStock.Queries.GetAllProductModelPropertySubPropertyForUpdatePMStock;
+using Accounting.Application.Interface.Store.ProductModelStock.Queries.GetAllProductModelStock;
+using Accounting.Application.Interface.Store.ProductModelStock.Queries.GetAllProductModelWithCategoryIdForInsertProductModelStock;
+using Accounting.Application.Interface.Store.ProductModelStock.Queries.GetBrandForInsertProductModelStock;
+using Accounting.Application.Interface.Store.ProductModelStock.Queries.GetCategoryForInsertProductModelStock;
+using Accounting.Application.Interface.Store.ProductModelStock.Queries.GetProductModelMediaWithIdForPMS;
+using Accounting.Application.Interface.Store.ProductModelStock.Queries.GetStorehouseForInsertProductModelStock;
+using Accounting.Application.Interface.Store.ProductModelStock.Queries.GetUnitForInsertProductModelStock;
+using Accounting.Application.Interface.Store.ProductModelStock.Queries.StoreGetAllUnitsForInsertProductModelStockGift;
+using Accounting.Application.Interface.Store.ProductModelStock.Queries.StoreGetProductModelStockWithId;
+using Accounting.Application.Interface.Store.ProductModelStock.Queries.StoreGetUnitForInsertProductModelStockOff;
+using Accounting.Application.Interface.Store.ProductModelStock.Queries.StoreGetValueTypeForProductModelStockOff;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.Store.ProductModelStock;
+
+public interface IProductModelStockFacad
+{
+    IStoreInsertProductModelStockService storeInsertProductModelStockService { get; }
+    IGetAllProductModelWithCategoryIdForInsertProductModelStockService getAllProductModelWithCategoryIdForInsertProductModelStockService { get; }
+    IGetBrandForInsertProductModelStockService getBrandForInsertProductModelStockService { get; }
+    IStoreGetCategoryForInsertProductModelStockService storeGetCategoryForInsertProductModelStockService { get; }
+    IStoreGetStorehouseForInsertProductModelStockService storeGetStorehouseForInsertProductModelStockService { get; }
+    IGetUnitForInsertProductModelStockService getUnitForInsertProductModelStockService { get; }
+    IStoreGetAllUnitsForInsertProductModelStockGiftService storeGetAllUnitsForInsertProductModelStockGiftService { get; }
+    IGetAllProductModelStockService getAllProductModelStockService { get; }
+    IGetProductModelMediaWithIdForPMSService getProductModelMediaWithIdForPMSService { get; }
+    IStoreInsertProductModelOffForPMStockService storeInsertProductModelOffForPMStockService { get; }
+    IStoreUpdateProductModelStockService storeUpdateProductModelStockService { get; }
+    IStoreGetProductModelStockWithIdService storeGetProductModelStockWithIdService { get; }
+    IGetAllProductModelPropertySubPropertyForUpdatePMStockService getAllProductModelPropertySubPropertyForUpdatePMStockService { get; }
+    IStoreGetUnitForInsertProductModelStockOffService getUnitForInsertProductModelStockOffService { get; }
+    IStoreGetValueTypeForProductModelStockOffService storeGetValueTypeForProductModelStockOffService { get; }
+    IDeleteProductModelStockOffInDateService deleteProductModelStockOffInDateService { get; }
+    IDeleteProductModelStockOffInDateDetailsOffService deleteProductModelStockOffInDateDetailsOffService { get; }
+    IDeleteProductModelStockOffInDateDetailsGiftService deleteProductModelStockOffInDateDetailsGiftService { get; }
+}

@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.ProductSection.ProductModel.Queries.GetAllPropertySubPropertyForProductModel;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.ProductModel.Queries.GetAllPropertySubPropertyForProductModel;
+
+public interface IGetAllPropertySubPropertyForProductModelService
+{
+    ResultDto<List<ResultGetAllPropertySubPropertyForProductModelDto>> GetAllPropertySubPropertyForProductModel(RequestGetAllPropertySubPropertyForProductModelDto Request);
+}

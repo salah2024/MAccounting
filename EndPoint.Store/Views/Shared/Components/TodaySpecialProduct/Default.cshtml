@@ -1,0 +1,59 @@
+﻿@using Accounting.Application.Services.Store.ProductModel.Queries.GetAllProductModel
+@model ProductModelForStoreDto
+@{
+    string AllPath = "";
+    string AdditionalCode = "";
+    string strCategoryName = "";
+    string strProductModelShowName = "";
+    @if (Model != null)
+    {
+        AdditionalCode = Model.AdditionalCode;
+        strCategoryName = Model.CategoryName;
+        strProductModelShowName = Model.ProductModelShowName;
+        AllPath = Model.FilePath + "/" + Model.FileName;
+        if (AllPath == "/")
+        {
+            AllPath = "/Medias/ProductModel/no-pic.png";
+        }
+    }
+}
+
+<div class="col-12 col-sm-4 col-lg-5">
+    <a href="/ShowProductDetails?Product=@AdditionalCode"><div class="image h-100" style="background-image: url('@AllPath')"></div></a>
+</div>
+<div class="col-12 col-sm-8 col-lg-7 py-3">
+<div class="box-title">محصول ویژه</div>
+<div class="box-subtitle">فروش به مدت محدود</div>
+
+<a href="/ShowProductDetails?Product=@AdditionalCode">
+        <div class="product-title pt-4">@strCategoryName - @strProductModelShowName</div>
+</a>
+<div class="price py-2">
+    <span class="discounted">4.800.000 تومان</span>
+    <br class="d-sm-none">
+    <span class="pre">4.500.000 تومان</span>
+</div>
+<div class="cta pt-2">
+    <a href="/ShowProductDetails?Product=@AdditionalCode" class="hvr-icon-back">همین حالا بخرید <i class="fa fa-arrow-left hvr-icon"></i></a>
+</div>
+<div class="counter mt-3">
+    <div class="time-counter">
+        <div class="seconds count">
+            <div class="num">30</div>
+            <div class="label">ثانیه</div>
+        </div>
+        <div class="minutes count">
+            <div class="num">59</div>
+            <div class="label">دقیقه</div>
+        </div>
+        <div class="hours count">
+            <div class="num">13</div>
+            <div class="label">ساعت</div>
+        </div>
+        <div class="days count">
+            <div class="num">38</div>
+            <div class="label">روز</div>
+        </div>
+    </div>
+</div>
+</div>

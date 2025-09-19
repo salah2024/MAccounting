@@ -1,0 +1,8 @@
+﻿using Accounting.Application.Services.SalarySection.Personnel.Queries.GetAllTypeOfTaxExemptionForPersonnelInsert;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.SalarySection.Personnel.Queries.GetAllTypeOfTaxExemptionForPersonnelInsert;
+public interface IGetAllTypeOfTaxExemptionForPersonnelInsertService
+{
+    ResultDto<List<ResultGetAllTypeOfTaxExemptionForPersonnelInsertDto>> GetAllTypeOfTaxExemptionForPersonnelInsert();
+}

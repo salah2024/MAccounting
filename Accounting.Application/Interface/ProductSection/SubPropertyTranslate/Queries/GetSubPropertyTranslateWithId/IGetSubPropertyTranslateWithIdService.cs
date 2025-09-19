@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.ProductSection.SubPropertyTranslate.Queries.GetSubPropertyTranslateWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.SubPropertyTranslate.Queries.GetSubPropertyTranslateWithId;
+
+public interface IGetSubPropertyTranslateWithIdService
+{
+    ResultDto<ResultGetSubPropertyTranslateWithIdDto> GetSubPropertyTranslateWithId(RequestGetSubPropertyTranslateWithIdDto Request);
+}

@@ -1,0 +1,10 @@
+// Create country
+POST {{HostAddress}}/ProvinceCity/AddNewCountry
+Content-Type: application/json
+Authorization: {{UserToken}}
+
+{
+  "parentId": null,
+  "name": "Turkey",
+  "des": "0"
+}

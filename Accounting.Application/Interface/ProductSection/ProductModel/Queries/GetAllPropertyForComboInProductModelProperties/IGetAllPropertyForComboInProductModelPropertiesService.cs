@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.ProductSection.ProductModel.Queries.GetAllPropertyForComboInProductModelProperties;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.ProductModel.Queries.GetAllPropertyForComboInProductModelProperties;
+
+
+
+public interface IGetAllPropertyForComboInProductModelPropertiesService
+{
+    ResultDto<List<ResultGetAllPropertyForComboInProductModelPropertiesDto>> GetAllPropertyForComboInProductModelProperties();
+}

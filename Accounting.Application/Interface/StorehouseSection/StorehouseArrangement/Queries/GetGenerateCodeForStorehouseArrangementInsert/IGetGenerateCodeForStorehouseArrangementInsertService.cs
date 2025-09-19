@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StorehouseSection.StorehouseArrangement.Queries.GetGenerateCodeForStorehouseArrangementInsert;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StorehouseSection.StorehouseArrangement.Queries.GetGenerateCodeForStorehouseArrangementInsert;
+
+
+
+public interface IGetGenerateCodeForStorehouseArrangementInsertService
+{
+    ResultDto<ResultGetGenerateCodeForStorehouseArrangementDto> GetGenerateCodeForStorehouseArrangementInsert(RequestGetGenericCodeForStorehouseArrangementInsertDto request); 
+}

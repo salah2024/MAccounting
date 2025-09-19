@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.Store.ProductModel.Queries.GetProductModelWithAdditionalCode;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.Store.ProductModel.Queries.GetProductModelWithAdditionalCode;
+
+public interface IStoreGetProductModelWithAdditionalCodeService
+{
+    ResultDto<ResultGetProductModelWithAdditionalCodeDto> StoreGetProductModelAdditionalCode(RequestGetProductModelWithAdditionalCodeDto request);
+}

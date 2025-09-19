@@ -1,0 +1,217 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="Interface\Application\Users\Commands\UpSertSocialNumber\**" />
+		<Compile Remove="Interface\DocumentSection\AccountGroup\Queries\**" />
+		<Compile Remove="Interface\DocumentSection\Documents\Forms\**" />
+		<Compile Remove="Interface\Project\**" />
+		<Compile Remove="Interface\SellFactorSection\ProductModelSellFactor\Queries\GetAllCategoryTreeModelForProductModelSellFactor\**" />
+		<Compile Remove="Interface\SellFactorSection\ProductModelSellFactor\Queries\GetAllProductForProductModelSellFactor\**" />
+		<Compile Remove="Interface\SellFactorSection\ProductModelSellFactor\Queries\GetAllProductModelForProductModelSellFactor\**" />
+		<Compile Remove="Interface\SellFactorSection\SellFactor\Commands\InsertNewSellFactor\**" />
+		<Compile Remove="Interface\SellFactorSection\SellFactor\Queries\GetAllProductModelForSelFactor\**" />
+		<Compile Remove="Interface\StoreHouseReceiptSection\ProductModelStoreHouseReceiptReturn\Queries\GetAllPMInsertedInSRForStoreHouseReceiptReturnWithSRRId\**" />
+		<Compile Remove="Interface\StoreHouseReceiptSection\StoreHouseReceipt\Commands\InsertNewStoreHouseReceipt\**" />
+		<Compile Remove="Interface\UserSection\ToolsOnForm\**" />
+		<Compile Remove="Interface\UserSection\User\Commands\RegisterUserByAdminNationalCode\**" />
+		<Compile Remove="Interface\UserSection\User\Queries\GetUserAllDetailsForEdit\**" />
+		<Compile Remove="Services\ActiveCompany\**" />
+		<Compile Remove="Services\Application\Users\Commands\UpSertSocialNumber\**" />
+		<Compile Remove="Services\Common\StorehouseReceiptAutoDocumenting\**" />
+		<Compile Remove="Services\DocumentSection\DocumentDetailsFiles\Commands\UpdateDocumentDetailsFiles\**" />
+		<Compile Remove="Services\SellFactorSection\ProductModelSellFactor\Queries\GetAllCategoryTreeModelForProductModelSellFactor\**" />
+		<Compile Remove="Services\SellFactorSection\ProductModelSellFactor\Queries\GetAllProductForProductModelSellFactor\**" />
+		<Compile Remove="Services\SellFactorSection\ProductModelSellFactor\Queries\GetAllProductModelForProductModelSellFactor\**" />
+		<Compile Remove="Services\SellFactorSection\SellFactor\Commands\InsertNewSellFactor\**" />
+		<Compile Remove="Services\SellFactorSection\SellFactor\Queries\GetAllProductModelForSelFactor\**" />
+		<Compile Remove="Services\StoreHouseReceiptSection\StoreHouseReceipt\Commands\InsertNewStoreHouseReceipt\**" />
+		<Compile Remove="Services\UserSection\CompanyInfo\Commands\**" />
+		<Compile Remove="Services\UserSection\CompanyInfo\Queries\**" />
+		<Compile Remove="Services\DocumentSection\AccountGroup\Queries\**" />
+		<Compile Remove="Services\Project\**" />
+		<Compile Remove="Services\UserSection\ToolsOnForm\**" />
+		<Compile Remove="Services\UserSection\User\Commands\RegisterUserByAdminNationalCode\**" />
+		<Compile Remove="Services\UserSection\User\Queries\GetUserAllDetailsForEdit\**" />
+		<EmbeddedResource Remove="Interface\Application\Users\Commands\UpSertSocialNumber\**" />
+		<EmbeddedResource Remove="Interface\DocumentSection\AccountGroup\Queries\**" />
+		<EmbeddedResource Remove="Interface\DocumentSection\Documents\Forms\**" />
+		<EmbeddedResource Remove="Interface\Project\**" />
+		<EmbeddedResource Remove="Interface\SellFactorSection\ProductModelSellFactor\Queries\GetAllCategoryTreeModelForProductModelSellFactor\**" />
+		<EmbeddedResource Remove="Interface\SellFactorSection\ProductModelSellFactor\Queries\GetAllProductForProductModelSellFactor\**" />
+		<EmbeddedResource Remove="Interface\SellFactorSection\ProductModelSellFactor\Queries\GetAllProductModelForProductModelSellFactor\**" />
+		<EmbeddedResource Remove="Interface\SellFactorSection\SellFactor\Commands\InsertNewSellFactor\**" />
+		<EmbeddedResource Remove="Interface\SellFactorSection\SellFactor\Queries\GetAllProductModelForSelFactor\**" />
+		<EmbeddedResource Remove="Interface\StoreHouseReceiptSection\ProductModelStoreHouseReceiptReturn\Queries\GetAllPMInsertedInSRForStoreHouseReceiptReturnWithSRRId\**" />
+		<EmbeddedResource Remove="Interface\StoreHouseReceiptSection\StoreHouseReceipt\Commands\InsertNewStoreHouseReceipt\**" />
+		<EmbeddedResource Remove="Interface\UserSection\ToolsOnForm\**" />
+		<EmbeddedResource Remove="Interface\UserSection\User\Commands\RegisterUserByAdminNationalCode\**" />
+		<EmbeddedResource Remove="Interface\UserSection\User\Queries\GetUserAllDetailsForEdit\**" />
+		<EmbeddedResource Remove="Services\ActiveCompany\**" />
+		<EmbeddedResource Remove="Services\Application\Users\Commands\UpSertSocialNumber\**" />
+		<EmbeddedResource Remove="Services\Common\StorehouseReceiptAutoDocumenting\**" />
+		<EmbeddedResource Remove="Services\DocumentSection\DocumentDetailsFiles\Commands\UpdateDocumentDetailsFiles\**" />
+		<EmbeddedResource Remove="Services\SellFactorSection\ProductModelSellFactor\Queries\GetAllCategoryTreeModelForProductModelSellFactor\**" />
+		<EmbeddedResource Remove="Services\SellFactorSection\ProductModelSellFactor\Queries\GetAllProductForProductModelSellFactor\**" />
+		<EmbeddedResource Remove="Services\SellFactorSection\ProductModelSellFactor\Queries\GetAllProductModelForProductModelSellFactor\**" />
+		<EmbeddedResource Remove="Services\SellFactorSection\SellFactor\Commands\InsertNewSellFactor\**" />
+		<EmbeddedResource Remove="Services\SellFactorSection\SellFactor\Queries\GetAllProductModelForSelFactor\**" />
+		<EmbeddedResource Remove="Services\StoreHouseReceiptSection\StoreHouseReceipt\Commands\InsertNewStoreHouseReceipt\**" />
+		<EmbeddedResource Remove="Services\UserSection\CompanyInfo\Commands\**" />
+		<EmbeddedResource Remove="Services\UserSection\CompanyInfo\Queries\**" />
+		<EmbeddedResource Remove="Services\DocumentSection\AccountGroup\Queries\**" />
+		<EmbeddedResource Remove="Services\Project\**" />
+		<EmbeddedResource Remove="Services\UserSection\ToolsOnForm\**" />
+		<EmbeddedResource Remove="Services\UserSection\User\Commands\RegisterUserByAdminNationalCode\**" />
+		<EmbeddedResource Remove="Services\UserSection\User\Queries\GetUserAllDetailsForEdit\**" />
+		<None Remove="Interface\Application\Users\Commands\UpSertSocialNumber\**" />
+		<None Remove="Interface\DocumentSection\AccountGroup\Queries\**" />
+		<None Remove="Interface\DocumentSection\Documents\Forms\**" />
+		<None Remove="Interface\Project\**" />
+		<None Remove="Interface\SellFactorSection\ProductModelSellFactor\Queries\GetAllCategoryTreeModelForProductModelSellFactor\**" />
+		<None Remove="Interface\SellFactorSection\ProductModelSellFactor\Queries\GetAllProductForProductModelSellFactor\**" />
+		<None Remove="Interface\SellFactorSection\ProductModelSellFactor\Queries\GetAllProductModelForProductModelSellFactor\**" />
+		<None Remove="Interface\SellFactorSection\SellFactor\Commands\InsertNewSellFactor\**" />
+		<None Remove="Interface\SellFactorSection\SellFactor\Queries\GetAllProductModelForSelFactor\**" />
+		<None Remove="Interface\StoreHouseReceiptSection\ProductModelStoreHouseReceiptReturn\Queries\GetAllPMInsertedInSRForStoreHouseReceiptReturnWithSRRId\**" />
+		<None Remove="Interface\StoreHouseReceiptSection\StoreHouseReceipt\Commands\InsertNewStoreHouseReceipt\**" />
+		<None Remove="Interface\UserSection\ToolsOnForm\**" />
+		<None Remove="Interface\UserSection\User\Commands\RegisterUserByAdminNationalCode\**" />
+		<None Remove="Interface\UserSection\User\Queries\GetUserAllDetailsForEdit\**" />
+		<None Remove="Services\ActiveCompany\**" />
+		<None Remove="Services\Application\Users\Commands\UpSertSocialNumber\**" />
+		<None Remove="Services\Common\StorehouseReceiptAutoDocumenting\**" />
+		<None Remove="Services\DocumentSection\DocumentDetailsFiles\Commands\UpdateDocumentDetailsFiles\**" />
+		<None Remove="Services\SellFactorSection\ProductModelSellFactor\Queries\GetAllCategoryTreeModelForProductModelSellFactor\**" />
+		<None Remove="Services\SellFactorSection\ProductModelSellFactor\Queries\GetAllProductForProductModelSellFactor\**" />
+		<None Remove="Services\SellFactorSection\ProductModelSellFactor\Queries\GetAllProductModelForProductModelSellFactor\**" />
+		<None Remove="Services\SellFactorSection\SellFactor\Commands\InsertNewSellFactor\**" />
+		<None Remove="Services\SellFactorSection\SellFactor\Queries\GetAllProductModelForSelFactor\**" />
+		<None Remove="Services\StoreHouseReceiptSection\StoreHouseReceipt\Commands\InsertNewStoreHouseReceipt\**" />
+		<None Remove="Services\UserSection\CompanyInfo\Commands\**" />
+		<None Remove="Services\UserSection\CompanyInfo\Queries\**" />
+		<None Remove="Services\DocumentSection\AccountGroup\Queries\**" />
+		<None Remove="Services\Project\**" />
+		<None Remove="Services\UserSection\ToolsOnForm\**" />
+		<None Remove="Services\UserSection\User\Commands\RegisterUserByAdminNationalCode\**" />
+		<None Remove="Services\UserSection\User\Queries\GetUserAllDetailsForEdit\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Remove="Interface\OtherSection\FacadPattern\IProjectFacad.cs" />
+		<Compile Remove="Interface\OtherSection\FacadPattern\IToolsOnFormFacad.cs" />
+		<Compile Remove="Interface\OtherSection\FacadPattern\Users\ICreditLimitForCustomerFacad.cs" />
+		<Compile Remove="Interface\UserSection\User\Queries\CheckNationalCodeUser\ICheckNationalCodeUserService.cs" />
+		<Compile Remove="Services\Common\SellFactorAutoDocumenting\SellFactorAutoDocumentingService.cs" />
+		<Compile Remove="Services\Common\SellFactorAutoDocumenting\SellFactorClass.cs" />
+		<Compile Remove="Services\Common\SellFactorReturnAutoDocumenting\SellFactorReturnAutoDocumentingService.cs" />
+		<Compile Remove="Services\Common\StorehouseReceiptReturnAutoDocumenting\StorehouseReceiptReturnAutoDocumentingService.cs" />
+		<Compile Remove="Services\OtherSection\FacadPattern\ProjectFacad.cs" />
+		<Compile Remove="Services\OtherSection\FacadPattern\ToolsOnFormFacad.cs" />
+		<Compile Remove="Services\OtherSection\FacadPattern\Users\CreditLimitForCustomerFacad.cs" />
+		<Compile Remove="Services\ProductSection\ProductModel\Commands\InsertNewProductModel\ProductModelBarCodeDto.cs" />
+		<Compile Remove="Services\ProductSection\ProductModel\Commands\UpdateProductModel\ProductModelBarCodeForUpdateDto.cs" />
+		<Compile Remove="Services\ProductSection\ProductModel\Queries\GetProductModelWithId\ResultGetProductModelBarCodeWithIdDto.cs" />
+		<Compile Remove="Services\SellFactorSection\ProductModelSellFactor\Commands\InsertNewProductModelStockSellFactor\GetAllProductModelUnitsForInsertNewProductModelSellFactorDto.cs" />
+		<Compile Remove="Services\UserSection\User\Commands\RegisterUserAdminMoreInfo\ResultRegisterUserAdminMoreInfoDto.cs" />
+		<Compile Remove="Services\UserSection\User\Commands\RegisterUserAdminMoreInfo\ValidateUserWithRolesRegister.cs" />
+		<Compile Remove="Services\UserSection\User\Commands\UpdateUserByAdmin\UpdateUserByAdminService.cs" />
+		<Compile Remove="Services\UserSection\User\Queries\CheckNationalCodeUser\CheckNationalCodeUserService.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Remove="Services\DocumentSection\DocumentDetails\Commands\InsertNewDocumentDetails\InsertNewDocumentDetailsService.cs~RF27e7177.TMP" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Include="Interface\DocumentSection\AccountGroup\Queries\GetAccountGroupForDetails\IGetAccountGroupForDetailsService.cs" />
+		<Compile Include="Interface\DocumentSection\AccountGroup\Queries\GetAccountGroupWithIdService\IGetAccountGroupWithIdService.cs" />
+		<Compile Include="Interface\DocumentSection\AccountGroup\Queries\GetAllAccountGroup\IGetAllAccountGroupService.cs" />
+		<Compile Include="Interface\DocumentSection\AccountGroup\Queries\GetAllNatureAccountGroup\IGetAllNatureAccountGroupService.cs" />
+		<Compile Include="Interface\DocumentSection\AccountGroup\Queries\GetGenerateCodeForAccountGroupInsert\IGetGenerateCodeForAccountGroupInsertService.cs" />
+		<Compile Include="Services\DocumentSection\AccountGroup\Queries\GetAccountGroupForDetails\GetAccountGroupForDetailsService.cs" />
+		<Compile Include="Services\DocumentSection\AccountGroup\Queries\GetAccountGroupForDetails\RequestAccountGroupForDetailsDto.cs" />
+		<Compile Include="Services\DocumentSection\AccountGroup\Queries\GetAccountGroupForDetails\ResultAccountGroupForDetailsDto.cs" />
+		<Compile Include="Services\DocumentSection\AccountGroup\Queries\GetAccountGroupWithId\GetAccountGroupWithIdService.cs" />
+		<Compile Include="Services\DocumentSection\AccountGroup\Queries\GetAccountGroupWithId\RequestAccountGroupWithIdDto.cs" />
+		<Compile Include="Services\DocumentSection\AccountGroup\Queries\GetAccountGroupWithId\ResultAccountGroupWithIdDto.cs" />
+		<Compile Include="Services\DocumentSection\AccountGroup\Queries\GetAllAccountGroup\GetAllAccountGroupService.cs" />
+		<Compile Include="Services\DocumentSection\AccountGroup\Queries\GetAllAccountGroup\RequestGetAllAccountGroupDto.cs" />
+		<Compile Include="Services\DocumentSection\AccountGroup\Queries\GetAllAccountGroup\ResultGetAllAccountGroupDto.cs" />
+		<Compile Include="Services\DocumentSection\AccountGroup\Queries\GetAllNatureForAccountGroup\GetAllNatureForAccountGroupService.cs" />
+		<Compile Include="Services\DocumentSection\AccountGroup\Queries\GetAllNatureForAccountGroup\ResultAllNatureForAccountGroupDto.cs" />
+		<Compile Include="Services\DocumentSection\AccountGroup\Queries\GetGenerateCodeForAccountGroupInsert\GetGenerateCodeForAccountGroupInsertService.cs" />
+		<Compile Include="Services\DocumentSection\AccountGroup\Queries\GetGenerateCodeForAccountGroupInsert\RequestGetGenerateCodeForAccountGroupInsertDto.cs" />
+		<Compile Include="Services\DocumentSection\AccountGroup\Queries\GetGenerateCodeForAccountGroupInsert\ResultGetGenerateCodeForAccountGroupInsertDto.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Interface\Application\Pwa\CustomerPlace\Commands\" />
+		<Folder Include="Interface\Application\Pwa\Customer\Commands\" />
+		<Folder Include="Interface\DistributeSection\VisitorBasePlan\Commands\" />
+		<Folder Include="Interface\DistributeSection\VisitorRoutes\Queries\Get\" />
+		<Folder Include="Interface\DocumentSection\AccountingHeadRoleDate\Queries\" />
+		<Folder Include="Interface\DocumentSection\Documents\Queries\GetDocumentForDetails\" />
+		<Folder Include="Interface\OtherSection\FieldsForFilter\Commands\" />
+		<Folder Include="Interface\Permission\Queries\" />
+		<Folder Include="Interface\ProductSection\ProductModelUnit\Commands\" />
+		<Folder Include="Interface\ProductSection\ProductTranslate\Queries\" />
+		<Folder Include="Interface\SellFactorSection\SellFactor\Queries\IGetInvoiceProductsService\" />
+		<Folder Include="Interface\Store\User\LoginUser\Queries\" />
+		<Folder Include="Interface\Store\User\RegisterUser\Queries\" />
+		<Folder Include="Interface\UserSection\Customer\Commands\UpdateCustomerForSiteApp\" />
+		<Folder Include="Interface\UserSection\User\Queries\CheckNationalCodeUser\" />
+		<Folder Include="Services\Application\Pwa\CustomerPlace\Commands\" />
+		<Folder Include="Services\Application\Pwa\Customer\Commands\" />
+		<Folder Include="Services\Application\Setting\Forms\" />
+		<Folder Include="Services\Common\SellFactorAutoDocumenting\" />
+		<Folder Include="Services\DocumentSection\AccountingHeadRoleDate\Queries\" />
+		<Folder Include="Services\DocumentSection\AccountingHeadTranslate\Commands\InsertAccountingHeadTranslate\" />
+		<Folder Include="Services\DocumentSection\AccountingHeadTranslate\Commands\DeleteAccountingHeadTranslate\" />
+		<Folder Include="Services\DocumentSection\AccountingHeadTranslate\Commands\UpdateAccountingHeadTranslate\" />
+		<Folder Include="Services\DocumentSection\AccountingHeadTranslate\Forms\" />
+		<Folder Include="Services\DocumentSection\Documents\Queries\GetDocumentForDetails\" />
+		<Folder Include="Services\OtherSection\FacadPattern\Product\ProductModelUnit\" />
+		<Folder Include="Services\OtherSection\FieldsForFilter\Commands\" />
+		<Folder Include="Services\Permission\Queries\" />
+		<Folder Include="Services\ProductSection\ProductModelUnit\Commands\" />
+		<Folder Include="Services\ProductSection\PropertySubProperty\Forms\" />
+		<Folder Include="Services\SellFactorSection\SellFactorReturn\Forms\" />
+		<Folder Include="Services\SellFactorSection\SellFactor\Commands\InsertNewSellFactor\" />
+		<Folder Include="Services\Setting\QuestionSettingSection\Commands\" />
+		<Folder Include="Services\StoreHouseReceiptSection\StoreHouseReceipt\Commands\InsertNewStoreHouseReceipt\" />
+		<Folder Include="Services\Store\Product\Queries\" />
+		<Folder Include="Services\Store\User\LoginUser\Queries\" />
+		<Folder Include="Services\UserSection\CreditLimitForCustomer\Commands\" />
+		<Folder Include="Services\UserSection\CreditLimitForCustomer\Forms\" />
+		<Folder Include="Services\UserSection\CreditLimitForCustomer\Queries\" />
+		<Folder Include="Services\UserSection\User\Commands\ChangePasswordUserByAdmin\" />
+		<Folder Include="Services\UserSection\User\Queries\CheckNationalCodeUser\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="DbLogger.Core" Version="1.0.3" />
+		<PackageReference Include="FluentValidation" Version="11.11.0" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.8" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
+		<PackageReference Include="Nancy" Version="2.0.0" />
+		<PackageReference Include="NReco.VideoInfo" Version="1.2.0" />
+		<PackageReference Include="Recurly" Version="4.57.0" />
+		<PackageReference Include="Stimulsoft.Reports.Web.NetCore" Version="2024.3.4" />
+		<PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="6.7.1" />
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+		<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
+		<PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Accounting.Common\Accounting.Common.csproj" />
+		<ProjectReference Include="..\Accounting.Domain\Accounting.Domain.csproj" />
+	</ItemGroup>
+
+</Project>

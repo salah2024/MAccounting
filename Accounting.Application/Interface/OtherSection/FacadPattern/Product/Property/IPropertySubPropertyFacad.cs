@@ -1,0 +1,14 @@
+﻿using Accounting.Application.Interface.ProductSection.PropertySubProperty.Commands.DeleteAllPropertySubPropertyWithPropertyId;
+using Accounting.Application.Interface.ProductSection.PropertySubProperty.Commands.DeletePropertySubPropertyWithPropertyIdSubPropertyId;
+using Accounting.Application.Interface.ProductSection.PropertySubProperty.Commands.InsertNewPropertySubProperty;
+using Accounting.Application.Interface.ProductSection.PropertySubProperty.Queries.GetAllPropertySubProperty;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.Product.Property;
+
+public interface IPropertySubPropertyFacad
+{
+    IInsertNewPropertySubPropertyService insertNewPropertySubPropertyService { get; }
+    IDeletePropertySubPropertyWithPropertyIdSubPropertyIdService deletePropertySubPropertyWithPropertyIdSubPropertyIdService { get; }
+    IDeleteAllPropertySubPropertyWithPropertyIdService deleteAllPropertySubPropertyWithPropertyIdService { get; }
+    IGetAllPropertySubPropertyService getAllPropertySubPropertyService { get; }
+}

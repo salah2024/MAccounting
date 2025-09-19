@@ -1,0 +1,158 @@
+﻿@using Accounting.Application.Services.Store.Menu.Queries.GetAllMenu
+@model List<ResultGetAllMenuDto>
+<div id="main-nav">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="droopmenu-navbar dmarrow-down droopmenu-horizontal dmpos-top dmfade">
+                    <div class="droopmenu-inner">
+                        <div class="droopmenu-header">
+                            <a href="#" class="droopmenu-toggle"><i class="dm-burg"></i></a>
+                            <span class="d-md-none" translate-key="MenuStore">منوی فروشگاه</span>
+                        </div>
+                        <!-- Header Mega Menu-->
+                        <div class="droopmenu-nav">
+                            <div class="droopmenu-nav-wrap">
+                                <div class="droopmenu-navi">
+                                    <ul class="droopmenu">
+                                        <li class="droopmenu-parent" aria-haspopup="true">
+                                            <a href="#" aria-expanded="false"><i class="fa fa-bars"></i><span translate-key="ProductGroup">گروه های محصولات</span><em class="droopmenu-topanim"></em></a><div class="dm-arrow"></div>
+                                            <ul class="droopmenu-grid droopmenu-grid-9">
+                                                <li id="liMainMenu" class="droopmenu-tabs droopmenu-tabs-vertical">
+                                                    @{
+                                                        List<ResultGetAllMenuDto> AllMenu = Model;
+                                                        List<ResultGetAllMenuDto> lstParent = AllMenu.Where(x => x.ParentId == null).ToList();
+                                                        int Count = 1;
+                                                        foreach (var Parent in lstParent)
+                                                        {
+                                                            List<ResultGetAllMenuDto> lstLevel1 = AllMenu.Where(x => x.ParentId == Parent.Id).ToList();
+                                                            if (Count == 1)
+                                                            {
+                                                                <div class="droopmenu-tabsection droopmenu-tab-active">
+                                                                    <a class="droopmenu-tabheader" href="#"><span>@Parent.Name</span></a>
+                                                                    <div class="droopmenu-tabcontent">
+                                                                        <div class="droopmenu-row">
+                                                                            <ul class="droopmenu-col droopmenu-col8">
+                                                                            @{
+                                                                                <div>
+                                                                                @foreach (var Level1 in lstLevel1)
+                                                                                {
+                                                                                    <ul class="droopmenu-col droopmenu-col6">
+                                                                                        <li><h4><span>@Level1.Name</span></h4></li>
+                                                                                        @{
+                                                                                            List<ResultGetAllMenuDto> lstLevel2 = AllMenu.Where(x => x.ParentId == Level1.Id).ToList();
+                                                                                            foreach (var Level2 in lstLevel2)
+                                                                                            {
+                                                                                                <li><a href="./ShowProducts?Search=@Level2.RelatedTo"><span>@Level2.Name</span></a></li>
+                                                                                            }
+                                                                                        }
+                                                                                    </ul>
+                                                                                }
+                                                                                </div>
+                                                                            }
+                                                                            </ul>
+                                                                            <ul class="droopmenu-col droopmenu-col4 d-none d-lg-inline-block">
+                                                                                <li><img src="assets/images/megamenu/megamenu-image1.png" alt=""></li>
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            }
+                                                            else
+                                                            {
+                                                                <div class="droopmenu-tabsection">
+                                                                    <a class="droopmenu-tabheader" href="#"><span>@Parent.Name</span></a>
+                                                                    <div class="droopmenu-tabcontent">
+                                                                        <div class="droopmenu-row">
+                                                                            <ul class="droopmenu-col droopmenu-col8">
+                                                                            @{
+                                                                                <div>
+                                                                               @foreach (var Level1 in lstLevel1)
+                                                                               {
+                                                                                    <ul class="droopmenu-col droopmenu-col6">
+                                                                                        <li><h4><span>@Level1.Name</span></h4></li>
+                                                                                        @{
+                                                                                            List<ResultGetAllMenuDto> lstLevel2 = AllMenu.Where(x => x.ParentId == Level1.Id).ToList();
+                                                                                            foreach (var Level2 in lstLevel2)
+                                                                                            {
+                                                                                                <li><a href="./ShowProducts?Search=@Level2.RelatedTo"><span>@Level2.Name</span></a></li>
+                                                                                            }
+                                                                                        }
+                                                                                    </ul>
+                                                                               }
+                                                                               </div>
+                                                                            }
+                                                                            </ul>
+                                                                            <ul class="droopmenu-col droopmenu-col4 d-none d-lg-inline-block">
+                                                                                <li><img src="assets/images/megamenu/megamenu-image1.png" alt=""></li>
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            }
+                                                            Count++;
+                                                        }
+                                                    }
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li><a href="./AboutUs"><span translate-key="AboutUs">درباره ما</span><em class="droopmenu-topanim"></em></a></li>
+                                            <li class="droopmenu-parent" aria-haspopup="true">
+                                                <a href="#" aria-expanded="false"><span translate-key="StorePages">صفحات فروشگاه</span><em class="droopmenu-topanim"></em></a><div class="dm-arrow"></div>
+                                                <ul style="">
+                                                    <li><a href="./ShowProducts"><span translate-key="AllProducts">تمامی محصولات</span><sup></sup></a></li>
+                                                    @*<li><a href="./products-list.html">محصولات <sup>(لیست)</sup></a></li>
+                                                <li><a href="./products.html">جزئیات محصول</a></li>*@
+                                                </ul>
+                                            </li>
+                                            <li class="droopmenu-parent" aria-haspopup="true">
+                                                <a href="#" aria-expanded="false"><span translate-key="ContactStore">تماس با فروشگاه</span><em class="droopmenu-topanim"></em></a><div class="dm-arrow"></div>
+                                                <ul style="">
+                                                    <li><a href="./FAQ"><span translate-key="FAQ">سوالات متداول</span></a></li>
+                                                    <li><a href="./ContactUs"><span translate-key="ContactUs">تماس با ما</span></a></li>
+                                                </ul>
+                                            </li>
+                                            @*<li class="droopmenu-parent" aria-haspopup="true">
+                                        <a href="./blog.html" aria-expanded="false"><span>بلاگ آموزشی</span><em class="droopmenu-topanim"></em></a><div class="dm-arrow"></div>
+                                        <ul style="">
+                                        <li><a href="./blog.html"><span>آرشیو مطالب</span></a></li>
+                                        <li><a href="./blog-post.html"><span>داخلی بلاگ</span></a></li>
+                                        </ul>
+                                        </li>*@
+                                            <li class="droopmenu-parent" aria-haspopup="true">
+                                                <a href="#" aria-expanded="false"><span translate-key="OtherPages">سایر صفحات</span><em class="droopmenu-topanim"></em></a><div class="dm-arrow"></div>
+                                                <ul style="">
+                                                    <li><a href="#"><span translate-key="CompareProduct">مقایسه محصول</span></a></li>
+                                                    <li><a href="./Cart"><span translate-key="Basket">سبد خرید</span></a></li>
+                                                    <li><a href="./CheckOut"><span translate-key="PreFactor">پیش فاکتور</span></a></li>
+                                                    <li class="dm-bottom-separator"></li>
+                                                    <li><a href="./Login"><span translate-key="EnterToSite">ورود به سایت</span></a></li>
+                                                    <li><a href="./Register"><span translate-key="Register">عضویت در سایت</span></a></li>
+                                                    <li><a href="#"><span translate-key="RePassword">بازگردانی رمز عبور</span></a></li>
+                                                    <li class="dm-bottom-separator"></li>
+                                                    <li><a href="#"><span translate-key="Error404">خطای 404</span></a></li>
+                                                </ul>
+                                            </li>
+                                            <li class="droopmenu-parent" aria-haspopup="true">
+                                                <a href="profile/personal-info.html" aria-expanded="false"><span translate-key="Profile">پروفایل کاربری</span><em class="droopmenu-topanim"></em></a><div class="dm-arrow"></div>
+                                                <ul style="">
+                                                    <li><a href="profile/personal-info.html"><span translate-key="UserInfo">مشخصات کاربری</span></a></li>
+                                                    <li><a href="profile/factors.html"><span translate-key="Orders">سفارشات</span></a></li>
+                                                    <li><a href="profile/addresses.html"><span translate-key="Addresses">آدرس ها</span></a></li>
+                                                    <li><a href="profile/favorites.html"><span translate-key="Favorites">علاقه مندی ها</span></a></li>
+                                                </ul>
+                                            </li>
+                                        <li class="droopmenu-parent" aria-haspopup="true" style="background-color:blue">
+                                                <a style="color:#fff" href="./OrderProductListing" aria-expanded="false"><span translate-key="SendListingOrder">ارسال سفارش بصورت لیستی</span><em class="droopmenu-topanim"></em></a><div class="dm-arrow"></div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /Header Menu Menu -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

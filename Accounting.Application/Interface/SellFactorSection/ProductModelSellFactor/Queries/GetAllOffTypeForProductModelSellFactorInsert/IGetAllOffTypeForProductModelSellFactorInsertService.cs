@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.SellFactorSection.ProductModelSellFactor.Queries.GetAllOffTypeForProductModelSellFactorInsert;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Queries.GetAllOffTypeForProductModelSellFactorInsert;
+
+
+
+public interface IGetAllOffTypeForProductModelSellFactorInsertService
+{
+    ResultDto<List<ResultGetAllOffTypeForProductModelSellFactorInsertDto>> GetAllOffForProductModelSellFactorInsert();
+}

@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.LanguageSection.Language_LanguageKeyValue.Queries.GetLanguageAndLanguageKeyValueEqualWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.LanguageSection.Language_LanguageKeyValue.Queries.GetLanguageAndLanguageKeyValueEqualWithId;
+
+
+
+public interface IGetLanguageAndLanguageKeyValueEqualWithIdService
+{
+    ResultDto<ResultGetLanguageAndLanguageKeyValueEqualWithIdDto> GetLanguageAndLanguageKeyValueEqualWithId(
+        RequestGetLanguageAndLanguageKeyValueEqualWithIdDto request);
+}

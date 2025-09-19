@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ProductModelStoreHouseReceiptValues.Queries.GetUnitsForPMSHReceiptValues;
+using Accounting.Common.Dto;
+using Accounting.Common.Generate.Token;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceiptValues.Queries.GetUnitsForPMSHReceiptValues;
+
+
+
+public interface IGetUnitsForPMSHReceiptValuesService
+{
+    ResultDto<List<ResultUnitsForPMSHReceiptValuesDto>> GetUnitsForPMSHReceiptValues(RequestUnitsForPMSHReceiptValuesDto Request, ResultGetTokenDto resultGetTokenDto);
+}

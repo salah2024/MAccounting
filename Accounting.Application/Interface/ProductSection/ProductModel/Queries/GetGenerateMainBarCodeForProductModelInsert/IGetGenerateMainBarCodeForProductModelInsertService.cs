@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.ProductSection.ProductModel.Queries.GetGenerateMainBarCodeForProductModelInsert;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.ProductModel.Queries.GetGenerateMainBarCodeForProductModelInsert;
+
+public interface IGetGenerateMainBarCodeForProductModelInsertService
+{
+    ResultDto<ResultGetGenerateMainBarCodeForProductInsertDto> GetGenerateMainBarCodeForProductModelInsert(RequestGetGenerateMainBarCodeForProductInsertDto request);
+}

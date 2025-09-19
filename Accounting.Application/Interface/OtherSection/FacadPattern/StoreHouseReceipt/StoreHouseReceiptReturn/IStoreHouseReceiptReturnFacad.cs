@@ -1,0 +1,25 @@
+﻿using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceiptReturn.Queries.GetAllPMInsertedInSRWithSRRId;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceiptReturn.Commands.DeleteStoreHouseReceiptReturn;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceiptReturn.Commands.StoreHouseReceiptReturnConfirm;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceiptReturn.Commands.StoreHouseReceiptReturnReject;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceiptReturn.Queries.GetAllProductModelInStoreHouseReceiptReturn;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceiptReturn.Queries.GetAllStoreHouseReceiptReturn;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceiptReturn.Queries.GetAllStoreHouseReceiptReturnWithStoreHouseReceiptId;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.StoreHouseReceipt.StoreHouseReceiptReturn;
+
+public interface IStoreHouseReceiptReturnFacad
+{
+    IGetAllStoreHouseReceiptReturnWithStoreHouseReceiptIdService getAllStoreHouseReceiptReturnWithStoreHouseReceiptIdService { get; }
+    IGetAllStoreHouseReceiptReturnService getAllStoreHouseReceiptReturnService { get; }
+    IGetAllProductModelInStoreHouseReceiptReturnService getAllProductModelInStoreHouseReceiptReturnService { get; }
+    IDeleteStoreHouseReceiptReturnService deleteStoreHouseReceiptReturnService { get; }
+    IStoreHouseReceiptReturnConfirmService storeHouseReceiptReturnConfirmService { get; }
+    IStoreHouseReceiptReturnRejectService storeHouseReceiptReturnRejectService { get; }
+    IGetAllPMInsertedInSRWithSRRIdService getAllPMInsertedInSRWithSRRIdService { get; }
+}

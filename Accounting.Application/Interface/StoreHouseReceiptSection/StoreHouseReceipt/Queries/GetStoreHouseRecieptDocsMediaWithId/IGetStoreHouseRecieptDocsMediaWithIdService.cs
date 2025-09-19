@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetStoreHouseRecieptDocsMediaWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetStoreHouseRecieptDocsMediaWithId;
+
+
+
+public interface IGetStoreHouseRecieptDocsMediaWithIdService
+{
+    ResultDto<ResultStoreHouseReceiptDocsMediaWithIdDto> GetStoreHouseRecieptDocsMediaWithId(RequestStoreHouseReceiptDocsMediaWithIdDto Request);
+}

@@ -1,0 +1,19 @@
+﻿using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceiptReturn.Commands.InsertNewProductModelStoreHouseReceiptReturn;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceiptReturn.Commands.UpdateProductModelStoreHouseReceiptReturn;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceiptReturn.Queries.GetAllPMInsertedInSHRForStoreHouseReceiptReturn;
+using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceiptReturn.Queries.GetAllPMInStoreHouseReceiptReturn;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.StoreHouseReceipt.ProductModelStoreHouseReceiptReturn;
+
+public interface IProductModelStoreHouseReceiptReturnFacad
+{
+    IInsertNewProductModelStoreHouseReceiptReturnService insertNewProductModelStoreHouseReceiptReturnService { get; }
+    IUpdateProductModelStoreHouseReceiptReturnService updateProductModelStoreHouseReceiptReturnService { get; }
+    IGetAllPMInsertedInSHRForStoreHouseReceiptReturnService getAllPMInsertedInSHRForStoreHouseReceiptReturnService { get; }
+    IGetAllPMInStoreHouseReceiptReturnService getAllPMInStoreHouseReceiptReturnService { get; }
+}

@@ -1,0 +1,27 @@
+﻿<script>
+	var app = new Vue({
+		el: '#app',
+		data: {
+			message: 'عضویت ',
+			confirmCodeInput : false,
+			confirmCode : '',
+			phoneNumber :'',
+			btnText:'ارسال کد تایید',
+			phoneNumberInput:true,
+			sendServer : false,
+			errors:[]
+
+		},
+		methods: {
+			btnSubmit: function () {
+				Swal.fire({
+					text: "برای ثبت نام در سیستم با پشتیبانی تماس بگیرید",
+					icon: 'warning',
+					confirmButtonText: 'تایید'
+				});
+			}
+		}
+	})
+</script>
+<script src="/assets/plugins/jquery/dist/jquery.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>

@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Services.IraqSection.UserSection.Customer.Queries.GetCustomerPlaceMediaWithId;
+using Accounting.Application.Services.UserSection.CustomerPlaceInfo.Queries.GetCustomerPlaceMediaWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.IraqSection.UserSection.CustomerPlaceInfo.Queries.GetCustomerPlaceMediaWithId;
+
+public interface IGetCustomerPlaceMediaWithIdIraqService
+{
+    ResultDto<ResultCustomerPlaceMediaWithIdIraqDto> GetCustomerPlaceMediaWithIdIraq(RequestCustomerPlaceMediaWithIdIraqDto Request);
+}

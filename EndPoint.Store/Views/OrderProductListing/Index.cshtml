@@ -1,0 +1,757 @@
+﻿<section class="inner-page" id="products-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="content">
+                    <div class="row">
+                        <div class="col-12 col-lg-3 px-3 px-lg-0"></div>
+                        <div class="col-12 col-lg-9 px-0 pl-lg-0 pr-lg-2 mt-2 mt-lg-0">
+                            <a onclick=SaveOrder()>
+                                <div class="btn btn-success btn-sm text-right px-4 px-lg-2 px-xl-4 btn-add-to-basket SaveOrderButtonStyle">ثبت سفارش</div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div id="divBrand">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-lg-3 px-3 px-lg-0">
+                            <!-- Side Panel -->
+                            <div class="accordion filters-container">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingOne">
+                                        <button class="accordion-button py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                            <span translate-key="ProductsGroup">گروه های محصولات</span>
+                                        </button>
+                                    </h2>
+                                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                    </div>
+                                </div>
+                            </div>
+
+                            @*<div class="accordion filters-container mt-3">
+                            <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+                            <span translate-key="PriceRange">محدوده قیمت</span>
+                            </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                            <div class="accordion-body">
+                            <div class="row">
+                            <span id="spanSetLimitPrice" style="text-align: center;color: gold;"></span>
+                            </div>
+                            <div class="row">
+                            <div class="col-12 py-1 px-4 mt-3">
+                            <div id="steps-slider" dir="rtl"></div>
+                            </div>
+                            <div class="col-6 text-center price-range mt-3">
+                            <div>از</div>
+                            <div id="price-range-from">10000</div>
+                            <div>تومان</div>
+                            </div>
+                            <div class="col-6 text-center price-range mt-3">
+                            <div>از</div>
+                            <div id="price-range-to">5000000</div>
+                            <div>تومان</div>
+                            </div>
+                            <div class="col-6 text-center py-2">
+                            <div id="btnSetLimitPrice" class="btn btn-warning" onclick="SetLimitPrice()" style="font-size:12px;border: unset;">اعمال محدوده</div>
+                            </div>
+                            <div class="col-6 text-center py-2">
+                            <div class="btn btn-del" onclick="DelLimitPrice()" style="font-size:12px;background-color: red;color: #fff;border: unset;">حذف محدوده</div>
+                            </div>
+                            </div>
+                            </div>
+                            </div>
+                            </div>
+                            </div>*@
+
+                            <div class="accordion filters-container mt-3">
+                                <div class="accordion-item">
+                                    <div id="collapseThree" class="accordion-collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                        <div class="accordion-body pb-2">
+                                            <div class="form-group">
+                                                <input type="checkbox" id="only-available" onchange="ChangeOnlyExistProduct()">
+                                                <label for="only-available" translate-key="OnlyAvailableItems">فقط کالاهای موجود</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- /Side Panel -->
+                        </div>
+                        <div class="col-12 col-lg-9 px-0 pl-lg-0 pr-lg-2 mt-2 mt-lg-0">
+                            <!-- Filters -->
+                            <div id="order-filters">
+                                <div class="container">
+                                    <div class="row">
+                                        @*<div class="col-12 col-sm-10 my-1">
+                                        <span class="d-block d-sm-inline-block" translate-key="OrderBy">مرتب سازی بر اساس:</span>
+                                        <span class="order-filter d-block d-sm-inline-block active">جدیدترین</span>
+                                        <span class="order-filter d-block d-sm-inline-block">پربازدیدترین</span>
+                                        <span class="order-filter d-block d-sm-inline-block">پرفروش‌ترین</span>
+                                        <span class="order-filter d-block d-sm-inline-block">ارزان‌ترین</span>
+                                        </div>*@
+                                        <div class="col-12 col-sm-2 pt-1 text-end">
+                                            @* <span>
+                                            <a onclick="ShowProductListClick()" class="products-view-type active"><i class="fa fa-th-list"></i></a>
+                                            <a onclick="ShowProductClick()" class="products-view-type"><i class="fa fa-th"></i></a>
+                                            </span>*@
+                                            <span translate-key="Count"> تعداد : </span>
+                                            <span id="spanItemCount"></span>
+                                            <span translate-key="Product"> کالا </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /Filters -->
+                            @*<div class="mt-2" id="pager">*@
+                            <div class="container">
+                                <div class="row row-cols-1 gx-md-4" id="divPro">
+                                    <!-- Products -->
+                                    @{
+                                        string CategoryId = "";
+                                        string BrandId = "";
+                                        string GuildId = "";
+                                        //var MenuName = Context.Request.Query["MenuName"].ToString();
+                                        //var Search = Context.Request.Query["Search"].ToString();
+                                        //var Brand = Context.Request.Query["Brand"].ToString();
+                                        //if (MenuName != "")
+                                        //{
+                                        //    switch (MenuName.ToLower())
+                                        //    {
+                                        //        case "electrical":
+                                        //            {
+                                        //                CategoryId = "0C1586F5-25BD-4260-8A15-3D054756A6AF";
+                                        //                break;
+                                        //            }
+                                        //        case "cooler":
+                                        //            {
+                                        //                CategoryId = "368abaca-253e-4ae8-9ea1-9665408abb76";
+                                        //                break;
+                                        //            }
+                                        //        case "spry":
+                                        //            {
+                                        //                CategoryId = "6e43719d-e431-43fa-a3bf-640133b89e81";
+                                        //                break;
+                                        //            }
+                                        //        case "oil":
+                                        //            {
+                                        //                CategoryId = "be51b799-a548-4230-8c6e-a6a3c0205717";
+                                        //                break;
+                                        //            }
+                                        //        case "shasi":
+                                        //            {
+                                        //                CategoryId = "a2289cb5-5b3a-43da-9ed6-b9dd09beb9dd";
+                                        //                break;
+                                        //            }
+                                        //        case "roling":
+                                        //            {
+                                        //                CategoryId = "0e2a5cd3-8091-4b34-9162-546f2ab99e7d";
+                                        //                break;
+                                        //            }
+                                        //        case "indistry":
+                                        //            {
+                                        //                CategoryId = "16dcf033-68a9-47a3-ae08-0e15cf004f44";
+                                        //                break;
+                                        //            }
+                                        //    }
+                                        //}
+                                        //else if (Search != "")
+                                        //{
+                                        //    CategoryId = Search;
+                                        //}
+                                        //else if (Brand != "")
+                                        //{
+                                        //    BrandId = Brand;
+                                        //}
+                                        //else
+                                        //    CategoryId = null;
+                                        //RequestStoreGetAllProductModelDto request = new RequestStoreGetAllProductModelDto
+                                        //{
+                                        //    CategoryId = CategoryId,
+                                        //    BrandId = BrandId,
+                                        //    Filter = null,
+                                        //    MaxPrice = null,
+                                        //    MinPrice = null,
+                                        //    ProductId = null,
+                                        //    Page = 1,
+                                        //    PageSize = 9,
+                                        //    OnlyAvailable = false
+                                        //};
+                                        //<vc:show-product-model request="@request"></vc:show-product-model>
+                                    }
+                                    <!-- /Products -->
+                                </div>
+                                <div id="divLoadingData" style="height:50px;background-color:#fff;text-align:center;direction:ltr;display:none">loading...</div>
+                            </div>
+                            @*</div>*@
+                            @*<div class="container">
+                            <div class="row">
+                            <div class="col-12">
+                            <div id="pagination-bg">
+                            <ul class="pagination justify-content-center pagination-sm"></ul>
+                            </div>
+                            </div>
+                            </div>
+                            </div>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <input type="hidden" id="hdfCategory" value="@CategoryId" />
+    <input type="hidden" id="hdfBrand" value="@BrandId" />
+    <input type="hidden" id="hdfGuild" value="@GuildId" />
+    <input type="hidden" id="hdfQueryString" value="" />
+    <input type="hidden" id="hdfShowType" value="2" />
+    <input id="hdfPageSize" type="hidden" value="10" />
+    <input id="hdfMinPrice" type="hidden" value="" />
+    <input id="hdfMaxPrice" type="hidden" value="" />
+    <input id="hdfSetLimitPrice" type="hidden" value="false" />
+    <input id="hdfCurrentLang" type="hidden" value="" />
+    <input id="hdfCurrentPage" type="hidden" value="2" />
+    <input id="hdfIsProccess" type="hidden" value="false" />
+</section>
+
+<style>
+
+
+    .product-box-row:hover .details{
+        background-color:unset !important;
+    }
+
+        .classSetLimitPrice {
+            border: 2px solid gold;
+        }
+
+        .product-box-row .image {
+            min-height: unset;
+        }
+
+        .SaveOrderButtonStyle {
+            padding: 7px 12px !important;
+            position: fixed;
+            left: 0px;
+            border-radius: 0px 3px 3px 0px;
+            width: 100px;
+            z-index: 555;
+        }
+
+        .NumberUnitStyle {
+            text-align: center;
+            padding: 1px;
+            background-color: unset;
+            color: #000;
+            height: 15px;
+            font-size: 12px;
+            border: none;
+            border-radius: 0px;
+            width: 100%;
+        }
+
+        .SpanUnitStyle {
+            font-size: 11px;
+            background-color: #aa7c27;
+            border-radius: 4px;
+            padding: 1px 5px;
+            color: #fff;
+            width: 100%;
+        }
+
+        strong {
+            font-size: 13px;
+        }
+
+        .product-box .image .on-sale-badge {
+            margin: 0px
+        }
+
+</style>
+<script type="text/javascript">
+    window.addEventListener("load", (event) => {
+        QS = getQueryParams(window.location.href);
+        $('#hdfQueryString').val(QS);
+
+        CurrentLangId = $('#hdfCurrentLangId').val();
+        CurrentLang = localStorage.getItem("ActiveLang");
+        if (CurrentLang == null) {
+            CurrentLang = CurrentLangId;
+        }
+        $('#hdfCurrentLang').val(CurrentLang);
+
+        GetAllKeyForTranslate(CurrentLang);
+        GetAllMenu(CurrentLang);
+        FirstLoad(CurrentLang);
+        GetAllCategory(CurrentLang);
+        /////
+        GetBrndsInListOrder(CurrentLang);
+        /////
+        AddingProductWhenScrolling();
+    });
+    //////////
+    function BrandFilterClick(BrandId) {
+        $('#hdfCategory').val('');
+        $('#hdfBrand').val(BrandId);
+        CurrentLang = $('#hdfCurrentLang').val();
+        FirstLoad(CurrentLang);
+    }
+    //////////
+    function GetBrndsInListOrder(langName) {
+        $.ajax({
+            type: "POST",
+            url: "Home/GetAllBrandForListOrder",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                LangName: langName
+            }),
+            success: function (response) {
+                $('#divBrand').html(response);
+            },
+            error: function (response) {
+            }
+        });
+    }
+    ///
+    function GetAllCategory(CurrentLang) {
+        $.ajax({
+            type: "POST",
+            url: "Category/GetAllCategory",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                LangName: CurrentLang
+            }),
+            success: function (response) {
+                debugger;
+                $('#collapseOne').on('changed.jstree', function (e, data) {
+                    id = data.selected;
+                    GetDataWithCategorySelected(id[0]);
+                }).jstree({
+                    'core': {
+                        "themes": { "icons": false },
+                        'data': response
+                    }
+                });
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+    function GetDataWithCategorySelected(id) {
+        $('#hdfBrand').val('');
+        $('#hdfCategory').val(id);
+        CurrentLang = $('#hdfCurrentLang').val();
+        FirstLoad(CurrentLang);
+    }
+
+    function SaveOrder() {
+        var lst = [];
+        $('#divPro').find(':input[type="number"]').each(function () {
+            Value = this.value;
+            Code = this.id.split('_')[1];
+            ProductDate = $('#hdfProductDate_' + Code).val();
+            ExpireDate = $('#hdfExpireDate_' + Code).val();
+            PMSId = $('#hdfPMPSIds_' + Code).val();
+
+            if (Value != 0) {
+                Obj = {
+                    ProductModelAdditionalCode: Code,
+                    Count: Value,
+                    ProductDate: ProductDate,
+                    ExpireDate: ExpireDate,
+                    PMSIds: PMSId
+                }
+                lst.push(Obj);
+            }
+        });
+        $.ajax({
+            type: "POST",
+            url: "Home/AddProductModelToBasketBulk",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify(lst),
+            success: function (response) {
+                $('#divBasketCount').html(response);
+                Swal.fire({
+                    text: "محصولات به سبد شما اضافه گردید",
+                    icon: 'info',
+                    confirmButtonText: 'تایید'
+                });
+            },
+            error: function (response) {
+                Swal.fire({
+                    html: "<div>تعداد محصولات زیر دردسترس نمیباشد</div><div>" + response.responseText + "</div>",
+                    //text:" تعداد محصولات زیر دردسترس نمیباشد "+ response.responseText,
+                    icon: 'error',
+                    confirmButtonText: 'تایید'
+                });
+            }
+        });
+    }
+
+    function AddingProductWhenScrolling() {
+        $(window).scroll(function (e) {
+            PageNumber = $('#hdfPageNumber').val();
+            PageNumberRemain = $('#hdfPageNumberRemain').val();
+            var elementHeight = this.screen.height;
+            var scrollFromTop = this.scrollY;
+            IsProccess = $('#hdfIsProccess').val();
+            if (IsProccess == 'false') {
+                CurrentPage = parseInt($('#hdfCurrentPage').val());
+                if (PageNumberRemain != 0) {
+                    PageNumber = parseInt(PageNumber) + 1;
+                }
+                if (CurrentPage <= PageNumber) {
+                    $('#divLoadingData').show();
+                    if (scrollFromTop + 400 + (CurrentPage * 120) >= (elementHeight * (CurrentPage - 1))) {
+                        CurrentLang = $('#hdfCurrentLang').val();
+                        LoadData(CurrentLang, CurrentPage, true)
+                    }
+                }
+            }
+        });
+    }
+
+    function inputCountChange(obj) {
+        idSplit = obj.id.split('_');
+        var lstPMUOffsOffType = $('#hdfOffTypeName_' + idSplit[1]).val().split(',');//['%', '%', '%', '%', '%', '%', '%'];
+        var lstPMUOffsOffValue = $('#hdfOffValue_' + idSplit[1]).val().split(',');//[1,2,3,4,5,6,7];
+        var lstPMUOffsValue = $('#hdfValue_' + idSplit[1]).val().split(',');//[0.5,1,1.5,2,3,4,5];
+
+        var unit = $('#hdfUnits_' + idSplit[1]).val();
+        var unitCount = $('#hdfUnitCount_' + idSplit[1]).val();
+        var lstUnits = [];//["number","Package","Carton"];
+        var lstUnitCount = [];//[1,20,80];
+
+        var UnitSplit = unit.split(',');
+        for (i = UnitSplit.length - 2; i >= 0; i--) {
+            lstUnits.push(UnitSplit[i]);
+        }
+        var UnitCountSplit = unitCount.split(',');
+        for (i = UnitCountSplit.length - 2; i >= 0; i--) {
+            lstUnitCount.push(UnitCountSplit[i]);
+        }
+        var AllCount = obj.value;
+        var hdfCountOfTopLevelName = "hdfCountOfTopLevel_" + idSplit[1];
+        var LastLevelUnitCount = $('#' + hdfCountOfTopLevelName).val();
+        var counter = 0;
+        var Count = AllCount;
+        var CountInOff = 0;
+        var CurrentOff = 0;
+        var CurrentOffType = 0;
+        var dStoreSellPrice = $('#hdfSellPrice_' + idSplit[1]).val();;
+        do {
+            CurrentOff = lstPMUOffsOffValue[counter];
+            CurrentOffType = lstPMUOffsOffType[counter];
+            CountInOff = lstPMUOffsValue[counter++] * LastLevelUnitCount;
+        } while ((CountInOff < Count) && (counter < lstPMUOffsValue.length - 1))
+        var AllOffItem = (CurrentOff / 100) * Count * dStoreSellPrice;
+        var FinalPrice = (Count * dStoreSellPrice) - AllOffItem;
+        $('#spanCurrentOff_' + idSplit[1]).html('  ' + CurrentOff + '  ' + CurrentOffType);
+        //$('#spanAllCount').html('  ' + numberWithCommas(AllCount));
+        $('#spanOff_' + idSplit[1]).html('  ' + numberWithCommas(parseInt(AllOffItem)));
+        $('#spanFinalPrice_' + idSplit[1]).html('  ' + numberWithCommas(FinalPrice));
+
+        lst = [];
+        for (var i = lstUnits.length - 1; i >= 0; i--) {
+            Count = Math.floor(AllCount / lstUnitCount[i]);
+            lst.push(Count);
+            Remain = AllCount % lstUnitCount[i];
+            AllCount = Remain;
+        }
+        co = lstUnits.length - 1;
+        var divUnitName = "divUnits_" + idSplit[1];
+        $('#' + divUnitName).show();
+        $('#' + divUnitName).find('input').each(function () {
+            this.value = lst[co--];
+        });
+    }
+
+    function LoadData(CurrentLang, CurrentPage, IsAppend) {
+        $('#hdfIsProccess').val('true');
+        onlyAvailable = $('#only-available').is(':checked');
+
+        if ($('#hdfSetLimitPrice').val() == 'true') {
+            priceRangeFrom = $('#hdfMinPrice').val() == "" ? null : $('#hdfMinPrice').val();
+            priceRangeTo = $('#hdfMaxPrice').val() == "" ? null : $('#hdfMaxPrice').val();
+        }
+        else {
+            priceRangeFrom = null;
+            priceRangeTo = null;
+        }
+        var CategoryId = $('#hdfCategory').val() == "" ? null : $('#hdfCategory').val();
+        var BrandId = $('#hdfBrand').val() == "" ? null : $('#hdfBrand').val();
+        var GuildId = $('#hdfGuild').val() == "" ? null : $('#hdfGuild').val();
+        var PageSize = $('#hdfPageSize').val();
+
+        $.ajax({
+            type: "POST",
+            url: "Home/ShowProductModelForOrderListing",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                CategoryId: CategoryId,
+                ProductId: null,
+                BrandId: BrandId,
+                GuildId: GuildId,
+                MinPrice: priceRangeFrom,
+                MaxPrice: priceRangeTo,
+                Filter: null,
+                Page: CurrentPage,
+                PageSize: PageSize,
+                OnlyAvailable: onlyAvailable,
+                LangName: CurrentLang
+            }),
+            success: function (response) {
+                $('#divLoadingData').hide();
+                if (IsAppend)
+                    $('#divPro').append(response);
+                else
+                    $('#divPro').html(response);
+                $('#hdfIsProccess').val('false');
+                CurrentPage++;
+                $('#hdfCurrentPage').val(CurrentPage);
+            },
+            error: function (response) {
+                $('#divLoadingData').hide();
+                $('#hdfIsProccess').val('false');
+            }
+        });
+    }
+
+
+    function FirstLoad(CurrentLang) {
+        $('#divWaiting').show();
+        $('#divLoadingData').hide();
+        $('#hdfCurrentPage').val('2');
+        onlyAvailable = $('#only-available').is(':checked');
+
+        if ($('#hdfSetLimitPrice').val() == 'true') {
+            priceRangeFrom = $('#hdfMinPrice').val() == "" ? null : $('#hdfMinPrice').val();
+            priceRangeTo = $('#hdfMaxPrice').val() == "" ? null : $('#hdfMaxPrice').val();
+        }
+        else {
+            priceRangeFrom = null;
+            priceRangeTo = null;
+        }
+        var CategoryId = $('#hdfCategory').val() == "" ? null : $('#hdfCategory').val();
+        var BrandId = $('#hdfBrand').val() == "" ? null : $('#hdfBrand').val();
+        var GuildId = $('#hdfGuild').val() == "" ? null : $('#hdfGuild').val();
+        var PageSize = $('#hdfPageSize').val();
+        $.ajax({
+            type: "POST",
+            url: "Home/ShowProductModelForOrderListing",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                CategoryId: CategoryId,
+                ProductId: null,
+                BrandId: BrandId,
+                GuildId: GuildId,
+                MinPrice: priceRangeFrom,
+                MaxPrice: priceRangeTo,
+                Filter: null,
+                Page: 1,
+                PageSize: PageSize,
+                OnlyAvailable: onlyAvailable,
+                LangName: CurrentLang
+            }),
+            success: function (response) {
+                $('#divWaiting').hide();
+                $('#divPro').html(response);
+                var numberOfItems = $("#hdfListCount").val();
+                $('#spanItemCount').html(numberOfItems);
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+
+    function getQueryParams(url) {
+        const paramArr = url.slice(url.indexOf('?') + 1).split('&');
+        return paramArr;
+    }
+
+    function ShowProductListClick() {
+        QS = $('#hdfQueryString').val();
+        window.location.href = "ShowProductList?" + QS;
+    }
+
+    function ShowProductClick() {
+        QS = $('#hdfQueryString').val();
+        window.location.href = "ShowProducts?" + QS;
+    }
+
+    function ChangeOnlyExistProduct() {
+        CurrentLang = $('#hdfCurrentLang').val();
+        FirstLoad(CurrentLang)
+    }
+
+    function DelLimitPrice() {
+        CurrentLang = $('#hdfCurrentLang').val();
+
+        onlyAvailable = $('#only-available').is(':checked');
+        $('#spanSetLimitPrice').html('');
+        $('#hdfSetLimitPrice').val('false');
+        priceRangeFrom = null;
+        priceRangeTo = null;
+        var CategoryId = $('#hdfCategory').val() == "" ? null : $('#hdfCategory').val();
+        var BrandId = $('#hdfBrand').val() == "" ? null : $('#hdfBrand').val();
+        var GuildId = $('#hdfGuild').val() == "" ? null : $('#hdfGuild').val();
+        var PageSize = $('#hdfPageSize').val();
+        $.ajax({
+            type: "POST",
+            url: "Home/ShowProductModelForOrderListing",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                CategoryId: CategoryId,
+                ProductId: null,
+                BrandId: BrandId,
+                GuildId: GuildId,
+                MinPrice: priceRangeFrom,
+                MaxPrice: priceRangeTo,
+                Filter: null,
+                Page: 1,
+                PageSize: PageSize,
+                OnlyAvailable: onlyAvailable,
+                LangName: CurrentLang
+            }),
+            success: function (response) {
+                $('#divPro').html(response);
+                var numberOfItems = $("#hdfListCount").val();
+                if (numberOfItems != 0) {
+                    Paging();
+                }
+                else {
+                    $('#spanItemCount').html(0);
+                    $(".pagination").html('');
+                }
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+    function SetLimitPrice() {
+        CurrentLang = $('#hdfCurrentLang').val();
+
+        $('#btnSetLimitPrice').addClass("classSetLimitPrice");
+        $('#spanSetLimitPrice').html('محدوده قیمتی اعمال شد');
+        onlyAvailable = $('#only-available').is(':checked');
+
+        $('#hdfSetLimitPrice').val('true');
+        $('#hdfMinPrice').val($('#price-range-from').html().replaceAll(',', ''));
+        $('#hdfMaxPrice').val($('#price-range-to').html().replaceAll(',', ''));
+        priceRangeFrom = $('#hdfMinPrice').val();
+        priceRangeTo = $('#hdfMaxPrice').val();
+        var CategoryId = $('#hdfCategory').val() == "" ? null : $('#hdfCategory').val();
+        var BrandId = $('#hdfBrand').val() == "" ? null : $('#hdfBrand').val();
+        var GuildId = $('#hdfGuild').val() == "" ? null : $('#hdfGuild').val();
+        var PageSize = $('#hdfPageSize').val();
+        $.ajax({
+            type: "POST",
+            url: "Home/ShowProductModelForOrderListing",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                CategoryId: CategoryId,
+                ProductId: null,
+                BrandId: BrandId,
+                GuildId: GuildId,
+                MinPrice: priceRangeFrom,
+                MaxPrice: priceRangeTo,
+                Filter: null,
+                Page: 1,
+                PageSize: PageSize,
+                OnlyAvailable: onlyAvailable,
+                LangName: CurrentLang
+            }),
+            success: function (response) {
+                $('#divPro').html(response);
+                var numberOfItems = $("#hdfListCount").val();
+                if (numberOfItems != 0) {
+                    Paging();
+                }
+                else {
+                    $('#spanItemCount').html(0);
+                    $(".pagination").html('');
+                }
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+    function OnSetDelMoreCat(CatName) {
+        Check = $('#' + CatName).is(':checked');
+        $('#' + CatName).is(':checked');
+        CurrentCatId = $('#hdfCategory').val().split(',');
+        NewCatId = '';
+        var CatId = '';
+        switch (CatName) {
+            case 'category1':
+                {
+                    CatId = '368abaca-253e-4ae8-9ea1-9665408abb76';
+                    break;
+                }
+            case 'category2':
+                {
+                    CatId = '6e43719d-e431-43fa-a3bf-640133b89e81';
+                    break;
+                }
+            case 'category3':
+                {
+                    CatId = 'be51b799-a548-4230-8c6e-a6a3c0205717';
+                    break;
+                }
+            case 'category4':
+                {
+                    CatId = 'a2289cb5-5b3a-43da-9ed6-b9dd09beb9dd';
+                    break;
+                }
+            case 'category5':
+                {
+                    CatId = '0e2a5cd3-8091-4b34-9162-546f2ab99e7d';
+                    break;
+                }
+        }
+        if (Check) {
+            blnCheck = false;
+            $.each(CurrentCatId, function () {
+                if (this != '') {
+                    if (this == CatId) {
+                        blnCheck = true;
+                    }
+                    else {
+                        NewCatId += this + ",";
+                    }
+                }
+            });
+            if (!blnCheck) {
+                NewCatId += CatId + ",";
+            }
+        }
+        else {
+            $.each(CurrentCatId, function () {
+                if (this != '') {
+                    if (this != CatId) {
+                        NewCatId += this + ",";
+                    }
+                }
+            });
+        }
+
+        $('#hdfCategory').val(NewCatId);
+
+        ChangeOnlyExistProduct();
+    }
+</script>

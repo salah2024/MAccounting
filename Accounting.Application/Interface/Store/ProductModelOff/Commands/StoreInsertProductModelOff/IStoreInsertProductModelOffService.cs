@@ -1,0 +1,9 @@
+﻿using Accounting.Common.Dto;
+using static Accounting.Application.Services.Store.ProductModelOff.Commands.StoreInsertProductModelOff.StoreInsertProductModelOffService;
+
+namespace Accounting.Application.Interface.Store.ProductModelOff.Commands.StoreInsertProductModelOff;
+
+public interface IStoreInsertProductModelOffService
+{
+    ResultDto<ResultInsertNewProductModelStockOffInDateDto> InsertProductModelOff(RequestInsertProductModelOffDto Request);
+}

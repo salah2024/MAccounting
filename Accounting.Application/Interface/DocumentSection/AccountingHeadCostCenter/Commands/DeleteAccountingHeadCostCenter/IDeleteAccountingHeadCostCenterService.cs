@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.DocumentSection.AccountingHeadCostCenter.Commands.DeleteAccountingHeadCostCenter;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.AccountingHeadCostCenter.Commands.DeleteAccountingHeadCostCenter;
+
+
+
+public interface IDeleteAccountingHeadCostCenterService
+{
+    ResultDto DeleteAccountingHeadCostCenter(RequestDeleteAccountingHeadCostCenterDto request);
+}

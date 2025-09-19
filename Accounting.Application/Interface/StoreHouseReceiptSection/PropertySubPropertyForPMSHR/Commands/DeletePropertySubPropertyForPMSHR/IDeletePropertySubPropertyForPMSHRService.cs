@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.PropertySubPropertyForPMSHR.Commands.DeletePropertySubPropertyForPMSHR;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.PropertySubPropertyForPMSHR.Commands.DeletePropertySubPropertyForPMSHR;
+
+
+
+public interface IDeletePropertySubPropertyForPMSHRService
+{
+    ResultDto DeletePropertySubPropertyForPMSHR(RequestDeletePropertySubPropertyForPMSHRDto request);
+}

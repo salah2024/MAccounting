@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Services.ProductSection.ProductGuild.Queries.GetAllProductGuildForProduct;
+using Accounting.Common.Dto;
+using static Accounting.Application.Services.ProductSection.ProductGuild.Queries.GetAllProductGuildForProduct.GetAllProductGuildForProductService;
+
+namespace Accounting.Application.Interface.ProductSection.ProductGuild.Queries.GetAllProductGuildForProduct;
+
+public interface IGetAllProductGuildForProductService
+{
+    ResultDto<List<ResultGetAllProductGuildForProductDto>> GetAllProductGuildForProduct(RequestGetAllProductGuildForProductDto Request);
+}

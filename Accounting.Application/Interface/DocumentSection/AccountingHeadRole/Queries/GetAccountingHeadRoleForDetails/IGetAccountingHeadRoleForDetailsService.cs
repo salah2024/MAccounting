@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.DocumentSection.AccountingHeadRole.Queries.GetAccountingHeadRoleForDetails;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.AccountingHeadRole.Queries.GetAccountingHeadRoleForDetails;
+
+public interface IGetAccountingHeadRoleForDetailsService
+{
+    ResultDto<ResultGetAccountingHeadRoleForDetailsDto> GetAccountingHeadRoleForDetails(RequestGetAccountingHeadRoleForDetailsDto request);
+}

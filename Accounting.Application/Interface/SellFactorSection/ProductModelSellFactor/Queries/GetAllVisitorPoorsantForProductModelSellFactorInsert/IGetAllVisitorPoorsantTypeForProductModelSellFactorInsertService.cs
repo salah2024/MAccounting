@@ -1,0 +1,13 @@
+﻿using Accounting.Application.Services.SellFactorSection.ProductModelSellFactor.Queries.GetAllVisitorPoorsantForProductModelSellFactorInsert;
+using Accounting.Common.Dto;
+using Accounting.Common.Generate.Token;
+
+namespace Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Queries.GetAllVisitorPoorsantForProductModelSellFactorInsert;
+
+
+
+public interface IGetAllVisitorPoorsantTypeForProductModelSellFactorInsertService
+{
+    ResultDto<List<ResultGetAllVisitorPoorsantTypeForProductModelSellFactorInsertDto>>
+        GetAllVisitorPoorsantTypeForProductModelSellFactorInsert();
+}

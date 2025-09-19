@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Services.ProductSection.ProductModelTranslate.Commands.InsertProductModelTranslate;
+using Accounting.Application.Services.ProductSection.ProductModelTranslate.Forms;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.ProductModelTranslate.Commands.InsertProductModelTranslate;
+
+public interface IInsertProductModelTranslateService
+{
+    ResultDto<ResultInsertProductModelTranslateDto> InsertProductModelTranslate(NewProductModelTranslateFrm reqFrm);
+}

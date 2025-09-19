@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.LanguageSection.Language_LanguageKeyValue.Commands.NewLanguage_LanguageKeyValue;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.LanguageSection.Language_LanguageKeyValue.Commands.NewLanguage_LanguageKeyValue;
+
+
+
+public interface IInsertNewLanguage_LanguageKeyValueService
+{
+    ResultDto<ResultNewLanguage_LanguageKeyValueDto> InsertNewLanguage_LanguageKeyValue(RequestNewLanguage_LanguageKeyValueDto request);
+}

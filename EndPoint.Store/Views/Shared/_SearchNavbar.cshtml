@@ -1,0 +1,75 @@
+﻿<div id="search-nav">
+    <div class="container pt-1">
+        <div class="row py-3 align-content-center">
+            <div class="col-4 col-md-3 col-xl-2 text-center text-md-start pb-2" id="header-logo">
+                <a href="/">
+                    <img src="assets/images/logo-kardani.png" alt="">
+                </a>
+            </div>
+            <div class="col-12 col-md-5 col-xl-6">
+                <div id="search-bar">
+                    <i class="fa fa-search"></i>
+                    <input id="inSearch" type="text" placeholder="...">
+                    <div id="divShowResultSearch"
+                         style="width:100%;border:1px solid #e1e1e1;padding-top:20px;padding-bottom:20px;
+                                position: relative;margin-top: 8px;background-color:#fff;
+                                border-radius: 3px;z-index: 5555;display:none;max-height:350px;overflow:auto">
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="row">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <div class="col-12 col-md-7 col-lg-6 text-center" id="btn-login-register">
+                            <a href="#" translate-key="Login">خوش آمدید </a> <span>/</span>
+                            <a href="/LogOff" translate-key="Logout">خروج</a>
+                        </div>
+                    }
+                    else
+                    {
+                        @* <div class="col-12 col-md-7 col-lg-6 text-center" id="btn-login-register">
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal" translate-key="Login">ورود</a> <span>/</span>
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal" translate-key="Register">عضویت</a>
+                        </div> *@
+                         <div class="col-12 col-md-7 col-lg-6 text-center" id="btn-login-register">
+                         <a href="/login"  translate-key="Login">ورود</a> <span>/</span>
+                         <a href="/register"  translate-key="Register">عضویت</a>
+                    </div> 
+                    }
+                    
+                    <div class="col-12 col-md-5 col-lg-6" id="divBasketCount">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <vc:view-basket></vc:view-basket>
+                        }
+                        else
+                        {
+                            <a href="#">
+                                <div class="btn btn-warning w-100">
+                                    <span class="d-md-none d-lg-inline-block"><span translate-key="Basket">سبد خرید</span></span>
+                                </div>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">پیغام سامانه</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                در حال حاضر امکان ثبت نام و ورود به سامانه مبسر نیست
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">بستن</button>
+            </div>
+        </div>
+    </div>
+</div>

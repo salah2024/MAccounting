@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.BaseInfoSection.BaseInfoTypeTranslate.Commands.DeleteBaseInfoTypeTranslate;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.BaseInfoSection.BaseInfoTypeTranslate.Commands.DeleteBaseInfoTypeTranslate;
+
+public interface IDeleteBaseInfoTypeTranslateService
+{
+    ResultDto DeleteBaseInfoTypeTranslate(RequestDeleteBaseInfoTypeTranslateDto request);
+}

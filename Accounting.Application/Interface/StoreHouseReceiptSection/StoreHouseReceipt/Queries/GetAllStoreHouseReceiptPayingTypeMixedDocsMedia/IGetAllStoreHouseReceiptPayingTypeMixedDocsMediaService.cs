@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetAllStoreHouseReceiptPayingTypeMixedDocsMedia;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetAllStoreHouseReceiptPayingTypeMixedDocsMedia;
+
+
+
+public interface IGetAllStoreHouseReceiptPayingTypeMixedDocsMediaService
+{
+    ResultDto<List<ResultGetAllStoreHouseReceiptPayingTypeMixedDocsMediaDto>>
+        GetAllStoreHouseReceiptPayingTypeMixedDocsMedia(RequestGetAllStoreHouseReceiptPayingTypeMixedDocsMediaDto request);
+}

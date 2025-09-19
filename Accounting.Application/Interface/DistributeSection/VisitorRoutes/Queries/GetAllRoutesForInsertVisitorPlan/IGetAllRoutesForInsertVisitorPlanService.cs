@@ -1,0 +1,8 @@
+﻿using Accounting.Application.Services.DistributeSection.VisitorBasePlan.Queries.GetAllRoutesForInsertVisitorConstantRoute;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DistributeSection.VisitorRoutes.Queries.GetAllRoutesForInsertVisitorPlan;
+public interface IGetAllRoutesForInsertVisitorPlanService
+{
+    ResultDto<List<ResultGetAllRoutesForInsertVisitorConstantRouteDto>> GetAllRoutesForInsertVisitorPlan();
+}

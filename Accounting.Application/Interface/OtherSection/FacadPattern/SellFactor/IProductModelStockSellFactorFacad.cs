@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Interface.SellFactorSection.ProductModelStockSellFactor.Queries.GetSellFactorItemsForOutgoingRemittance;
+using Accounting.Application.Interface.SellFactorSection.SellFactor.Queries.GetVisitorDailySales;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.SellFactor;
+
+public interface IProductModelStockSellFactorFacad
+{
+    IGetSellFactorItemsForOutgoingRemittanceService GetSellFactorItemsForOutgoingRemittanceService { get; }
+}

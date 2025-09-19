@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ChequeBookAndPaper.Queries.GetActiveChequePaperWithChequeBookId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ChequeBookAndPaper.Queries.GetActiveChequePaperWithChequeBookId;
+
+
+
+public interface IGetActiveChequePaperWithChequeBookIdService
+{
+    ResultDto<ResultGetActiveChequePaperWithChequeBookIdDto> GetActiveChequePaperWithChequeBookId(RequesGetActiveChequePaperWithChequeBookIdDto request);
+}

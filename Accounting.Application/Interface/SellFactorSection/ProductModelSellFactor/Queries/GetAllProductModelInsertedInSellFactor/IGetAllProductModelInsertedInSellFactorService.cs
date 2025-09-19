@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.SellFactorSection.ProductModelSellFactor.Queries.GetAllProductModelInsertedInSellFactor;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Queries.GetAllProductModelInsertedInSellFactor;
+
+
+
+public interface IGetAllProductModelInsertedInSellFactorService
+{
+    ResultDto<ResultGetAllPMInsertedInSFDto> GetAllProductModelInsertedInSellFactor(RequestGetAllProductModelInsertedInSellFactorDto Request);
+}

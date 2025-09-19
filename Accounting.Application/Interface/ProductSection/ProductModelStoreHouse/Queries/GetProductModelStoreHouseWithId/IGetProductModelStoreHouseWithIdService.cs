@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.ProductSection.ProductModelStoreHouse.Queries.GetProductModelStoreHouseWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.ProductModelStoreHouse.Queries.GetProductModelStoreHouseWithId;
+
+
+
+public interface IGetProductModelStoreHouseWithIdService
+{
+    ResultDto<ResultGetProductModelStorehouseWithIdDto> GetProductModelStoreHouseWithId(RequestProductModelStorehouseWithIdDto Request);
+}

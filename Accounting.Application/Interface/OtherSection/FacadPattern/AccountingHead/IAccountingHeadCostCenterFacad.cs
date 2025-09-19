@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAllCostCenterGroupSelectedForAccountingHead;
+using Accounting.Application.Interface.DocumentSection.AccountingHeadCostCenter.Queries.GetAllCostCenterWithAccountingHeadIdForDocumentDetails;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.AccountingHead;
+
+public interface IAccountingHeadCostCenterFacad
+{
+    IGetAllCostCenterWithAccountingHeadIdForDocumentDetailsService getAllCostCenterWithAccountingHeadIdForDocumentDetailsService { get; }
+    IGetAllCostCenterGroupSelectedForAccountingHeadService getAllCostCenterGroupSelectedForAccountingHeadService { get; }
+}

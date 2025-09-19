@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ProductModelStoreHouseReceiptValues.Queries.GetStorehouseForPMSHReceiptValues;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceiptValues.Queries.GetStorehouseForPMSHReceiptValues;
+
+
+
+public interface IGetStorehouseForPMSHReceiptValuesService
+{
+    ResultDto<List<ResultStorehouseForPMSHReceiptValuesDto>> GetStorehouseForPMSHReceiptValues(RequestStorehouseForPMSHReceiptValuesDto Request);
+}

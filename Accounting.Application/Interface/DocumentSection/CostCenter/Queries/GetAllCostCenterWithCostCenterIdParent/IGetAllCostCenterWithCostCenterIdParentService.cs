@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.DocumentSection.CostCenter.Queries.GetAllCostCenterWithCostCenterIdForDocumentDetails;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.CostCenter.Queries.GetAllCostCenterWithCostCenterIdParent;
+
+public interface IGetAllCostCenterWithCostCenterIdParentService
+{
+    ResultDto<List<ResultGetAllCostCenterWithCostCenterIdParentDto>> GetAllCostCenterWithCostCenterIdParent(RequestGetAllCostCenterWithCostCenterIdParentDto request);
+}

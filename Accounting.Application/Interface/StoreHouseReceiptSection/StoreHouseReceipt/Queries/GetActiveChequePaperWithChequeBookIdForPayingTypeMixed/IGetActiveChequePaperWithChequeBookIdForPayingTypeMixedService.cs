@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetActiveChequePaperWithChequeBookIdForPayingTypeMixed;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetActiveChequePaperWithChequeBookIdForPayingTypeMixed;
+
+
+
+public interface IGetActiveChequePaperWithChequeBookIdForPayingTypeMixedService
+{
+    ResultDto<ResultGetActiveChequePaperWithChequeBookIdForPayingTypeMixedDto>
+        GetActiveChequePaperWithChequeBookIdForPayingTypeMixed(RequesGetActiveChequePaperWithChequeBookIdForPayingTypeMixedDto request);
+}

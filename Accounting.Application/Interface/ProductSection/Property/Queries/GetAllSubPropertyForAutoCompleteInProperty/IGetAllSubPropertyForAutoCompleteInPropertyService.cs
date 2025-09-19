@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.ProductSection.Property.Queries.GetAllSubPropertyForAutoCompleteInProperty;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.Property.Queries.GetAllSubPropertyForAutoCompleteInProperty;
+
+public interface IGetAllSubPropertyForAutoCompleteInPropertyService
+{
+    ResultDto<List<ResultGetAllSubPropertyForAutoCompleteInPropertyDto>> GetAllSubPropertyForAutoCompleteInProperty(RequestGetAllSubPropertyForAutoCompleteInPropertyDto request);
+}

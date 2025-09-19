@@ -1,0 +1,6 @@
+﻿namespace Accounting.Application.Services.Application.CustomerPlaceInfo.Commands.CreateCustomerPlaceInfoForIraq;
+
+public class ResultCreateCustomerPlaceInfoForIraqDto
+{
+
+}

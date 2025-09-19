@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.SellFactorSection.SellFactor.Queries.GetAllUserRequesterWithUserGroupForSellFactor;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.SellFactorSection.SellFactor.Queries.GetAllUserRequesterWithUserGroupForSellFactor;
+
+
+
+public interface IGetAllUserRequesterWithUserGroupForSellFactorService
+{
+    ResultDto<List<ResultGetAllUserRequesterWithUserGroupForSellFactorDto>> GetAllUserRequesterWithUserGroupForSellFactor();
+}

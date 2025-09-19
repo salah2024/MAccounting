@@ -1,0 +1,653 @@
+﻿@using Accounting.Application.Services.Store.ProductModel.Queries.GetProductModelWithAdditionalCode
+@using Accounting.Common.Dto
+@model ResultDto<ResultGetProductModelWithAdditionalCodeDto>
+<section class="inner-page" id="product-page">
+    <div class="container-fluid" id="page-hero">
+        <div class="row">
+            <div class="col-12">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 px-0">
+                            @{
+                                bool blnCheck = User.Identity.IsAuthenticated;
+                                ResultGetProductModelWithAdditionalCodeDto Product = new ResultGetProductModelWithAdditionalCodeDto();
+                                if (Model.Data != null)
+                                {
+                                    Product = Model.Data;
+                                }
+                            }
+                            <h1>@Product.ProductName / @Product.Name</h1>
+                            <p>@Product.Description</p>
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb">
+                                    <li class="breadcrumb-item"><a translate-key="FirstPage" href="./">صفحه نخست</a></li>
+                                    @* <li class="breadcrumb-item"><a href="./products.html">فروشگاه</a></li>
+                                    <li class="breadcrumb-item active" aria-current="page">گوشی موبایل</li>*@
+                                </ol>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="content">
+                    <div class="row">
+                        <div class="col-12 col-lg-5 px-lg-0">
+                            <div class="swiper-container gallery-top">
+                                <!-- Additional required wrapper -->
+                                <ul class="swiper-wrapper">
+                                    <!-- Slides -->
+                                    @{
+                                        if (Product.lstImages != null)
+                                        {
+                                            for (int i = 0; i < Product.lstImages.Count; i++)
+                                            {
+                                                string AllPath = Product.lstImages[i].FilePath + "/" + Product.lstImages[i].FileName;
+                                                if (AllPath == "/")
+                                                {
+                                                    AllPath = "/Medias/ProductModel/no-pic.png";
+                                                }
+                                                <li id="@(i+1)" class="swiper-slide">
+                                                    <a href="@AllPath" itemprop="contentUrl" data-size="900x710">
+                                                        <img src="@AllPath" itemprop="thumbnail" alt="@Product.ProductName / @Product.Name" />
+                                                    </a>
+                                                </li>
+
+                                            }
+                                        }
+                                    }
+                                    <!-- /Slides -->
+                                </ul>
+                                <!-- If we need navigation buttons -->
+                                <div title="قبلی" class="swiper-button-prev swiper-button-white"></div>
+                                <div title="بعدی" class="swiper-button-next swiper-button-white"></div>
+                            </div>
+
+                            <!-- Swiper -->
+                            <div class="swiper-container gallery-thumbs">
+                                <div class="swiper-wrapper">
+                                    @{
+                                        if (Product.lstImages != null)
+                                        {
+                                            for (int i = 0; i < Product.lstImages.Count; i++)
+                                            {
+                                                string AllPath = Product.lstImages[i].FilePath + "/" + Product.lstImages[i].FileName;
+                                                <div class="swiper-slide" style="background-image:url('@AllPath')"></div>
+                                            }
+                                        }
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+                                <div class="pswp__bg"></div>
+                                <div class="pswp__scroll-wrap">
+                                    <div class="pswp__container">
+                                        <div class="pswp__item"></div>
+                                        <div class="pswp__item"></div>
+                                        <div class="pswp__item"></div>
+                                    </div>
+                                    <div class="pswp__ui pswp__ui--hidden">
+                                        <div class="pswp__top-bar">
+                                            <div class="pswp__counter"></div>
+                                            <button class="pswp__button pswp__button--close" title="بستن (Esc)"></button>
+                                            <button class="pswp__button pswp__button--fs" title="تمام صفحه"></button>
+                                            <button class="pswp__button pswp__button--zoom" title="بزرگنمایی"></button>
+                                            <div class="pswp__preloader">
+                                                <div class="pswp__preloader__icn">
+                                                    <div class="pswp__preloader__cut">
+                                                        <div class="pswp__preloader__donut"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button class="pswp__button pswp__button--arrow--left" title="قبلی"></button>
+                                        <button class="pswp__button pswp__button--arrow--right" title="بعدی"></button>
+                                        <div class="pswp__caption">
+                                            <div class="pswp__caption__center"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-7 mt-5 mt-lg-0 pl-lg-0" id="product-intro">
+                            <div class="col-12">
+                                <span style="color:#9a9aaa">
+                                    @Product.CategoryName;
+                                </span>
+                            </div>
+                            <div class="col-12" style="margin-top:10px">
+                                <span class="badge" style="background-color:#1717f3">@Product.BrandName</span>
+                            </div>
+                            @{
+                                string BrandPath = Product.BrandFilePath + "/" + Product.BrandFileName;
+                            }
+                            @if (BrandPath != "/")
+                            {
+                                <div class="col-12" style="margin-top:10px">
+                                    <img class="brandOnProductStyle" src="@BrandPath" title="@Product.BrandName" />
+                                </div>
+                            }
+                            <div class="col-12" style="margin-top:10px">
+                                <a href="#">
+                                    <h1 style="color:#110971">@Product.ProductName / @Product.Name</h1>
+                                </a>
+                            </div>
+                            <div class="stars-container">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <a href="#tabs-panel"><span>(نقد و بررسی)</span></a>
+                            </div>
+                            <div class="price-container py-2">
+                                @if (Product.lstProductModelStockForStore != null)
+                                    if (Product.lstProductModelStockForStore.Count != 0)
+                                    {
+                                        decimal ProductModelPrice = Product.lstProductModelStockForStore.FirstOrDefault().ProductModelPrice;
+                                        OffProductModelStockForGetProductModelWithAdditionalCodeDto Off = Product.Off;
+                                        if (Off != null)
+                                        {
+                                            if (Off.lstOffs != null)
+                                            {
+                                                <span class="pre-price">@string.Format("{0:#,###0.#}", (long)ProductModelPrice) <span>تومان</span></span>
+                                                decimal PMP = 0;
+                                                @if (Off.lstOffs.FirstOrDefault().OffTypeName == "%")
+                                                {
+                                                    PMP = ProductModelPrice - ((ProductModelPrice * Off.lstOffs.FirstOrDefault().OffValue) / 100);
+                                                }
+                                                else
+                                                    PMP = ProductModelPrice - Off.lstOffs.FirstOrDefault().OffValue;
+                                                <span class="price">
+                                                    @string.Format("{0:#,###0.#}", (long)PMP) <span>تومان</span>
+                                                </span>
+                                                <hr />
+                                                string strOffValue = "";
+                                                string strOffTypeName = "";
+                                                string strValue = "";
+                                                for (int i = 0; i < Off.lstOffs.Count; i++)
+                                                {
+                                                    strOffValue += Off.lstOffs[i].OffValue + ",";
+                                                    strOffTypeName += Off.lstOffs[i].OffTypeName + ",";
+                                                    strValue += Off.lstOffs[i].Value + ",";
+                                                    PMP = 0;
+                                                    @if (Off.lstOffs[i].OffTypeName == "%")
+                                                    {
+                                                        PMP = ProductModelPrice - ((ProductModelPrice * Off.lstOffs[i].OffValue) / 100);
+                                                    }
+                                                    else
+                                                        PMP = ProductModelPrice - Off.lstOffs[i].OffValue;
+                                                    long lngOffValue = (long)Off.lstOffs[i].OffValue;
+                                                    @if (Off.lstOffs[i].OffTypeName == "%")
+                                                    {
+                                                        <div class="m-1 py-1 px-2" style="color: #f95555;font-size:12px"><span> تخفیف  @lngOffValue @Off.lstOffs[i].OffTypeName </span><span style="color: #6842bb;"> به ازای خرید هر @Off.lstOffs[i].Value  @Off.UnitName</span></div>
+                                                    }
+                                                    else if (Off.lstOffs[i].OffTypeName.ToLower() == "currency")
+                                                    {
+                                                        <div class="m-1 py-1 px-2" style="color: #f95555;"><span> تخفیف @string.Format("{0:#,###0.#}", lngOffValue) @Off.lstOffs[i].OffTypeName</span><span style="color: #6842bb;"> به ازای خرید هر @Off.lstOffs[i].Value @Off.UnitName</span></div>
+                                                    }
+                                                }
+                                                <input type="hidden" id="hdfOffValue" value="@strOffValue" />
+                                                <input type="hidden" id="hdfOffTypeName" value="@strOffTypeName" />
+                                                <input type="hidden" id="hdfValue" value="@strValue" />
+                                            }
+                                            else
+                                            {
+                                                <span class="price">
+                                                    @string.Format("{0:#,###0.#}", (long)ProductModelPrice) <span>تومان</span>
+                                                </span>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="price">
+                                                @string.Format("{0:#,###0.#}", (long)ProductModelPrice) <span>تومان</span>
+                                            </span>
+                                        }
+                                        <input type="hidden" id="hdfSellPrice" value="@ProductModelPrice" />
+                                    }
+                                    else
+                                    {
+                                        @if (blnCheck)
+                                        {
+                                            <span class="price"><span>ناموجود</span></span>
+                                        }
+                                    }
+                            </div>
+                            <hr>
+                            @{
+                                long lngCountTopLevel = 0;
+                                List<string> lstUnits = new List<string>();
+                                List<string> lstUnitsBaseName = new List<string>();
+                                List<long> lstUnitCount = new List<long>();
+                                var lstPMUs =
+                                new List<ProductModelUnitForStoreProductDetailsDto>();
+                                if (Product.lstProductModelUnitForStoreProductDetails != null)
+                                    lstPMUs = Product.lstProductModelUnitForStoreProductDetails;
+                                long StockCount = 0;
+                                if (Product.lstProductModelStockForStore != null)
+                                    if (Product.lstProductModelStockForStore.Count != 0)
+                                        StockCount = Product.lstProductModelStockForStore.FirstOrDefault().StockCount;
+                                if (lstPMUs.Count > 1)
+                                {
+                                    int intFindLevel = 0;
+                                    for (int j = lstPMUs.Count - 1; j >= 1; j--)
+                                    {
+                                        long UnitCount = 1;
+                                        for (int i = j; i >= 1; i--)
+                                        {
+                                            UnitCount *= lstPMUs[i].Count;
+                                        }
+
+                                        if (StockCount > UnitCount)
+                                        {
+                                            intFindLevel = lstPMUs[j].Level;
+                                            break;
+                                        }
+                                    }
+
+                                    for (int j = lstPMUs.Count - 1; j >= 0; j--)
+                                    {
+                                        long UnitCount1 = 1;
+                                        for (int i = j; i >= 1; i--)
+                                        {
+                                            UnitCount1 *= lstPMUs[i].Count;
+                                        }
+                                        lngCountTopLevel = lngCountTopLevel < UnitCount1 ? UnitCount1 : lngCountTopLevel;
+                                        lstUnitCount.Add(UnitCount1);
+                                        lstUnits.Add(lstPMUs[j].UnitName);
+                                        lstUnitsBaseName.Add(lstPMUs[j].UnitBaseName);
+                                    }
+                                }
+                                string strUnits = "";
+                                foreach (var item in lstUnits)
+                                {
+                                    strUnits += item + ",";
+                                }
+                                string strUnitCount = "";
+                                foreach (var item in lstUnitCount)
+                                {
+                                    strUnitCount += item + ",";
+                                }
+                            }
+
+                            <input type="hidden" id="hdfUnits" value="@strUnits" />
+                            <input type="hidden" id="hdfUnitCount" value="@strUnitCount" />
+                            <input type="hidden" id="hdfCountOfTopLevel" value="@lngCountTopLevel" />
+                            <div class="row">
+                                @if (blnCheck)
+                                {
+                                    if (StockCount != 0)
+                                    {
+                                        <div class="col-12 col-sm-4 col-lg-6" id="divUnits">
+                                            <div class="variable row">
+                                                <div class="col-4 sub-title" translate-key="SelectNum" style="text-align:left;margin-top: 10px;">انتخاب تعداد</div>
+                                                <div class="col-7">
+                                                    <input id="number" style="text-align:center" type="number" min="1" onchange="Change()" class="form-control" value="1">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-4 col-lg-12">
+                                            @*<div class="col-12" translate-key="SelectNum">انتخاب تعداد</div>*@
+                                            @if (lstUnits.Count != 0)
+                                            {
+                                                <div id="divUnits" class="variable row" style="margin-top: 30px;">
+                                                    @{
+                                                        for (int i = lstUnits.Count - 1; i >= 0; i--)
+                                                        {
+                                                            <div class="col-3" style="margin-top:3px;">
+                                                                <div class="col-12">
+                                                                    <div class="row" style="margin-left: 0px;margin-right: 0px;">
+                                                                        <input id="@lstUnitsBaseName[i]" style="text-align:center" readonly type="number" min="0" class="form-control" value="0">
+                                                                        <span class="unitStyle" style="width:unset;">@lstUnits[i]</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                    }
+                                                </div>
+                                            }
+                                            <div class="row">
+                                                <div class="col-6" style="margin-top:3px;">
+                                                    <div class="col-12">
+                                                        <span style="color: red;">تخفیف اعمال شده:</span><span style="background-color: red;padding: 0px 4px;border-radius: 4px;color: #fff;" id="spanCurrentOff"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <hr />
+                                            <div class="row" style="margin-top: 20px;">
+                                                <div class="col-4" style="margin-top:3px;">
+                                                    <div class="col-12">
+                                                        <span style="color:green">تعداد:</span><span style="color: #000073;" id="spanAllCount"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4" style="margin-top:3px;">
+                                                    <div class="col-12">
+                                                        <span style="color:green">میزان تخفیف:</span><span style="color: #000073;" id="spanOff"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="col-4" style="margin-top:3px;">
+                                                    <div class="col-12">
+                                                        <span style="color:green">جمع کل:</span><span style="color: #000073;" id="spanFinalPrice"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                            <hr />
+                            <div class="cta-container pt-3 pt-md-5" style="padding-top: 10px !important;">
+                                <div class="row">
+                                    <div class="col-12">
+                                        @if (blnCheck)
+                                        {
+                                            if (Product.lstProductModelStockForStore.Count != 0)
+                                            {
+                                                <a onclick=AddToBascket("@Product.AdditionalCode")>
+                                                    <div class="btn btn-success px-4 px-lg-2 px-xl-4 btn-add-to-basket"><i class="fa fa-shopping-cart"></i> افزودن به سبد خرید</div>
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <div class="btn btn-success px-4 px-lg-2 px-xl-4 btn-add-to-basket">ناموجود</div>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <a href="/login">
+                                                <div class="btn btn-success px-4 px-lg-2 px-xl-4 btn-add-to-basket"> ورود به حساب کاربری</div>
+                                            </a>
+                                        }
+                                        <br class="d-sm-none">
+                                        <div class="btn btn-outline-secondary btn-favorite mt-1 mt-sm-0" data-toggle="tooltip" data-placement="top" title="افزودن به علاقه‌مندی"></div>
+                                        @*<a href="#"><div class="btn btn-outline-secondary btn-compare mt-1 mt-sm-0" data-toggle="tooltip" data-placement="top" title="مقایسه"></div></a>*@
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Share Links -->
+                            @*<div class="pt-5" id="share-links">
+                            <span>اشتراک گذاری: </span>
+                            <a href="#" target="_blank"><span class="share-link"><img src="assets/images/social/twitter.png" alt="توئیتر" width="18px"></span></a>
+                            <a href="#" target="_blank"><span class="share-link"><img src="assets/images/social/insta.png" alt="اینستاگرام" width="18px"></span></a>
+                            <a href="#" target="_blank"><span class="share-link"><img src="assets/images/social/linkedin.png" alt="لینکدین" width="18px"></span></a>
+                            <a href="#" target="_blank"><span class="share-link"><img src="assets/images/social/facebook.png" alt="فیس بوک" width="18px"></span></a>
+                            </div>*@
+                            <!-- Share Links -->
+                        </div>
+
+                        <!-- Nav Tabs -->
+                        <div class="col-12">
+                            <div id="product-nav-tabs">
+                                <div class="row pt-3 px-md-3">
+                                    <div class="col-12">
+                                        <div id="tabs-panel">
+                                            <button class="tab-item tablink px-3 selected" onclick="openTab(event,'html-tab')">نقد و بررسی</button>
+                                            <button class="tab-item tablink px-3" onclick="openTab(event,'details-tab')">جدول مشخصات</button>
+                                            <button class="tab-item tablink px-3" onclick="openTab(event,'comments-tab')">دیدگاه کاربران (2)</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="container">
+                                    <div class="row">
+                                        <div class="col-12 pt-2 px-0 px-lg-0">
+                                            <!-- HTML Tab -->
+                                            <div id="html-tab" class="tabs-container text-justify p-0 p-md-3">
+                                                <p>این یک متن آزمایشی است که به زودی توسط نویسنده این سایت، تکمیل یا حذف خواهد شد..</p>
+                                                <p>صفحات و محتوای آزمایشی همیشه بخشی از محتوای پیش‌نمایش قالب و افزونه های وب هستند که شما بتوانید ارتباط درستی با پیش نمایش قالب گرفته و تصمیم مناسبی بگیرید. این صفحات معمولا برای اطلاعات کلی در مورد سایت مثل «درباره ما»، «تماس با ما»، «فهرست» یا «نظرات شما» مفید هستند.</p>
+                                                <p>بنابراین نگران ویرایش و بروزرسانی محتوای این نوع صفحات نباشید. شما می‌توانید به سادگی و تنها با چند کلیک وارد ناحیه مدیریت وب‌سایت خود شده و مطلب مربوطه را ویرایش کنید.</p>
+                                                <p>این یک متن آزمایشی است که به زودی توسط نویسنده این سایت، تکمیل یا حذف خواهد شد. اگر شما نویسنده‌ی این سایت هستید، برای حذف یا ویرایش این صفحه، کافی است از طریق مرکز مدیریت سایت خود وارد بخش مربوطه شده و محتوای این صفحه را ویرایش یا حذف کنید. صفحات و محتوای آزمایشی همیشه بخشی از محتوای پیش‌نمایش قالب و افزونه های وب هستند که شما بتوانید ارتباط درستی با پیش نمایش قالب گرفته و تصمیم مناسبی بگیرید. این صفحات معمولا برای اطلاعات کلی در مورد سایت مثل «درباره ما»، «تماس با ما»، «فهرست» یا «نظرات شما» مفید هستند.</p>
+                                            </div>
+                                            <!-- /HTML Tab -->
+                                            <!-- Details Tab -->
+                                            <div id="details-tab" class="tabs-container px-0 px-md-3 pb-0 pb-md-3" style="display:none">
+                                                <!-- Detail Section -->
+                                                @{
+            //{
+            //}
+                                                    //for (int i = 0; i <= Product.lstProductModelStockForStore.Count - 1; i++)
+                                                    @if (Product.lstProductModelStockForStore != null)
+                                                        if (Product.lstProductModelStockForStore.Count != 0)
+                                                        {
+                                                            var item = Product.lstProductModelStockForStore.FirstOrDefault();
+                                                            <input type="hidden" id="hdfProductDate" value="@item.ProductDate" />
+                                                            <input type="hidden" id="hdfExpireDate" value="@item.ExpireDate" />
+                                                            string str = "";
+                                                            foreach (var PSIds in item.lstPMPSOnlyIds)
+                                                            {
+                                                                str += PSIds + ",";
+                                                            }
+                                                            <input type="hidden" id="hdfPMPSIds" value="@str" />
+                                                            foreach (var item1 in item.lstPropertySubPropertyNames)
+                                                            {
+                                                                <div class="row mb-2">
+                                                                    <div class="col-12 col-md-3 font-weight-bold"><div class="bg-light p-2">@item1.PropertyName</div></div>
+                                                                    <div class="col-12 col-md-9 pr-md-0"><div class="bg-light p-2">@item1.SubPropertyNames</div></div>
+                                                                </div>
+                                                            }
+                                                        }
+                                                        else
+                                                        {
+                                                            foreach (var item1 in Product.lstPMPS)
+                                                            {
+                                                                <div class="row mb-2">
+                                                                    <div class="col-12 col-md-3 font-weight-bold"><div class="bg-light p-2">@item1.PropertyName</div></div>
+                                                                    <div class="col-12 col-md-9 pr-md-0"><div class="bg-light p-2">@item1.SubPropertyNames</div></div>
+                                                                </div>
+                                                            }
+                                                        }
+                                                }
+
+                                            </div>
+                                            <!-- /Details Tab -->
+                                            <!-- Comments Tab -->
+                                            <div id="comments-tab" class="tabs-container px-0 px-md-3 pb-0 pb-md-2" style="display:none">
+                                                <div class="row">
+                                                    <div class="col-12 text-justify" id="comments">
+                                                        <div class="comments-container">
+                                                            <div class="container px-0">
+                                                                <div class="row">
+                                                                    <div class="col-12 pt-2">
+                                                                        <!-- Show Comments -->
+                                                                        <div class="comment p-3 my-2">
+                                                                            <div class="sender-details">
+                                                                                <div class="row">
+                                                                                    <div class="col-3 col-sm-2 col-md-1 pl-md-0 pl-lg-2 pl-xl-3">
+                                                                                        <img src="assets/images/user-no-image.jpg" alt="" class="rounded">
+                                                                                    </div>
+                                                                                    <div class="col-9 col-sm-10 col-md-11 pr-0 pr-md-2 pr-xl-0 pt-0 pt-lg-1">
+                                                                                        <div class="name">صلاح احمدی</div>
+                                                                                        <div class="date">ارسال شده در 18 تیر 1402</div>
+                                                                                    </div>
+                                                                                    <div class="col-12">
+                                                                                        <p>این یک متن آزمایشی است که به زودی توسط نویسنده این سایت، تکمیل یا حذف خواهد شد. اگر شما نویسنده‌ی این سایت هستید، برای حذف یا ویرایش این صفحه، کافی است از طریق مرکز مدیریت سایت خود وارد بخش مربوطه شده و محتوای این صفحه را ویرایش یا حذف کنید.</p>
+                                                                                        <span class="reply"><img src="assets/images/comment-reply.png" alt=""> ارسال پاسخ</span>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <!-- Comment Reply -->
+                                                                            <div class="row justify-content-end">
+                                                                                <div class="col-11 pt-2 pr-0">
+                                                                                    <div class="comment p-3">
+                                                                                        <div class="sender-details">
+                                                                                            <div class="row">
+                                                                                                <div class="col-3 col-sm-2 col-md-1 pl-md-0 pl-lg-2 pl-xl-3">
+                                                                                                    <img src="assets/images/user-no-image.jpg" alt="" class="rounded">
+                                                                                                </div>
+                                                                                                <div class="col-9 col-sm-10 col-md-11 pr-0 pr-md-2 pr-xl-0 pt-0 pt-lg-1">
+                                                                                                    <div class="name">فرید نقشبندی</div>
+                                                                                                    <div class="date">ارسال شده در 18 تیر 1402</div>
+                                                                                                </div>
+                                                                                                <div class="col-12">
+                                                                                                    <p>صفحات و محتوای آزمایشی همیشه بخشی از محتوای پیش‌نمایش قالب و افزونه های وب هستند که شما بتوانید ارتباط درستی با پیش نمایش قالب گرفته و تصمیم مناسبی بگیرید. این صفحات معمولا برای اطلاعات کلی در مورد سایت مثل «درباره ما»، «تماس با ما»، «فهرست» یا «نظرات شما» مفید هستند.</p>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <!-- /Comment Reply -->
+                                                                        </div>
+                                                                        <!-- /Show Comments -->
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- Send Comment Form -->
+                                                        <div class="comments-container">
+                                                            <div class="row pt-4">
+                                                                <div class="col-12"><h2>دیدگاه خود را ارسال کنید</h2></div>
+                                                            </div>
+                                                            <div class="row">
+                                                                <div class="col-12 py-3">
+                                                                    <form method="post" action="/">
+                                                                        <div id="send-comment-form">
+                                                                            <p>نظر خود را برای این مطلب ارسال کنید. نشانی ایمیل شما منتشر نخواهد شد.</p>
+                                                                            <div class="row">
+                                                                                <div class="col-12 px-3 pl-md-1 col-md-6">
+                                                                                    <div class="form-group my-1">
+                                                                                        <input type="text" class="form-control" placeholder="* نام شما" required oninvalid="this.setCustomValidity('لطفا نام خود را وارد کنید')" oninput="setCustomValidity('')">
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="col-12 px-3 pr-md-1 col-md-6">
+                                                                                    <div class="form-group my-1">
+                                                                                        <input type="email" class="form-control text-start" placeholder="پست الکترونیک *" required oninvalid="this.setCustomValidity('لطفا پست الکترونیک خود را وارد کنید')" oninput="setCustomValidity('')">
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="col-12">
+                                                                                    <div class="form-group my-1">
+                                                                                        <textarea class="form-control" id="" rows="4" placeholder="متن دیدگاه"></textarea>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="col-12">
+                                                                                    <div class="form-group my-1">
+                                                                                        <input type="submit" value="ارسال دیدگاه" class="btn btn-success px-5">
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </form>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <!-- /Send Comment Form -->
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- /Comments Tab -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /Nav Tabs -->
+                    <!-- Suggested Products -->
+                    <div class="col-12 pt-5" id="suggested-products">
+                        <div class="title py-3 text-center">محصولات مرتبط</div>
+                        <div class="owl-carousel products-carousel">
+                            <!-- Product Item -->
+                            <div class="product-box item">
+                                <a href="./product.html"><div class="image" style="background-image: url('assets/images/products/p303.png')"></div></a>
+                                <div class="details p-3">
+                                    <div class="category">
+                                        <a href="./products.html">گوشی موبایل</a>
+                                        <a href="./products.html">سامسونگ</a>
+                                    </div>
+                                    <a href="./product.html"><h2>مودم روتر ADSL2 Plus بی‌ سیم N300 دی-لینک مدل DSL-2740U</h2></a>
+                                    <div class="price">3.000.000 تومان</div>
+                                    <div class="rate">
+                                        <i class="fa fa-star-half-alt"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <span class="reviews">(14 رای دهنده)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /Product Item -->
+                            <!-- Product Item -->
+                            <div class="product-box item">
+                                <a href="./product.html"><div class="image" style="background-image: url('assets/images/products/p201.png')"></div></a>
+                                <div class="details p-3">
+                                    <div class="category">
+                                        <a href="./products.html">گوشی موبایل</a>
+                                        &nbsp;/&nbsp;
+                                        <a href="./products.html">سامسونگ</a>
+                                    </div>
+                                    <a href="./product.html"><h2>لپ تاپ 14 اینچی ایسوس مدل ZenBook UM433IQ - A5023</h2></a>
+                                    <div class="price">5.000.000 تومان</div>
+                                    <div class="rate">
+                                        <i class="fa fa-star-half-alt"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <span class="reviews">(14 رای دهنده)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /Product Item -->
+                            <!-- Product Item -->
+                            <div class="product-box item">
+                                <a href="./product.html"><div class="image" style="background-image: url('assets/images/products/p302.png')"></div></a>
+                                <div class="details p-3">
+                                    <div class="category">
+                                        <a href="./products.html">گوشی موبایل</a>
+                                        &nbsp;/&nbsp;
+                                        <a href="./products.html">سامسونگ</a>
+                                    </div>
+                                    <a href="./product.html"><h2>اسپیکر بلوتوثی قابل حمل تی اند جی مدل Tg-113</h2></a>
+                                    <div class="price">4.000.000 تومان</div>
+                                    <div class="rate">
+                                        <i class="fa fa-star-half-alt"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <span class="reviews">(14 رای دهنده)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /Product Item -->
+                            <!-- Product Item -->
+                            <div class="product-box item">
+                                <a href="./product.html"><div class="image" style="background-image: url('assets/images/products/p203.png')"></div></a>
+                                <div class="details p-3">
+                                    <div class="category">
+                                        <a href="./products.html">گوشی موبایل</a>
+                                        &nbsp;/&nbsp;
+                                        <a href="./products.html">سامسونگ</a>
+                                    </div>
+                                    <a href="./product.html"><h2>لپ تاپ 15 اینچی ایسوس مدل VivoBook X543MA - A</h2></a>
+                                    <div class="price">3.000.000 تومان</div>
+                                    <div class="rate">
+                                        <i class="fa fa-star-half-alt"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <i class="fa fa-star"></i>
+                                        <span class="reviews">(14 رای دهنده)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /Product Item -->
+                        </div>
+                    </div>
+                    <!-- /Suggested Products -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

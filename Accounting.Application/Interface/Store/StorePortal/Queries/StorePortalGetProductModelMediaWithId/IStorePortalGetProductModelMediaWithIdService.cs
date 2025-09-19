@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.Store.StorePortal.Queries.StorePortalGetProductModelMediaWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.Store.StorePortal.Queries.StorePortalGetProductModelMediaWithId;
+
+public interface IStorePortalGetProductModelMediaWithIdService
+{
+    ResultDto<ResultStorePortalProductModelMediaWithIdDto> StorePortalGetProductModelMediaWithId(RequestStorePortalProductModelMediaWithIdDto Request);
+}

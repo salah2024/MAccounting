@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.IraqSection.UserSection.Customer.Queries.ViewCustomerPlaceInfoDetails;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.IraqSection.UserSection.CustomerPlaceInfo.Queries.ViewCustomerPlaceInfoDetails;
+
+public interface IViewCustomerPlaceInfoDetailsIraqService
+{
+    ResultDto<ResultCustomerPlaceInfoForDetailsIraqDto> ViewCustomerPlaceInfoDetailsIraq(RequestCustomerPlaceInfoForDetailsIraqDto Request);
+}

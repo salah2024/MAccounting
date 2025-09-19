@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Services.BaseInfoSection.BaseInfoTypeTranslate.Commands.InsertBaseInfoTypeTranslate;
+using Accounting.Application.Services.BaseInfoSection.BaseInfoTypeTranslate.Forms;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.BaseInfoSection.BaseInfoTypeTranslate.Commands.InsertBaseInfoTypeTranslate;
+
+public interface IInsertBaseInfoTypeTranslateService
+{
+    ResultDto<ResultInsertBaseInfoTypeTranslateDto> InsertBaseInfoTypeTranslate(NewBaseInfoTypeTranslateFrm reqFrm);
+}

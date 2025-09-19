@@ -1,0 +1,649 @@
+﻿<section class="inner-page" id="products-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="content">
+                    <div class="row">
+                        <div class="col-12 col-lg-3 px-3 px-lg-0">
+                            <!-- Side Panel -->
+                            <div class="accordion filters-container">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingOne">
+                                        <button class="accordion-button py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                            <span translate-key="ProductsGroup">گروه های محصولات</span>
+                                        </button>
+                                    </h2>
+                                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                        <div class="accordion-body">
+                                            <div class="form-group">
+                                                <input type="checkbox" id="category1" onclick="OnSetDelMoreCat('category1')">
+                                                <label for="category1" translate-key="CoolerSystem">سیستم خنک کننده</label>
+                                            </div>
+                                            <div class="form-group">
+                                                <input type="checkbox" id="category2" onclick="OnSetDelMoreCat('category2')">
+                                                <label for="category2" translate-key="IndustrialSilicon">چسب صنعتی</label>
+                                            </div>
+                                            <div class="form-group">
+                                                <input type="checkbox" id="category3" onclick="OnSetDelMoreCat('category3')">
+                                                <label for="category3" translate-key="FuelSystem">سیستم سوخت رسانی</label>
+                                            </div>
+                                            <div class="form-group">
+                                                <input type="checkbox" id="category4" onclick="OnSetDelMoreCat('category4')">
+                                                <label for="category4" translate-key="CarBody">بدنه</label>
+                                            </div>
+                                            <div class="form-group">
+                                                <input type="checkbox" id="category5" onclick="OnSetDelMoreCat('category5')">
+                                                <label for="category5" translate-key="SuspensionSystem">سیستم تعلیق و فرمان</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion filters-container mt-3">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+                                            <span translate-key="PriceRange">محدوده قیمت</span>
+                                        </button>
+                                    </h2>
+                                    <div id="collapseTwo" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                        <div class="accordion-body">
+                                            <div class="row">
+                                                <span id="spanSetLimitPrice" style="text-align: center;color: gold;"></span>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12 py-1 px-4 mt-3">
+                                                    <div id="steps-slider" dir="rtl"></div>
+                                                </div>
+                                                <div class="col-6 text-center price-range mt-3">
+                                                    <div>از</div>
+                                                    <div id="price-range-from">10000</div>
+                                                    <div>تومان</div>
+                                                </div>
+                                                <div class="col-6 text-center price-range mt-3">
+                                                    <div>از</div>
+                                                    <div id="price-range-to">5000000</div>
+                                                    <div>تومان</div>
+                                                </div>
+                                                <div class="col-6 text-center py-2">
+                                                    <div id="btnSetLimitPrice" class="btn btn-warning" onclick="SetLimitPrice()" style="font-size:12px;border: unset;">اعمال محدوده</div>
+                                                </div>
+                                                <div class="col-6 text-center py-2">
+                                                    <div class="btn btn-del" onclick="DelLimitPrice()" style="font-size:12px;background-color: red;color: #fff;border: unset;">حذف محدوده</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion filters-container mt-3">
+                                <div class="accordion-item">
+                                    <div id="collapseThree" class="accordion-collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                                        <div class="accordion-body pb-2">
+                                            <div class="form-group">
+                                                <input type="checkbox" id="only-available" onchange="ChangeOnlyExistProduct()">
+                                                <label for="only-available" translate-key="OnlyAvailableItems">فقط کالاهای موجود</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- /Side Panel -->
+                        </div>
+                        <div class="col-12 col-lg-9 px-0 pl-lg-0 pr-lg-2 mt-2 mt-lg-0">
+                            <!-- Filters -->
+                            <div id="order-filters">
+                                <div class="container">
+                                    <div class="row">
+                                        @*<div class="col-12 col-sm-10 my-1">
+                                        <span class="d-block d-sm-inline-block" translate-key="OrderBy">مرتب سازی بر اساس:</span>
+                                        <span class="order-filter d-block d-sm-inline-block active">جدیدترین</span>
+                                        <span class="order-filter d-block d-sm-inline-block">پربازدیدترین</span>
+                                        <span class="order-filter d-block d-sm-inline-block">پرفروش‌ترین</span>
+                                        <span class="order-filter d-block d-sm-inline-block">ارزان‌ترین</span>
+                                        </div>*@
+                                        <div class="col-12 col-sm-2 pt-1 text-end">
+                                            <span>
+                                                <a onclick="ShowProductListClick()" class="products-view-type active"><i class="fa fa-th-list"></i></a>
+                                                <a onclick="ShowProductClick()" class="products-view-type"><i class="fa fa-th"></i></a>
+                                            </span>
+                                            <span id="spanItemCount"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- /Filters -->
+                            <div class="mt-2" id="pager">
+                                <div class="container">
+                                    <div class="row row-cols-1 gx-md-4" id="divPro">
+                                        <!-- Products -->
+                                        @{
+                                            string CategoryId = "";
+                                            string BrandId = "";
+                                            string GuildId = "";
+                                            //var MenuName = Context.Request.Query["MenuName"].ToString();
+                                            //var Search = Context.Request.Query["Search"].ToString();
+                                            //var Brand = Context.Request.Query["Brand"].ToString();
+                                            //if (MenuName != "")
+                                            //{
+                                            //    switch (MenuName.ToLower())
+                                            //    {
+                                            //        case "electrical":
+                                            //            {
+                                            //                CategoryId = "0C1586F5-25BD-4260-8A15-3D054756A6AF";
+                                            //                break;
+                                            //            }
+                                            //        case "cooler":
+                                            //            {
+                                            //                CategoryId = "368abaca-253e-4ae8-9ea1-9665408abb76";
+                                            //                break;
+                                            //            }
+                                            //        case "spry":
+                                            //            {
+                                            //                CategoryId = "6e43719d-e431-43fa-a3bf-640133b89e81";
+                                            //                break;
+                                            //            }
+                                            //        case "oil":
+                                            //            {
+                                            //                CategoryId = "be51b799-a548-4230-8c6e-a6a3c0205717";
+                                            //                break;
+                                            //            }
+                                            //        case "shasi":
+                                            //            {
+                                            //                CategoryId = "a2289cb5-5b3a-43da-9ed6-b9dd09beb9dd";
+                                            //                break;
+                                            //            }
+                                            //        case "roling":
+                                            //            {
+                                            //                CategoryId = "0e2a5cd3-8091-4b34-9162-546f2ab99e7d";
+                                            //                break;
+                                            //            }
+                                            //        case "indistry":
+                                            //            {
+                                            //                CategoryId = "16dcf033-68a9-47a3-ae08-0e15cf004f44";
+                                            //                break;
+                                            //            }
+                                            //    }
+                                            //}
+                                            //else if (Search != "")
+                                            //{
+                                            //    CategoryId = Search;
+                                            //}
+                                            //else if (Brand != "")
+                                            //{
+                                            //    BrandId = Brand;
+                                            //}
+                                            //else
+                                            //    CategoryId = null;
+                                                //                                RequestStoreGetAllProductModelDto request = new RequestStoreGetAllProductModelDto
+                                            //{
+                                            //    CategoryId = CategoryId,
+                                            //    BrandId = BrandId,
+                                            //    Filter = null,
+                                            //    MaxPrice = null,
+                                            //    MinPrice = null,
+                                            //    ProductId = null,
+                                            //    Page = 1,
+                                            //    PageSize = 9,
+                                            //    OnlyAvailable = false
+                                            //};
+                                            //                                            <vc:show-product-model request="@request"></vc:show-product-model>
+                                        }
+                                        <!-- /Products -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div id="pagination-bg">
+                                            <ul class="pagination justify-content-center pagination-sm"></ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <input type="hidden" id="hdfCategory" value="@CategoryId" />
+    <input type="hidden" id="hdfBrand" value="@BrandId" />
+    <input type="hidden" id="hdfGuild" value="@GuildId" />
+    <input type="hidden" id="hdfQueryString" value="" />
+    <input type="hidden" id="hdfShowType" value="2" />
+    <input id="hdfPageSize" type="hidden" value="9" />
+    <input id="hdfListCount" type="hidden" value="0" />
+    <input id="hdfMinPrice" type="hidden" value="" />
+    <input id="hdfMaxPrice" type="hidden" value="" />
+    <input id="hdfSetLimitPrice" type="hidden" value="false" />
+    <input id="hdfCurrentLang" type="hidden" value="" />
+</section>
+
+<style>
+
+    .row {
+        --bs-gutter-x: 0px;
+    }
+
+    .product-box-row:hover .details {
+        background-color: unset !important;
+    }
+
+    .classSetLimitPrice {
+        border: 2px solid gold;
+    }
+</style>
+<script type="text/javascript">
+
+    window.addEventListener("load", (event) => {
+        QS = getQueryParams(window.location.href);
+        const params = {};
+        QS.map(param => {
+            const [key, val] = param.split('=');
+            params[key] = decodeURIComponent(val);
+        });
+        if (params != null)
+           { 
+               $('#hdfCategory').val(params["Search"]);
+               $('#hdfBrand').val(params["Brand"]);
+               $('#hdfGuild').val(params["Guild"]);
+           }
+        $('#hdfQueryString').val(QS);
+        CurrentLangId = $('#hdfCurrentLangId').val();
+        CurrentLang = localStorage.getItem("ActiveLang");
+        if (CurrentLang == null) {
+            CurrentLang = CurrentLangId;
+        }
+        $('#hdfCurrentLang').val(CurrentLang);
+        GetAllKeyForTranslate(CurrentLang);
+        GetAllMenu(CurrentLang);
+        FirstLoad(CurrentLang);
+        ////
+        ////فراخوانی برند در همه صفحه ها بدین خاطر است چون اگر در صفحه لای آوت باشد، در صفحه سفارش یصورت لیستی قسمت برند را نمیتوان برایش سفارشی کرد و از همان پیج لی آوت دریافت مینماید
+        GetBrnds(CurrentLang);
+    });
+
+
+    function FirstLoad(CurrentLang) {
+        onlyAvailable = $('#only-available').is(':checked');
+
+        if ($('#hdfSetLimitPrice').val() == 'true') {
+            priceRangeFrom = $('#hdfMinPrice').val() == "" ? null : $('#hdfMinPrice').val();
+            priceRangeTo = $('#hdfMaxPrice').val() == "" ? null : $('#hdfMaxPrice').val();
+        }
+        else {
+            priceRangeFrom = null;
+            priceRangeTo = null;
+        }
+        var CategoryId = $('#hdfCategory').val() == "" ? null : $('#hdfCategory').val();
+        var BrandId = $('#hdfBrand').val() == "" ? null : $('#hdfBrand').val();
+        var GuildId = $('#hdfGuild').val() == "" ? null : $('#hdfGuild').val();
+        var PageSize = $('#hdfPageSize').val();
+
+        $.ajax({
+            type: "POST",
+            url: "Home/ShowProductModelList",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                CategoryId: CategoryId,
+                ProductId: null,
+                BrandId: BrandId,
+                GuildId: GuildId,
+                MinPrice: priceRangeFrom,
+                MaxPrice: priceRangeTo,
+                Filter: null,
+                Page: 1,
+                PageSize: PageSize,
+                OnlyAvailable: onlyAvailable,
+                LangName: CurrentLang
+            }),
+            success: function (response) {
+                $('#divPro').html(response);
+                var numberOfItems = $("#hdfListCount").val();
+                if (numberOfItems != 0) {
+                    Paging();
+                }
+                else {
+                    $('#spanItemCount').html(0);
+                    $(".pagination").html('');
+                }
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+
+    function getQueryParams(url) {
+        const paramArr = url.slice(url.indexOf('?') + 1).split('&');
+        return paramArr;
+    }
+
+    function ShowProductListClick() {
+        QS = $('#hdfQueryString').val();
+        window.location.href = "ShowProductList?" + QS;
+    }
+
+    function ShowProductClick() {
+        QS = $('#hdfQueryString').val();
+        window.location.href = "ShowProducts?" + QS;
+    }
+
+    function ChangeOnlyExistProduct() {
+        CurrentLang = $('#hdfCurrentLang').val();
+        onlyAvailable = $('#only-available').is(':checked');
+
+        if ($('#hdfSetLimitPrice').val() == 'true') {
+            priceRangeFrom = $('#hdfMinPrice').val() == "" ? null : $('#hdfMinPrice').val();
+            priceRangeTo = $('#hdfMaxPrice').val() == "" ? null : $('#hdfMaxPrice').val();
+        }
+        else {
+            priceRangeFrom = null;
+            priceRangeTo = null;
+        }
+        var CategoryId = $('#hdfCategory').val() == "" ? null : $('#hdfCategory').val();
+        var BrandId = $('#hdfBrand').val() == "" ? null : $('#hdfBrand').val();
+        var GuildId = $('#hdfGuild').val() == "" ? null : $('#hdfGuild').val();
+        var PageSize = $('#hdfPageSize').val();
+
+        $.ajax({
+            type: "POST",
+            url: "Home/ShowProductModelList",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                CategoryId: CategoryId,
+                ProductId: null,
+                BrandId: BrandId,
+                GuildId: GuildId,
+                MinPrice: priceRangeFrom,
+                MaxPrice: priceRangeTo,
+                Filter: null,
+                Page: 1,
+                PageSize: PageSize,
+                OnlyAvailable: onlyAvailable,
+                LangName: CurrentLang
+            }),
+            success: function (response) {
+                $('#divPro').html(response);
+                var numberOfItems = $("#hdfListCount").val();
+                if (numberOfItems != 0) {
+                    Paging();
+                }
+                else {
+                    $('#spanItemCount').html(0 + " کالا ");
+                    $(".pagination").html('');
+                }
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+    function DelLimitPrice() {
+        CurrentLang = $('#hdfCurrentLang').val();
+
+        onlyAvailable = $('#only-available').is(':checked');
+        $('#spanSetLimitPrice').html('');
+        $('#hdfSetLimitPrice').val('false');
+        priceRangeFrom = null;
+        priceRangeTo = null;
+        var CategoryId = $('#hdfCategory').val() == "" ? null : $('#hdfCategory').val();
+        var BrandId = $('#hdfBrand').val() == "" ? null : $('#hdfBrand').val();
+        var GuildId = $('#hdfGuild').val() == "" ? null : $('#hdfGuild').val();
+        var PageSize = $('#hdfPageSize').val();
+        $.ajax({
+            type: "POST",
+            url: "Home/ShowProductModelList",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                CategoryId: CategoryId,
+                ProductId: null,
+                BrandId: BrandId,
+                GuildId: GuildId,
+                MinPrice: priceRangeFrom,
+                MaxPrice: priceRangeTo,
+                Filter: null,
+                Page: 1,
+                PageSize: PageSize,
+                OnlyAvailable: onlyAvailable,
+                LangName: CurrentLang
+            }),
+            success: function (response) {
+                $('#divPro').html(response);
+                var numberOfItems = $("#hdfListCount").val();
+                if (numberOfItems != 0) {
+                    Paging();
+                }
+                else {
+                    $('#spanItemCount').html(0 + " کالا ");
+                    $(".pagination").html('');
+                }
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+    function SetLimitPrice() {
+        CurrentLang = $('#hdfCurrentLang').val();
+
+        $('#btnSetLimitPrice').addClass("classSetLimitPrice");
+        $('#spanSetLimitPrice').html('محدوده قیمتی اعمال شد');
+        onlyAvailable = $('#only-available').is(':checked');
+
+        $('#hdfSetLimitPrice').val('true');
+        $('#hdfMinPrice').val($('#price-range-from').html().replaceAll(',', ''));
+        $('#hdfMaxPrice').val($('#price-range-to').html().replaceAll(',', ''));
+        priceRangeFrom = $('#hdfMinPrice').val();
+        priceRangeTo = $('#hdfMaxPrice').val();
+        var CategoryId = $('#hdfCategory').val() == "" ? null : $('#hdfCategory').val();
+        var BrandId = $('#hdfBrand').val() == "" ? null : $('#hdfBrand').val();
+        var GuildId = $('#hdfGuild').val() == "" ? null : $('#hdfGuild').val();
+        var PageSize = $('#hdfPageSize').val();
+        $.ajax({
+            type: "POST",
+            url: "Home/ShowProductModelList",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                CategoryId: CategoryId,
+                ProductId: null,
+                BrandId: BrandId,
+                GuildId: GuildId,
+                MinPrice: priceRangeFrom,
+                MaxPrice: priceRangeTo,
+                Filter: null,
+                Page: 1,
+                PageSize: PageSize,
+                OnlyAvailable: onlyAvailable,
+                LangName: CurrentLang
+            }),
+            success: function (response) {
+                $('#divPro').html(response);
+                var numberOfItems = $("#hdfListCount").val();
+                if (numberOfItems != 0) {
+                    Paging();
+                }
+                else {
+                    $('#spanItemCount').html(0 + " کالا ");
+                    $(".pagination").html('');
+                }
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+    function OnSetDelMoreCat(CatName) {
+        Check = $('#' + CatName).is(':checked');
+        $('#' + CatName).is(':checked');
+        CurrentCatId = $('#hdfCategory').val().split(',');
+        NewCatId = '';
+        var CatId = '';
+        switch (CatName) {
+            case 'category1':
+                {
+                    CatId = '368abaca-253e-4ae8-9ea1-9665408abb76';
+                    break;
+                }
+            case 'category2':
+                {
+                    CatId = '6e43719d-e431-43fa-a3bf-640133b89e81';
+                    break;
+                }
+            case 'category3':
+                {
+                    CatId = 'be51b799-a548-4230-8c6e-a6a3c0205717';
+                    break;
+                }
+            case 'category4':
+                {
+                    CatId = 'a2289cb5-5b3a-43da-9ed6-b9dd09beb9dd';
+                    break;
+                }
+            case 'category5':
+                {
+                    CatId = '0e2a5cd3-8091-4b34-9162-546f2ab99e7d';
+                    break;
+                }
+        }
+        if (Check) {
+            blnCheck = false;
+            $.each(CurrentCatId, function () {
+                if (this != '') {
+                    if (this == CatId) {
+                        blnCheck = true;
+                    }
+                    else {
+                        NewCatId += this + ",";
+                    }
+                }
+            });
+            if (!blnCheck) {
+                NewCatId += CatId + ",";
+            }
+        }
+        else {
+            $.each(CurrentCatId, function () {
+                if (this != '') {
+                    if (this != CatId) {
+                        NewCatId += this + ",";
+                    }
+                }
+            });
+        }
+
+        $('#hdfCategory').val(NewCatId);
+
+        ChangeOnlyExistProduct();
+    }
+
+    function Paging() {
+
+        $(function () {
+            // Number of items and limits the number of items per page
+            //var numberOfItems = $("#pager .col").length;
+            var numberOfItems = $("#hdfListCount").val();
+            $('#spanItemCount').html(numberOfItems + " کالا ");
+            var limitPerPage = $('#hdfPageSize').val();
+            if ($('#pager').hasClass('blog')) /* For bBlog*/
+                limitPerPage = 10;
+
+            // Total pages rounded upwards
+            var totalPages = Math.ceil(numberOfItems / limitPerPage);
+            // Number of buttons at the top, not counting prev/next,
+            // but including the dotted buttons.
+            // Must be at least 5:
+            var paginationSize = 7;
+            var currentPage;
+
+            function showPage(whichPage) {
+                if (whichPage < 1 || whichPage > totalPages) return false;
+                currentPage = whichPage;
+                $("#pager .col")
+                    .hide()
+                    .slice((currentPage - 1) * limitPerPage, currentPage * limitPerPage)
+                    .show();
+                // Replace the navigation items (not prev/next):
+                $(".pagination li").slice(1, -1).remove();
+                getPageList(totalPages, currentPage, paginationSize).forEach(item => {
+                    $("<li>")
+                        .addClass(
+                            "page-item " +
+                            (item ? "current-page " : "") +
+                            (item === currentPage ? "active " : "")
+                        )
+                        .append(
+                            $("<a>")
+                                .addClass("page-link")
+                                .attr({
+                                    href: "javascript:void(0)"
+                                })
+                                .text(item || "...")
+                        )
+                        .insertBefore("#next-page");
+                });
+                return true;
+            }
+
+            // Include the prev/next buttons:
+            $(".pagination").append(
+                $("<li>").addClass("page-item").attr({ id: "previous-page" }).append(
+                    $("<a>")
+                        .addClass("page-link")
+                        .attr({
+                            href: "javascript:void(0)"
+                        })
+                        .html("<i class='fas fa-angle-double-right'></i>")
+                ),
+                $("<li>").addClass("page-item").attr({ id: "next-page" }).append(
+                    $("<a>")
+                        .addClass("page-link")
+                        .attr({
+                            href: "javascript:void(0)"
+                        })
+                        .html("<i class='fas fa-angle-double-left'></i>")
+                )
+            );
+            // Show the page links
+            $("#pager").show();
+            showPage(1);
+
+            // Use event delegation, as these items are recreated later
+            $(
+                document
+            ).on("click", ".pagination li.current-page:not(.active)", function () {
+                currentPage = +$(this).text();
+                var a = showPage(currentPage);
+                ChPage(currentPage, $('#hdfShowType').val());
+                return a
+            });
+            $("#next-page").on("click", function () {
+                currentPage = currentPage + 1;
+                var a = showPage(currentPage);
+                ChPage(currentPage, $('#hdfShowType').val());
+                return a;
+            });
+
+            $("#previous-page").on("click", function () {
+                currentPage = currentPage - 1;
+                var a = showPage(currentPage);
+                ChPage(currentPage, $('#hdfShowType').val());
+                return a;
+            });
+            $(".pagination li").on("click", function () {
+                $("html,body").animate({ scrollTop: 350 }, 0);
+            });
+
+        });
+
+    }
+</script>

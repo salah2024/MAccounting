@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetTaxAndTollForInsertPMSHR;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetTaxAndTollForInsertPMSHR;
+
+public interface IGetTaxAndTollForInsertPMSHRService
+{
+    ResultDto<ResultTaxAndTollForInsertPMSHR> GetTaxAndTollForInsertPMSHR();
+}

@@ -1,0 +1,93 @@
+﻿<script>
+	var app = new Vue({
+		el: '#app',
+		data: {
+			message: 'عضویت ',
+			confirmCodeInput : false,
+			confirmCode : '',
+			phoneNumber :'',
+			btnText:'ارسال کد تایید',
+			phoneNumberInput:true,
+			sendServer : false,
+			errors:[]
+			
+		},
+		methods: {
+			btnSubmit: function () {
+				if (this.phoneNumber == '') {
+					//this.validateMessage = "شماره تلفن را وارد نمایید";
+					Swal.fire({
+						text: "شماره تلفن را وارد نمایید",
+						icon: 'info',
+						confirmButtonText: 'تایید'
+					});
+					return false;
+				} 
+				else {
+					
+					//this.validateMessage = "";
+					
+					if (app.sendServer == false) {
+						app.btnText = "در حال ارسال کد تایید ... منتظر بمانید"
+						axios.post('/register', {
+							PhoneNumber : app.phoneNumber,
+						})
+						.then(function (response) {
+								app.errors = response.data
+								//console.log(app.errors)
+							    //console.log(response.status);
+							 if (response.data == true) {
+							 	app.confirmCodeInput = true
+							 	app.phoneNumberInput = false
+							 	app.btnText = " ثبت نام "
+							 	app.sendServer = true
+							 } else {
+								app.confirmCodeInput = false
+								app.phoneNumberInput = true
+								app.btnText = " ارسال کد تایید "
+								app.sendServer = false
+								
+							 }
+						})
+						.catch(function (error) {
+
+							app.confirmCodeInput = false
+							app.phoneNumberInput = true
+								app.btnText = " ارسال کد تایید "
+							app.sendServer = false
+						})
+					} else if (app.sendServer == true) {
+						app.btnText = "در حال ارسال اطلاعات"
+						axios.post('/ConfirmRegisterCode', {
+							PhoneNumber: app.phoneNumber,
+							ConfirmCode : app.confirmCode
+						})
+						.then(function (response) {
+						console.log(response)
+						if (response.data == true) {
+								
+							Swal.fire({
+								text: "ثبت نام با موفقیت انجام شد",
+								icon: 'success',
+								confirmButtonText: 'تایید'
+							});
+							window.location.href = "/login";
+
+						} 
+						else 
+						{
+							app.errors = response.data
+							
+						}
+						})
+						.catch(function (error) {
+							alert(error)
+						})
+					}
+				}
+			}
+		}
+	})
+</script>
+<script src="/assets/plugins/jquery/dist/jquery.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>

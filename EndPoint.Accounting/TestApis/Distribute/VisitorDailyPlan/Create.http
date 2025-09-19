@@ -1,0 +1,10 @@
+// Create visitor daily plan
+POST {{HostAddress}}/VisitorDailyPlan
+Content-Type: application/json
+Authorization: {{UserToken}}
+
+{
+  "visitorId": "0CBFB9F0-5D28-45E0-97CD-DDE45DE6714C",
+  "unplanVisitCount": 1,
+  "visitDate": "2024-3-26"
+}

@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.SellPricesProductModelReceipt.Queries.GetRangesSellPriceForSellPricesProductModelReceipt;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.SellPricesProductModelReceipt.Queries.GetRangesSellPriceForSellPricesProductModelReceipt;
+
+
+
+public interface IGetRangesSellPriceForSellPricesProductModelReceiptService
+{
+    ResultDto<List<ResultGetRangesSellPriceForSellPricesProductModelReceiptDto>> GetRangesSellPriceForSellPricesProductModelReceipt();
+}

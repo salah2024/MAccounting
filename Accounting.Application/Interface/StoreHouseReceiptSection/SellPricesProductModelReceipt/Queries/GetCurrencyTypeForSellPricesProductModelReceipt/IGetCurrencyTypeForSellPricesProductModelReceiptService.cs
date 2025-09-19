@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.SellPricesProductModelReceipt.Queries.GetCurrencyTypeForSellPricesProductModelReceipt;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.SellPricesProductModelReceipt.Queries.GetCurrencyTypeForSellPricesProductModelReceipt;
+
+
+
+public interface IGetCurrencyTypeForSellPricesProductModelReceiptService
+{
+    ResultDto<List<ResultGetCurrencyTypeForSellPricesProductModelReceiptDto>> GetCurrencyTypeForSellPricesProductModelReceipt();
+}

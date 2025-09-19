@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.DocumentSection.CostCenter.Queries.GetGenerateCodeForCostCenterInsert;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.CostCenter.Queries.GetGenerateCodeForCostCenterInsert;
+
+public interface IGetGenerateCodeForCostCenterInsertService
+{
+    ResultDto<ResultGetGenerateCodeForCostCenterInsertDto> GetGenerateCodeForCostCenterInsert(RequestGetGenerateCodeForCostCenterInsertDto request);
+}

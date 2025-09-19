@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.DocumentSection.AccountingHeadCostCenter.Queries.GetAccountingHeadCostCenterWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.AccountingHeadCostCenter.Queries.GetAccountingHeadCostCenterWithId;
+
+
+
+public interface IGetAccountingHeadCostCenterWithIdService
+{
+    ResultDto<ResultGetAccountingHeadCostCenterWithIdDto> GetAccountingHeadCostCenterWithId(RequestGetAccountingHeadCostCenterWithIdDto request);
+}

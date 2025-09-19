@@ -1,0 +1,321 @@
+﻿@using Accounting.Application.Services.Store.ProductModel.Queries.GetAllProductModel
+@using Accounting.Common.Dto
+@model ResultDto<List<ProductModelForStoreDto>>
+<input id="hdfListCount" type="hidden" value="@Model.ListCount" />
+@{
+    long lngPageNumber = @Model.ListCount / 10;
+    long lngPageNumberRemain = @Model.ListCount % 10;
+    <input type="hidden" value="@lngPageNumber" id="hdfPageNumber" />
+    <input type="hidden" value="@lngPageNumberRemain" id="hdfPageNumberRemain" />
+    bool blnCheck = User.Identity.IsAuthenticated;
+    var Products = Model.Data;//.Where(x => x.lstProductModelStockForStore.Count != 0).ToList();
+    if (Products.Count != 0)
+    {
+        foreach (var item in Products)
+        {
+            OffProductModelStockForStoreDto Off = null;
+            @if (item.lstProductModelStockForStore.Count != 0)
+            {
+                Off = item.Off;
+            }
+            <div class="col">
+                <!-- Product Box -->
+                <div class="product-box-row">
+                    @{
+                        string AllPath = item.FilePath + "/" + item.FileName;
+                        if (AllPath == "/")
+                        {
+                            AllPath = "/Medias/ProductModel/no-pic.png";
+                        }
+                        string BrandPath = item.BrandFilePath + "/" + item.BrandFileName;
+                    }
+                    <div class="row col-12" style="--bs-gutter-x: 0px;">
+                        <div class="col-12 col-md-3" style="padding-left:0px">
+                            <a href="/ShowProductDetails?Product=@item.AdditionalCode">
+                                <div class="image" style="background-image: url('@AllPath');min-height:150px">
+                                    @if (BrandPath != "/")
+                                    {
+                                        <img class="brandOnProductStyle" src="@BrandPath" title="@item.BrandName" />
+                                    }
+                                    else
+                                    {
+                                        <span class="badge" style="background-color:#1717f3">@item.BrandName</span>
+                                    }
+                                    @if (Off != null)
+                                    {
+                                        @if (Off.lstOffs != null)
+                                        {
+                                            decimal OffValue = Off.lstOffs.LastOrDefault().OffValue;
+                                            string OffTypeName = Off.lstOffs.LastOrDefault().OffTypeName;
+                                            <span class="badge on-sale-badge">فروش ویژه - تا @OffValue @OffTypeName تخفیف</span>
+                                        }
+                                        else if (Off.lstGifts != null)
+                                        {
+                                            <span class="badge on-sale-badge">فروش ویژه - جایزه</span>
+                                        }
+                                    }
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-7 col-md-5" style="padding-left:0px">
+                            <div class="details p-3 px-3">
+                                <span style="font-size: 14px;">@item.CategoryName / @item.ProductModelShowName</span>
+                                <br>
+                                @{
+                                    if (item.lstProductModelStockForStore.Count > 0)
+                                    {
+                                        for (int i = 0; i < item.lstProductModelStockForStore.Count; i++)
+                                        {
+                                            for (int j = 0; j < item.lstProductModelStockForStore[i].lstPropertySubPropertyNames.Count; j++)
+                                            {
+                                                <span class="category">
+                                                    @item.lstProductModelStockForStore[i].lstPropertySubPropertyNames[j].PropertyName :
+                                                    <strong> @item.lstProductModelStockForStore[i].lstPropertySubPropertyNames[j].SubPropertyNames </strong>
+                                                </span>
+                                            }
+                                        }
+                                    }
+                                    else
+                                    {
+                                        for (int j = 0; j < item.lstPropertySubPropertyNames.Count; j++)
+                                        {
+                                            <span class="category">
+                                                @item.lstPropertySubPropertyNames[j].PropertyName :
+                                                <strong> @item.lstPropertySubPropertyNames[j].SubPropertyNames </strong>
+                                            </span>
+                                        }
+                                    }
+                                }
+
+                                @{
+                                    string Value = "0";
+                                    string strOffValue = "0";
+                                    string strOffTypeName = "";
+                                    string strValue = "";
+                                    decimal SellPrice = 0;
+
+                                    if (!blnCheck)
+                                    {
+                                        <div class="price">
+                                            <span style="font-size: 11px;" translate-key="">
+                                                جهت مشاهده قیمت
+                                                <strong>
+                                                    <a style="color:darkblue;cursor:pointer" href="/login">login</a>
+                                                </strong>
+                                                نمایید
+                                            </span>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        @if (item.lstProductModelStockForStore.Count == 0)
+                                        {
+                                            <div class="price">ناموجود</div>
+                                        }
+                                        else
+                                        {
+                                            SellPrice = item.lstProductModelStockForStore.FirstOrDefault().dStoreSellPrice;
+                                            if (Off != null)
+                                            {
+                                                decimal PriceWithOff = 0;
+                                                if (Off.lstOffs != null)
+                                                {
+                                                    var OFF = Off.lstOffs.FirstOrDefault();
+                                                    if (OFF.OffTypeName == "%")
+                                                        PriceWithOff = SellPrice - ((SellPrice * OFF.OffValue) / 100);
+                                                    else if (OFF.OffTypeName.ToLower() == "currency")
+                                                        PriceWithOff = SellPrice - OFF.OffValue;
+                                                    Value = string.Format("{0:#,###0.#}", (long)PriceWithOff);
+                                                    <div class="price py-2">
+                                                        <span class="discounted">@string.Format("{0:#,###0.#}", (long)SellPrice) تومان</span>
+                                                        <br class="d-sm-none">
+                                                        <span class="pre">@Value تومان</span>
+                                                    </div>
+
+                                                    for (int i = 0; i < Off.lstOffs.Count; i++)
+                                                    {
+                                                        strOffValue += Off.lstOffs[i].OffValue + ",";
+                                                        strOffTypeName += Off.lstOffs[i].OffTypeName + ",";
+                                                        strValue += Off.lstOffs[i].Value + ",";
+                                                        //PMP = 0;
+                                                        //@if (Off.lstOffs[i].OffTypeName == "%")
+                                                        //{
+                                                        //    PMP = ProductModelPrice - ((ProductModelPrice * Off.lstOffs[i].OffValue) / 100);
+                                                        //}
+                                                        //else
+                                                        //    PMP = ProductModelPrice - Off.lstOffs[i].OffValue;
+                                                        //long lngOffValue = (long)Off.lstOffs[i].OffValue;
+                                                        //@if (Off.lstOffs[i].OffTypeName == "%")
+                                                        //{
+                                                        //    <div class="m-1 py-1 px-2" style="color: #f95555;font-size:12px"><span> تخفیف  @lngOffValue @Off.lstOffs[i].OffTypeName </span><span style="color: #6842bb;"> به ازای خرید هر @Off.lstOffs[i].Value  @Off.UnitName</span></div>
+                                                        //}
+                                                        //else if (Off.lstOffs[i].OffTypeName.ToLower() == "currency")
+                                                        //{
+                                                        //    <div class="m-1 py-1 px-2" style="color: #f95555;"><span> تخفیف @string.Format("{0:#,###0.#}", lngOffValue) @Off.lstOffs[i].OffTypeName</span><span style="color: #6842bb;"> به ازای خرید هر @Off.lstOffs[i].Value @Off.UnitName</span></div>
+                                                        //}
+                                                    }
+                                                }
+                                            }
+                                            else
+                                            {
+                                                Value = string.Format("{0:#,###0.#}", (long)SellPrice);
+                                                <div class="price">
+                                                    @Value تومان
+                                                </div>
+                                            }
+                                        }
+                                    }
+                                    <input type="hidden" id="hdfOffValue_@item.AdditionalCode" value="@strOffValue" />
+                                    <input type="hidden" id="hdfOffTypeName_@item.AdditionalCode" value="@strOffTypeName" />
+                                    <input type="hidden" id="hdfValue_@item.AdditionalCode" value="@strValue" />
+                                    <input type="hidden" id="hdfSellPrice_@item.AdditionalCode" value="@SellPrice" />
+                                }
+                            </div>
+                        </div>
+                        <div class="col-5 col-md-4">
+                            @{
+                                long lngCountTopLevel = 0;
+                                List<string> lstUnits = new List<string>();
+                                List<string> lstUnitsBaseName = new List<string>();
+                                List<long> lstUnitCount = new List<long>();
+                                var lstPMUs =
+                                new List<ProductModelUnitForStoreGetAllProductModelDto>();
+                                if (item.lstProductModelUnitForStoreGetAllProductModels != null)
+                                    lstPMUs = item.lstProductModelUnitForStoreGetAllProductModels;
+                                long StockCount = 0;
+                                if (item.lstProductModelStockForStore != null)
+                                    if (item.lstProductModelStockForStore.Count != 0)
+                                        StockCount = item.lstProductModelStockForStore.FirstOrDefault().StockCount;
+                                if (lstPMUs.Count > 1)
+                                {
+                                    int intFindLevel = 0;
+                                    for (int j = lstPMUs.Count - 1; j >= 1; j--)
+                                    {
+                                        long UnitCount = 1;
+                                        for (int i = j; i >= 1; i--)
+                                        {
+                                            UnitCount *= lstPMUs[i].Count;
+                                        }
+
+                                        if (StockCount > UnitCount)
+                                        {
+                                            intFindLevel = lstPMUs[j].Level;
+                                            break;
+                                        }
+                                    }
+
+                                    for (int j = lstPMUs.Count - 1; j >= 0; j--)
+                                    {
+                                        long UnitCount1 = 1;
+                                        for (int i = j; i >= 1; i--)
+                                        {
+                                            UnitCount1 *= lstPMUs[i].Count;
+                                        }
+                                        lngCountTopLevel = lngCountTopLevel < UnitCount1 ? UnitCount1 : lngCountTopLevel;
+                                        lstUnitCount.Add(UnitCount1);
+                                        lstUnits.Add(lstPMUs[j].UnitName);
+                                        lstUnitsBaseName.Add(lstPMUs[j].UnitBaseName);
+                                    }
+                                }
+                                string strUnits = "";
+                                foreach (var item1 in lstUnits)
+                                {
+                                    strUnits += item1 + ",";
+                                }
+                                string strUnitCount = "";
+                                foreach (var item1 in lstUnitCount)
+                                {
+                                    strUnitCount += item1 + ",";
+                                }
+                            }
+                            @if (item.lstProductModelStockForStore.FirstOrDefault() != null) if (item.lstProductModelStockForStore.Count != 0)
+                                {
+                                    var myItem = item.lstProductModelStockForStore.FirstOrDefault();
+                                    <input type="hidden" id="hdfProductDate_@item.AdditionalCode" value="@myItem.ProductDate" />
+                                    <input type="hidden" id="hdfExpireDate_@item.AdditionalCode" value="@myItem.ExpireDate" />
+                                    string str = "";
+                                    foreach (var PSIds in myItem.lstPMPSOnlyIds)
+                                    {
+                                        str += PSIds + ",";
+                                    }
+                                    <input type="hidden" id="hdfPMPSIds_@item.AdditionalCode" value="@str" />
+                                }
+                            <input type="hidden" id="hdfUnits_@item.AdditionalCode" value="@strUnits" />
+                            <input type="hidden" id="hdfUnitCount_@item.AdditionalCode" value="@strUnitCount" />
+                            <input type="hidden" id="hdfCountOfTopLevel_@item.AdditionalCode" value="@lngCountTopLevel" />
+                            @if (item.lstProductModelStockForStore.Count != 0)
+                            {
+                                <div class="col-12 col-sm-12 col-lg-12">
+                                    <div class="variable row">
+                                        <input onchange="inputCountChange(this)" id="input_@item.AdditionalCode" placeholder="تعداد" type="number" style="text-align:center;padding:1px" min="0" class="form-control" value="0">
+                                    </div>
+                                </div>
+                                <hr style="margin:2px" />
+                                <div id="divUnits_@item.AdditionalCode" class="col-12 col-sm-12 col-lg-12" style="display:none">
+                                    @{
+                                        <div class="row">
+                                            <div class="row" style="text-align:center;font-size: 12px;">
+                                                @for (int i = lstUnits.Count - 1; i >= 0; i--)
+                                                {
+                                                    <div class="col-12 col-sm-3 col-lg-3" style="margin-top:3px;">
+                                                        <div class="row">
+                                                            <div class="col-6 col-lg-12" style="background-color: aqua;">
+                                                                <span>@lstUnits[i]</span>
+                                                            </div>
+                                                            <div class="col-6 col-lg-12">
+                                                                <input id="@lstUnitsBaseName[i]" style="text-align:center;border: unset;" readonly type="text" class="NumberUnitStyle" value="">
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                            <hr style="margin-bottom: 2px;" />
+                                            <div class="row" style="text-align:center;font-size: 12px;">
+                                                <div class="col-12 col-sm-3 col-lg-4" style="margin-top:3px;">
+                                                    <div class="row">
+                                                        <div class="col-6 col-lg-12" style="background-color: aqua;">
+                                                            <span translate-key="CurrentOff">تخفیف: </span>
+                                                        </div>
+                                                        <div class="col-6 col-lg-12">
+                                                            <span id="spanCurrentOff_@item.AdditionalCode"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-3 col-lg-4" style="margin-top:3px;">
+                                                    <div class="row">
+                                                        <div class="col-6 col-lg-12" style="background-color: aqua;">
+                                                            <span translate-key="Off">میزان تخفیف: </span>
+                                                        </div>
+                                                        <div class="col-6 col-lg-12">
+                                                            <span id="spanOff_@item.AdditionalCode"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-3 col-lg-4" style="margin-top:3px;">
+                                                    <div class="row">
+                                                        <div class="col-6 col-lg-12" style="background-color: aqua;">
+                                                            <span translate-key="FinalPrice">مبلغ: </span>
+                                                        </div>
+                                                        <div class="col-6 col-lg-12">
+                                                            <span id="spanFinalPrice_@item.AdditionalCode"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <!-- /Product Box -->
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col">محصول با فیلتر اعمال شده یافت نشد</div>
+    }
+}

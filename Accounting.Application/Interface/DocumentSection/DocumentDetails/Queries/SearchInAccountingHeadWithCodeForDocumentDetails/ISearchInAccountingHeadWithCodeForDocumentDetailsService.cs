@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.DocumentSection.DocumentDetails.Queries.SearchInAccountingHeadWithCodeForDocumentDetails;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.DocumentDetails.Queries.SearchInAccountingHeadWithCodeForDocumentDetails;
+
+
+
+public interface ISearchInAccountingHeadWithCodeForDocumentDetailsService
+{
+    ResultDto<ResultSearchInAccountingHeadWithCodeForDocumentDetailsDto>
+        SearchInAccountingHeadWithCodeForDocumentDetails(RequestSearchInAccountingHeadWithCodeForDocumentDetailsDto Request);
+}

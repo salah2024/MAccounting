@@ -1,0 +1,61 @@
+﻿using Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetStorehouseReceiptPayingType;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Commands.DeleteStoreHouseReceipt;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Commands.DeleteStoreHouseReceiptPayingTypeMixedDocsMedia;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Commands.DeleteStoreHouseRecieptDocsMedia;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Commands.InsertStoreHouseReceiptPayingTypeMixedDocsMedia;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Commands.InsertStoreHouseRecieptDocsMedia;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Commands.UpdateStoreHouseReceipt;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetAccountingHeadDefaultForStoreHouseReceipt;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetActiveChequePaperWithChequeBookIdForPayingTypeMixed;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetAllAccountingHeadForStoreHouseReceipt;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetAllChequeBookForPayingTypeMixed;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetAllStoreHouseReceipt;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetAllStoreHouseRecieptDocsMedia;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetStoreHouseRecieptDocsMediaWithId;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetAllUsersWithUserGroupForStoreHouseReceipt;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetDocTypeForStoreHouseReceipt;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetGenerateCodeForStoreHouseReceiptInsert;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetStoreHouseReceiptCarryPriceType;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetStoreHouseReceiptCurrencyType;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetStoreHouseReceiptPayingTypeMixedDocsMediaWithId;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetStoreHouseReceiptType;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetStoreHouseReceiptValueType;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetStoreHouseReceiptWithId;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceiptConfirm.Commands;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetAllStoreHouseReceiptPayingTypeMixedDocsMedia;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Commands.InsertNewStoreHouseReceiptTemp;
+using Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetStoreHouseReceiptWithDetails;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.StoreHouseReceipt.StoreHouseReceipt;
+
+public interface IStoreHouseReceiptFacad
+{
+    //IInsertNewStoreHouseReceiptService insertNewStoreHouseReceiptService { get; }
+    IUpdateStoreHouseReceiptService updateStoreHouseReceiptService { get; }
+    IDeleteStoreHouseReceiptService deleteStoreHouseReceiptService { get; }
+    IGetAccountingHeadDefaultForStoreHouseReceiptService getAccountingHeadDefaultForStoreHouseReceiptService { get; }
+    IGetStorehouseReceiptPayingTypeService getStorehouseReceiptPayingTypeService { get; }
+    IGetAllStoreHouseReceiptService getAllStoreHouseReceiptService { get; }
+    IGetStoreHouseReceiptWithIdService getStoreHouseReceiptWithIdService { get; }
+    IGetGenerateCodeForStoreHouseReceiptInsertService getGenerateCodeForStoreHouseReceiptInsertService { get; }
+    IGetAllUsersWithUserGroupForStoreHouseReceiptService getAllUsersWithUserGroupForStoreHouseReceiptService { get; }
+    IGetStoreHouseReceiptTypeService getStoreHouseReceiptTypeService { get; }
+    IGetStoreHouseReceiptCurrencyTypeService getStoreHouseReceiptCurrencyTypeService { get; }
+    IGetStoreHouseReceiptCarryPriceTypeService getStoreHouseReceiptCarryPriceTypeService { get; }
+    IGetStoreHouseReceiptValueTypeService getStoreHouseReceiptValueTypeService { get; }
+    IGetAllAccountingHeadForStoreHouseReceiptService getAllAccountingHeadForStoreHouseReceiptService { get; }
+    IConfirmStoreHouseReceiptService confirmStoreHouseReceiptService { get; }
+    IGetDocTypeForStoreHouseReceiptService getDocTypeForStoreHouseReceiptService { get; }
+    IGetActiveChequePaperWithChequeBookIdForPayingTypeMixedService getActiveChequePaperWithChequeBookIdForPayingTypeMixedService { get; }
+    IGetAllChequeBookForPayingTypeMixedService getAllChequeBookForPayingTypeMixedService { get; }
+    IInsertStoreHouseRecieptDocsMediaService insertStoreHouseRecieptDocsMediaService { get; }
+    IDeleteStoreHouseRecieptDocsMediaService deleteStoreHouseRecieptDocsMediaService { get; }
+    IGetAllStoreHouseRecieptDocsMediaService getAllStoreHouseRecieptDocsMediaService { get; }
+    IGetStoreHouseRecieptDocsMediaWithIdService getStoreHouseRecieptDocsMediaWithIdService { get; }
+    IInsertStoreHouseReceiptPayingTypeMixedDocsMediaService insertStoreHouseReceiptPayingTypeMixedDocsMediaService { get; }
+    IDeleteStoreHouseReceiptPayingTypeMixedDocsMediaService deleteStoreHouseReceiptPayingTypeMixedDocsMediaService { get; }
+    IGetStoreHouseReceiptPayingTypeMixedDocsMediaWithIdService getStoreHouseReceiptPayingTypeMixedDocsMediaWithIdService { get; }
+    IGetAllStoreHouseReceiptPayingTypeMixedDocsMediaService getAllStoreHouseReceiptPayingTypeMixedDocsMediaService { get; }
+    IInsertNewStoreHouseReceiptTempService insertNewStoreHouseReceiptTempService { get; }
+    IGetStoreHouseReceiptWithDetailsService getStoreHouseReceiptWithDetailsService { get; }
+}

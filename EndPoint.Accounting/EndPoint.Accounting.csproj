@@ -1,0 +1,82 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<ItemGroup>
+		<Content Include="app_offline1.htm">
+			<CopyToPublishDirectory>Always</CopyToPublishDirectory>
+		</Content>
+	</ItemGroup>
+	<PropertyGroup>
+		<RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
+		<RunAnalyzersDuringLiveAnalysis>false</RunAnalyzersDuringLiveAnalysis>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UserSecretsId>5a6b9d16-515e-4624-87d0-f2d8d4811f86</UserSecretsId>
+		<AspNetCoreHostingModel>OutOfProcess</AspNetCoreHostingModel>
+		<AspNetCoreModuleName>AspNetCoreModuleV2</AspNetCoreModuleName>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="Areas\Project\**" />
+		<Compile Remove="DbBackups\**" />
+		<Compile Remove="Media\**" />
+		<Content Remove="Areas\Project\**" />
+		<Content Remove="DbBackups\**" />
+		<Content Remove="Media\**" />
+		<EmbeddedResource Remove="Areas\Project\**" />
+		<EmbeddedResource Remove="DbBackups\**" />
+		<EmbeddedResource Remove="Media\**" />
+		<None Remove="Areas\Project\**" />
+		<None Remove="DbBackups\**" />
+		<None Remove="Media\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Remove="Areas\Application\AppliController.cs" />
+		<Compile Remove="Areas\UserManagement\Controllers\CreditLimitForCustomerController.cs" />
+		<Compile Remove="Areas\UserManagement\Controllers\ToolsOnFormController.cs" />
+		<Compile Remove="Areas\WorkFollow\WorkFlowEventController.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="DNTCommon.Web.Core" Version="6.2.0" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
+		<PackageReference Include="DbLogger.Core" Version="1.0.3" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.8" />
+
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.8" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.8">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.4" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.7.1" />
+		<PackageReference Include="Twilio" Version="7.2.2" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Accounting.Infrastructure\Accounting.Infrastructure.csproj" />
+		<ProjectReference Include="..\Accounting.Persistence\Accounting.Persistence.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Docs\DocumentDetailsDocs\" />
+		<Folder Include="Medias\App\CustomerPlace\Video\" />
+		<Folder Include="Medias\Brand\NewFolder\" />
+		<Folder Include="Medias\CustomerPlace\thumb\" />
+		<Folder Include="Medias\CustomerPlace\Video\" />
+		<Folder Include="Medias\ProductModel\thumb\" />
+		<Folder Include="Medias\Product\thumb\" />
+		<Folder Include="PrintFiles\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Update="TestApis\http-client.env.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+	</ItemGroup>
+
+</Project>

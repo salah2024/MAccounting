@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Services.Setting.QuestionSettingSection.Queries.QuestionSettingTranslate.Commands.InsertQuestionSettingTranslate;
+using Accounting.Application.Services.Setting.QuestionSettingSection.Queries.QuestionSettingTranslate.Forms;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.BaseInfoSection.QuestionSettingTranslate.Commands.InsertQuestionSettingTranslate;
+
+public interface IInsertQuestionSettingTranslateService
+{
+    ResultDto<ResultInsertQuestionSettingTranslateDto> InsertQuestionSettingTranslate(NewQuestionSettingTranslateFrm reqFrm);
+}

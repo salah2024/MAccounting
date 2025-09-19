@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.StoreHouseReceipt.Commands.DeleteStoreHouseRecieptDocsMedia;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Commands.DeleteStoreHouseRecieptDocsMedia;
+
+
+
+public interface IDeleteStoreHouseRecieptDocsMediaService
+{
+    ResultDto DeleteStoreHouseRecieptDocsMedia(RequestDeleteStoreHouseReceiptDocsMediaDto request);
+}

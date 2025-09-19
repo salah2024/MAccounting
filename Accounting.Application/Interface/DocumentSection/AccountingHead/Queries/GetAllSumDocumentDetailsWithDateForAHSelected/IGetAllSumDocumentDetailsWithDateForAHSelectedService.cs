@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.DocumentSection.AccountingHead.Queries.GetAllSumDocumentDetailsWithDateForAHSelected;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetAllSumDocumentDetailsWithDateForAHSelected;
+
+
+
+public interface IGetAllSumDocumentDetailsWithDateForAHSelectedService
+{
+    ResultDto<ResultGetAllSumDocumentDetailsWithDateForAHSelectedDto>
+        GetAllSumDocumentDetailsWithDateForAHSelected(RequestGetAllSumDocumentDetailsWithDateForAHSelectedDto requestGet);
+}

@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.StoreHouseReceiptReturn.Commands.StoreHouseReceiptReturnReject;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceiptReturn.Commands.StoreHouseReceiptReturnReject;
+
+public interface IStoreHouseReceiptReturnRejectService
+{
+    ResultDto StoreHouseReceiptReturnReject(RequestStoreHouseReceiptReturnRejectDto reqFrm);
+}

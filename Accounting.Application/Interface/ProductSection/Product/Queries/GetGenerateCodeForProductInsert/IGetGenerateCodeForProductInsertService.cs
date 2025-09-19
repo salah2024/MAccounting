@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.ProductSection.Product.Queries.GetGenerateCodeForProductInsert;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.Product.Queries.GetGenerateCodeForProductInsert;
+
+public interface IGetGenerateCodeForProductInsertService
+{
+    ResultDto<ResultGetGenerateCodeForProductInsertDto> GetGenerateCodeForProductInsert(RequestGetGenerateCodeForProductInsertDto request);
+}

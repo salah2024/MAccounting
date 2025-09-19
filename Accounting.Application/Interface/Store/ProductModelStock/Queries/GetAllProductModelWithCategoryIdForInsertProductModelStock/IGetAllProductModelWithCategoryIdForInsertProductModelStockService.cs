@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.Store.ProductModelStock.Queries.GetAllProductModelWithCategoryIdForInsertProductModelStock;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.Store.ProductModelStock.Queries.GetAllProductModelWithCategoryIdForInsertProductModelStock;
+
+
+
+public interface IGetAllProductModelWithCategoryIdForInsertProductModelStockService
+{
+    ResultDto<List<ResultGetProductWithCategoryIdForInsertProductModelStockDto>> 
+        GetAllProductModelWithCategoryIdForInsertProductModelStock(RequestGetProductWithCategoryIdForInsertProductModelStockDto Request, string LangId);
+}

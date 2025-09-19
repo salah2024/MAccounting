@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.SellPricesProductModelReceipt.Queries.GetRangesSellPriceForSPPMRWithParentRange;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.SellPricesProductModelReceipt.Queries.GetRangesSellPriceForSPPMRWithParentRange;
+
+
+
+public interface IGetRangesSellPriceForSPPMRWithParentRangeService
+{
+    ResultDto<ResultSellPriceForSPPMRWithParentRangeDto> GetRangesSellPriceForSPPMRWithParentRange(RangesSellPriceForSPPMRWithParentRangeDto Request);
+}

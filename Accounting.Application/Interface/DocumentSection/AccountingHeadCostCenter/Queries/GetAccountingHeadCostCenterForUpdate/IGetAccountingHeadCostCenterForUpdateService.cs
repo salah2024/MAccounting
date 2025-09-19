@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.DocumentSection.AccountingHeadCostCenter.Queries.GetAccountingHeadCostCenterForUpdate;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.AccountingHeadCostCenter.Queries.GetAccountingHeadCostCenterForUpdate;
+
+
+
+public interface IGetAccountingHeadCostCenterForUpdateService
+{
+    ResultDto<ResultGetAccountingHeadCostCenterForUpdateDto> GetAccountingHeadCostCenterForUpdate(RequestGetAccountingHeadCostCenterForUpdateDto request);
+}

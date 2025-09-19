@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.DocumentSection.AccountingHeadRoleDate.Commands.DeleteAccountingHeadRoleDate;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.AccountingHeadRoleDate.Commands.DeleteAccountingHeadRoleDate;
+
+public interface IDeleteAccountingHeadRoleDateService
+{
+    ResultDto DeleteAccountingHeadRoleDate(RequestDeleteAccountingHeadRoleDateDto request);
+}

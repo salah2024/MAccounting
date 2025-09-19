@@ -1,0 +1,18 @@
+﻿using Accounting.Application.Interface.StoreHouseReceiptSection.PropertySubPropertyForPMSHR.Commands.DeletePropertySubPropertyForPMSHR;
+using Accounting.Application.Interface.StoreHouseReceiptSection.PropertySubPropertyForPMSHR.Commands.InsertPropertySubPropertyForPMSHR;
+using Accounting.Application.Interface.StoreHouseReceiptSection.PropertySubPropertyForPMSHR.Commands.UpdatePropertySubPropertyForPMSHR;
+using Accounting.Application.Interface.StoreHouseReceiptSection.PropertySubPropertyForPMSHR.Queries.GetAllPMSHRPropertySubProperty;
+using Accounting.Application.Interface.StoreHouseReceiptSection.PropertySubPropertyForPMSHR.Queries.GetPropertySubPropertyForPMSHR;
+using Accounting.Application.Interface.StoreHouseReceiptSection.PropertySubPropertyForPMSHR.Queries.GetPropertySubPropertyForPMSHRWithId;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.StoreHouseReceipt.PropertySubPropertyForPMSHR;
+
+public interface IPropertySubPropertyForPMSHRFacad
+{
+    IInsertNewPropertySubPropertyForPMSHRService insertNewPropertySubPropertyForPMSHRService { get; }
+    IUpdatePropertySubPropertyForPMSHRService updatePropertySubPropertyForPMSHRService { get; }
+    IDeletePropertySubPropertyForPMSHRService deletePropertySubPropertyForPMSHRService { get; }
+    IGetPropertySubPropertyForPMSHRService getPropertySubPropertyForPMSHRService { get; }
+    IGetPropertySubPropertyForPMSHRWithIdService getPropertySubPropertyForPMSHRWithIdService { get; }
+    IGetAllPMSHRPropertySubPropertyService getAllPMSHRPropertySubPropertyService { get; }
+}

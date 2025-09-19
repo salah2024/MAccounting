@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.DocumentSection.AccountingHeadRole.Queries.GetAccountingHeadRoleForUpdate;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.AccountingHeadRole.Queries.GetAccountingHeadRoleForUpdate;
+
+public interface IGetAccountingHeadRoleForUpdateService
+{
+    ResultDto<ResultGetAccountingHeadRoleForUpdateDto> GetAccountingHeadRoleForUpdate(RequestGetAccountingHeadRoleForUpdateDto request);
+}

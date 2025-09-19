@@ -1,0 +1,9 @@
+﻿using Accounting.Common.Dto;
+using static Accounting.Application.Services.ProductSection.ProductModel.Queries.GetAllProductUnitForProductModel.GetAllProductUnitForProductModelService;
+
+namespace Accounting.Application.Interface.ProductSection.ProductModel.Queries.GetAllProductUnitForProductModel;
+
+public interface IGetAllProductUnitForProductModelService
+{
+    ResultDto<List<ResultGetAllProductUnitForProductModelDto>> GetAllProductUnitForProductModel();
+}

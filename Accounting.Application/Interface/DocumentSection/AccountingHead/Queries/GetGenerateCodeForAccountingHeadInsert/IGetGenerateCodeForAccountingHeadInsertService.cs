@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.DocumentSection.AccountingHead.Queries.GetGenerateCodeForAccountingHeadInsert;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.AccountingHead.Queries.GetGenerateCodeForAccountingHeadInsert;
+
+public interface IGetGenerateCodeForAccountingHeadInsertService
+{
+    public ResultDto<ResultGetGenerateCodeForAccountingHeadDto> GetGenerateCodeForAccountingHeadInsert(RequestGetGenericCodeForAccountingHeadInsertDto request);
+}

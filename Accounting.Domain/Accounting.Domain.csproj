@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="Entities\CostCenter\clsCostCenterItems.cs" />
+		<Compile Remove="Entities\Document\clsAccountGroup.cs" />
+		<Compile Remove="Entities\FunctionsRelatedToTask\clsToolsOnForm.cs" />
+		<Compile Remove="Entities\LanguageManager\clsLanguage.cs" />
+		<Compile Remove="Entities\Product\clsProductModelSize.cs" />
+		<Compile Remove="Entities\SellFactor\clsProductModelSellFactorPropertySubProperty.cs" />
+		<Compile Remove="Entities\SellFactor\clsProductModelSellFactorValues.cs" />
+		<Compile Remove="Entities\SellFactor\clsSellFactorVisitor.cs" />
+		<Compile Remove="Entities\Setting\clsAnswerSetting.cs" />
+		<Compile Remove="Entities\Setting\clsQuestionAnswerSetting.cs" />
+		<Compile Remove="Entities\StoreHouseReceipt\clsSellPricesProductModelPropertySubProperty.cs" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.8" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Entities\Salary\" />
+	</ItemGroup>
+
+</Project>

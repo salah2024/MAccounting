@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.ProductSection.ProductModel.Commands.InsertNewProductModelPropertySubProperty;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.ProductModel.Commands.InsertNewProductModelPropertySubProperty;
+
+
+
+public interface IInsertNewProductModelPropertySubPropertyService
+{
+    ResultDto InsertNewProductModelPropertySubProperty(RequestInsertPropertySubPropertyInProductModelDto request);
+}

@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ProductModelStoreHouseReceiptValues.Queries.GetAllCountRelateUnitBaseForPMSHRV;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceiptValues.Queries.GetAllCountRelateUnitBaseForPMSHRV;
+
+
+
+public interface IGetAllCountRelateUnitBaseForPMSHRVService
+{
+    ResultDto<ResultGetAllCountRelateUnitBaseForPMSHRVDto> GetAllCountRelateUnitBaseForPMSHRV(RequestGetAllCountRelateUnitBaseForPMSHRVDto Request);
+}

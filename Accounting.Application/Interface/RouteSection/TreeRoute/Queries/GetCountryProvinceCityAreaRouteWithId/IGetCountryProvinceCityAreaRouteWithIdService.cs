@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.RouteSection.TreeRoute.Queries.GetCountryProvinceCityAreaRouteWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.RouteSection.TreeRoute.Queries.GetCountryProvinceCityAreaRouteWithId;
+
+public interface IGetCountryProvinceCityAreaRouteWithIdService
+{
+    ResultDto<ResultCountryProvinceCityAreaRouteWithIdDto> GetCountryProvinceCityAreaRouteWithId(RequestGetCountryProvinceCityAreaRouteWithIdDto request);
+}

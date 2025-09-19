@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Services.IraqSection.UserSection.Customer.Queries.GetAllVisitorPlaceInfoForVisitorConstantRoute;
+using Accounting.Application.Services.UserSection.CustomerPlaceInfo.Queries.GetAllVisitorPlaceInfoForVisitorConstantRoute;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.IraqSection.UserSection.CustomerPlaceInfo.Queries.GetAllVisitorPlaceInfoForVisitorPlan;
+
+public interface IGetAllVisitorPlaceInfoForVisitorPlanIraqService
+{
+    Task<ResultDto<List<CustomerForVisitorConstantRouteIraqDto>>> ExecuteAsync(RequestGetAllVisitorPlaceInfoForVisitorConstantRouteIraqDto request);
+}

@@ -1,0 +1,337 @@
+﻿@using Accounting.Application.Services.Store.BascketFavorite.Queries.GetProductModelInBascketWithUserId
+<div class="col-12 col-lg-9">
+    <!-- Choose Address -->
+    <section id="choose-address">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 py-3">
+                    <div class="pb-1 title" translate-key="OrderDeliveryAddress">آدرس تحویل سفارش</div>
+                    <div class="row">
+                        <div class="col-12 col-md-9 pl-0" id="address-detail">
+                            @{
+                                if (Model.Result2 != null)
+                                {
+                                    <div class="p-3 ml-3 mb-2 mb-md-0 ml-md-0 address-to-send">
+                                        <div class="row">
+                                            <div class="col-12 col-md-4"><span> @Model.Result2.FullName </span></div>
+                                            <div class="col-12 col-md-4"><span> @Model.Result2.MobileNumber </span></div>
+                                            @*<div class="col-12 col-md-8"><span translate-key="Receiver"> تحویل گیرنده </span>Model.Result2.FullName | @Model.Result2.MobileNumber</div>*@
+                                        </div>
+                                    </div>
+                                    @foreach (var item in Model.Result2.lstSelfAddress)
+                                    {
+                                        <div class="p-3 ml-3 mb-2 mb-md-0 ml-md-0 address-to-send" onclick="ATSActive('@item.Id','Self',this)">
+                                            <div class="address-title">
+                                                <span id="province-title">@item.CountryProviceCity @item.Area @item.Route</span> ،
+                                                <span id="address">@item.Address</span> ،
+                                                <span translate-key="PostalCode"> کدپستی </span><span>@item.PostalCode </span> ،
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12"></div>
+                                                @*<div class="col-12 col-md-8"><span translate-key="Receiver"> تحویل گیرنده </span>Model.Result2.FullName | @Model.Result2.MobileNumber</div>*@
+                                            </div>
+                                        </div>
+                                    }
+                                    @foreach (var item in Model.Result2.lstPlaceAddress)
+                                    {
+                                        <div class="p-3 ml-3 mb-2 mb-md-0 ml-md-0 address-to-send" onclick="ATSActive('@item.Id','Place',this)">
+                                            <div class="address-title">
+                                                <span id="province-title">@item.CountryProviceCity @item.Area @item.Route</span> ،
+                                                <span id="address">@item.Address</span> ،
+                                                <span translate-key="PostalCode"> کدپستی </span><span> @item.PostalCode </span> ،
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12"></div>
+                                                @*<div class="col-12 col-md-8"><span translate-key="Receiver"> تحویل گیرنده </span>Model.Result2.FullName | @Model.Result2.MobileNumber</div>*@
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                            }
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <div class="row">
+                                @*<div class="col-6 col-md-12 pl-2 px-md-3">
+                                <a href="#"><div class="btn btn-light w-100" translate-key="ChangeAddress">تغییر آدرس</div></a>
+                                </div>*@
+                                <div class="col-6 col-md-12 pr-2 px-md-3">
+                                    <a href="#" onclick="modalShow()"><div class="btn btn-outline-dark mt-0 mt-md-1 w-100" translate-key="AddNewAddress">افزودن آدرس جدید</div></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- /Choose Address -->
+    <!-- Orders List -->
+    <section class="mt-3" id="orders">
+        <div class="container mt-2">
+            <div class="row">
+                <div class="col-12">
+                    <div class="pb-1 title" translate-key="YourOrders">سفارشات شما</div>
+                    <div class="row">
+                        <!-- Order Product Record -->
+                        @{
+                            List<ProductModelForStoreWithUserIdDto> Product = new List<ProductModelForStoreWithUserIdDto>();
+                            if (Model.Result1 == null)
+                            {
+                                <span translate-key="YourBasketIsEmpty" class="col-6 col-sm-4 col-lg-3 px-0">
+                                    سبد شما خالی میباشد
+                                </span>
+
+                            }
+                            else
+                                Product = Model.Result1.lstPM;
+                            decimal AllOff = 0;
+                            decimal AllPrice = 0;
+                        }
+                        @foreach (var item in Product)
+                        {
+                            decimal AllOffItem = 0;
+                            <div class="col-6 col-sm-4 col-lg-3 px-0">
+                                <a href="/ShowProductDetails?Product=@item.AdditionalCode" target="_blank">
+                                    <div class="product-box">
+                                        <div class="image" style="background-image: url('@item.FilePath/@item.FileName')">
+                                            <span class="badge" style="background-color:#1717f3">@item.BrandName</span>
+                                        </div>
+                                        <div class="text-center px-1 px-sm-3">
+                                            <a href="/ShowProductDetails?Product=@item.AdditionalCode" target="_blank"><h2>@item.ProductName / @item.ProductModelName</h2></a>
+                                            @{
+                                                List<string> lstUnits = new List<string>();
+                                                List<long> lstUnitCount = new List<long>();
+                                                var lstPMUs = item.lstProductModelUnitForStoreProductDetails;
+                                                long Count = item.Count;
+                                                if (lstPMUs.Count > 1)
+                                                {
+                                                    //int intFindLevel = 0;
+                                                    for (int j = lstPMUs.Count - 1; j >= 1; j--)
+                                                    {
+                                                        long UnitCount = 1;
+                                                        for (int i = j; i >= 1; i--)
+                                                        {
+                                                            UnitCount *= lstPMUs[i].Count;
+                                                        }
+
+                                                        //if (StockCount > UnitCount)
+                                                        //{
+                                                        //    intFindLevel = lstPMUs[j].Level;
+                                                        //    break;
+                                                        //}
+                                                    }
+
+                                                    for (int j = lstPMUs.Count - 1; j >= 0; j--)
+                                                    {
+                                                        //if (lstPMUs[j].Level <= intFindLevel)
+                                                        //{
+                                                        long UnitCount1 = 1;
+                                                        for (int i = j; i >= 1; i--)
+                                                        {
+                                                            UnitCount1 *= lstPMUs[i].Count;
+                                                        }
+                                                        lstUnitCount.Add(UnitCount1);
+                                                        lstUnits.Add(lstPMUs[j].UnitName);
+
+                                                        //}
+                                                    }
+                                                }
+                                                for (int i = 0; i <= lstUnits.Count - 1; i++)
+                                                {
+                                                    long lngCount = Count / lstUnitCount[i];
+                                                    long lngRemaiCount = Count % lstUnitCount[i];
+                                                    //decimal CalculateOff = 0;
+                                                    //foreach (var off in lstPMUOffs)
+                                                    //{
+                                                    //    if (lstUnits[i] == off.UnitName)
+                                                    //    {
+                                                    //        decimal offValue = off.OffValue;
+                                                    //        decimal storeSellPrice = item.dStoreSellPrice;
+                                                    //        if (off.OffTypeName == "%")
+                                                    //            CalculateOff = (lngCount * lstUnitCount[i] * storeSellPrice) * (offValue / 100);
+                                                    //        else
+                                                    //            CalculateOff = lngCount * lstUnitCount[i] * offValue;
+                                                    //        AllOff += CalculateOff;
+                                                    //        AllOffItem += CalculateOff;
+                                                    //        Off = string.Format("{0:#,###0.#}", off.OffValue);
+                                                    //        OffTypeName = off.OffTypeName;
+                                                    //    }
+                                                    //}
+                                                    <div classclass="col-12 col-md-12 col-lg-12">
+                                                        <div class="row">
+                                                            <div class="number col-5 col-md-2 col-lg-5" style="padding-left: 0px;padding-right: 0px;">
+                                                                <span translate-key="Count">تعداد: @lngCount </span>
+                                                            </div>
+                                                            <div class="col-4 col-md-2 col-lg-4" style="padding-left: 0px;padding-right: 0px;">
+                                                                <span class="unitStyle"> @lstUnits[i]</span>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                    Count = lngRemaiCount;
+                                                }
+
+                                                if (item.Off != null)
+                                                {
+                                                    if (item.Off.lstOffs != null)
+                                                    {
+                                                        var lstPMUOffs = item.Off.lstOffs;
+                                                        List<string> lstOffs = new List<string>();
+                                                        Count = item.Count;
+                                                        var LastLevelUnitCount = lstUnitCount.FirstOrDefault();
+                                                        int counter = 0;
+                                                        decimal CountInOff = 0;
+                                                        decimal CurrentOff = 0;
+                                                        do
+                                                        {
+                                                            CurrentOff = lstPMUOffs[counter].OffValue;
+                                                            CountInOff = lstPMUOffs[counter++].OffValue * LastLevelUnitCount;
+                                                        } while ((CountInOff < Count) && (counter < lstPMUOffs.Count));
+                                                        //0.2*80=16=1%
+                                                        //0.5*80=40=2%
+                                                        //1*80=80=3%
+                                                        //2*80=160=4%
+                                                        //3*80=240
+                                                        AllOffItem = (CurrentOff / 100) * Count * item.dStoreSellPrice;
+                                                        AllOff += AllOffItem;
+                                                        string itemOff = string.Format("{0:#,###0.#}", AllOffItem);
+                                                        if (CurrentOff != 0)
+                                                        {
+                                                            <div class="col-3 col-md-2 col-lg-3" style="padding-left: 0px;padding-right: 0px;">
+                                                                <span class="unitNumStyle"> @CurrentOff @item.Off.lstOffs.FirstOrDefault().OffTypeName</span>
+                                                            </div>
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        </div>
+                                        @{
+                                            decimal dFinalPrice = item.FinalPrice - AllOffItem;
+                                            string strFinalPrice1 = string.Format("{0:#,###0.#}", (long)(dFinalPrice));
+                                        }
+                                        <hr>
+                                        <div class="col-12 col-md-12 col-lg-12">
+                                            <div class="row">
+                                                <div class="col-4 col-md-4 col-lg-4"><span translate-key="Sum">جمع:</span></div>
+                                                <div class="col-8 col-md-8 col-lg-8"><span>@strFinalPrice1 تومان</span></div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-12 col-md-12">
+                                                @for (int i = 0; i <= item.lstPMPS.Count - 1; i++)
+                                                {
+                                                    @*<div class="row mb-2">
+                                            <div class="col-12 col-md-3"><div class="p-2">@item.lstPMPS[i].PropertyName</div></div>
+                                            <div class="col-12 col-md-9 pr-md-0"><div class="p-2">@item.lstPMPS[i].PropertyName</div></div>
+                                            </div>*@
+                                                    <span class="category">
+                                                        <storng>@item.lstPMPS[i].PropertyName : </storng>
+                                                        @item.lstPMPS[i].SubPropertyNames
+                                                    </span>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        }
+                        <!-- /Order Product Record -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- /Orders List -->
+    <!-- Choose Date To Send -->
+    <!-- /Choose Date To Send -->
+</div>
+@{
+    string strAllPrice = "0";
+    string strAllOff = "0";
+    decimal FinalPrice = 0;
+    string strFinalPrice = "0";
+    if (Model.Result1 != null)
+    {
+        AllPrice = Model.Result1.AllPrice;
+        strAllPrice = string.Format("{0:#,###0.#}", (long)(AllPrice));
+        strAllOff = string.Format("{0:#,###0.#}", (long)(AllOff));
+        FinalPrice = Model.Result1.AllPrice - AllOff;
+        strFinalPrice = string.Format("{0:#,###0.#}", (long)(FinalPrice));
+    }
+}
+<div class="col-12 col-lg-3 mt-2 mt-lg-0 pr-3 pr-lg-0">
+    <div id="factor">
+        <div class="container">
+            <div class="row py-2">
+                <div class="col-6">
+                    <span translate-key="SumAllFactor">جمع کل فاکتور:</span>
+                </div>
+                <div class="col-6">
+                    <div>@strAllPrice تومان</div>
+                </div>
+            </div>
+            <div class="row py-2 bg-light">
+                <div class="col-6">
+                    <span translate-key="SumAllOff">جمع تخفیف:</span>
+                </div>
+                <div class="col-6">
+                    <div>@strAllOff تومان</div>
+                </div>
+            </div>
+            <div class="row py-2">
+                <div class="col-6">
+                    <span translate-key="ShippingCost">هزینه ارسال:</span>
+                </div>
+                <div class="col-6">
+                    @*<div class="small">درب منزل با مشتری</div>*@
+                </div>
+            </div>
+            <div class="row py-2" id="total">
+                <div class="col-6">
+                    <span translate-key="AmountPayable">مبلغ قابل پرداخت:</span>
+                </div>
+                <div class="col-6">
+                    <div>@strFinalPrice تومان</div>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="container">
+            <div class="row py-2">
+                <div class="col-12">
+                    <span translate-key="PaymentType">
+                        انتخاب نحوه پرداخت
+                    </span>
+                </div>
+            </div>
+            <div class="row pb-2">
+                <div class="col-12 pb-2">
+                    @*<div class="form-check">
+                    <label class="form-check-label">
+                    <input type="radio" class="form-check-input" name="payment_type" checked>پرداخت آنلاین
+                    </label>
+                    </div>*@
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="radio" class="form-check-input" name="payment_type" checked>ثبت فیش پرداخت/کارت به کارت
+                        </label>
+                    </div>
+                </div>
+                <div class="col-12 pb-2" id="rules">
+                    <div class="form-check">
+                        <label class="form-check-label">
+                            <input type="checkbox" class="form-check-input" name="accept_rules" value="1"><a href="#" target="_blank"><span translate-key="Legal"> قوانین و مقررات </span></a> <span translate-key="AcceptLegal">را خواندم و قبول دارم</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <input onclick="SaveOrder()" type="submit" value="پرداخت و تکمیل خرید" translate-key="PaymentCompletePurchase" class="btn btn-success w-100">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.PropertySubPropertyForPMSHR.Forms;
+using Accounting.Common.Dto;
+using Accounting.Common.Generate.Token;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.PropertySubPropertyForPMSHR.Commands.InsertPropertySubPropertyForPMSHR;
+
+
+
+public interface IInsertNewPropertySubPropertyForPMSHRService
+{
+    ResultDto InsertNewPropertySubPropertyForPMSHR(InsertNewPropertySubPropertyForPMSHRFrm reqFrm, ResultGetTokenDto resultGetTokenDto);
+}

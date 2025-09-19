@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Commands.DeleteProductModelStoreHouseReceipt;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Commands.DeleteProductModelStoreHouseReceipt;
+
+
+
+public interface IDeleteProductModelStoreHouseReceiptService
+{
+    Task<ResultDto> DeleteProductModelStoreHouseReceipt(RequestDeleteProductModelStoreHouseReceiptDto request);
+}

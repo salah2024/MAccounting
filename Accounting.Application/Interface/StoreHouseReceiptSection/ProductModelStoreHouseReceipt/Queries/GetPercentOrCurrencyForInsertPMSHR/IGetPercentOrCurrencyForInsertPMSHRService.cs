@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetPercentOrCurrencyForInsertPMSHR;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.ProductModelStoreHouseReceipt.Queries.GetPercentOrCurrencyForInsertPMSHR;
+
+public interface IGetPercentOrCurrencyForInsertPMSHRService
+{
+    ResultDto<List<ResultGetPercentOrCurrencyForInsertPMSHRDto>> GetPercentOrCurrencyForInsertPMSHR();
+}

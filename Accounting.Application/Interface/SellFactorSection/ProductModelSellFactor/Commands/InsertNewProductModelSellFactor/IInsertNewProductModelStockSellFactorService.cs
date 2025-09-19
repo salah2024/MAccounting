@@ -1,0 +1,10 @@
+﻿using Accounting.Application.Services.SellFactorSection.ProductModelSellFactor.Commands.InsertNewProductModelStockSellFactor;
+using Accounting.Application.Services.SellFactorSection.ProductModelSellFactor.Forms;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Commands.InsertNewProductModelSellFactor;
+
+public interface IInsertNewProductModelStockSellFactorService
+{
+    Task<ResultDto<ResultInsertNewProductModelStockSellFactorDto>> InsertNewProductModelStockSellFactor(InsertNewProductModelSellFactorFrm request);
+}

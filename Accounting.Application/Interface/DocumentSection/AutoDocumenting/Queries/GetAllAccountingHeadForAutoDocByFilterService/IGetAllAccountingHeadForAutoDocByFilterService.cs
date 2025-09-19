@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.DocumentSection.AutoDocumenting.Queries.GetAllAccountingHeadForAutoDocByFilter;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.AutoDocumenting.Queries.GetAllAccountingHeadForAutoDocByFilterService;
+
+public interface IGetAllAccountingHeadForAutoDocByFilterService
+{
+    ResultDto<List<ResultGetAllAutoDocumentingTypeDto>> GetAllAccountingHeadForAutoDocByFilter(RequestGetAllAutoDocumentingTypeDto Request);
+}

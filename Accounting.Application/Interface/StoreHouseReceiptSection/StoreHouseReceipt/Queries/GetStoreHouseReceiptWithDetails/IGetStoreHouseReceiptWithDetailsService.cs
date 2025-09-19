@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetStoreHouseReceiptWithDetails;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.StoreHouseReceiptSection.StoreHouseReceipt.Queries.GetStoreHouseReceiptWithDetails;
+
+public interface IGetStoreHouseReceiptWithDetailsService
+{
+    ResultDto<ResultStoreHouseReceiptWithDetailsDto> GetStoreHouseReceiptWithDetails(RequestStoreHouseReceiptWithDetailsDto Request);
+}

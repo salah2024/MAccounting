@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.SellFactorSection.ProductModelSellFactor.Queries.GetProductModelSellFactorWithId;
+using Accounting.Common.Dto;
+using Accounting.Common.Generate.Token;
+
+namespace Accounting.Application.Interface.SellFactorSection.ProductModelSellFactor.Queries.GetProductModelSellFactorWithId;
+
+
+
+public interface IGetProductModelSellFactorWithIdService
+{
+    ResultDto<ResultGetProductModelSellFactorWithIdDto> GetProductModelSellFactorWithId(RequestGetProductModelSellFactorWithIdDto Request);
+}

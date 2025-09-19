@@ -1,0 +1,9 @@
+﻿using Accounting.Common.Dto;
+using Accounting.Application.Services.AccountingHeadSection.AccountingHeadTranslate.Queries.GetAccountingHeadTranslateWithId;
+
+namespace Accounting.Application.Interface.AccountingHeadSection.AccountingHeadTranslate.Queries.GetAccountingHeadTranslateWithId;
+
+public interface IGetAccountingHeadTranslateWithIdService
+{
+    ResultDto<ResultGetAccountingHeadTranslateWithIdDto> GetAccountingHeadTranslateWithId(RequestGetAccountingHeadTranslateWithIdDto Request);
+}

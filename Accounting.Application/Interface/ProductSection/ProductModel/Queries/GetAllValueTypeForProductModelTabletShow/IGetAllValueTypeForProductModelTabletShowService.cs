@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.ProductSection.ProductModel.Queries.GetAllValueTypeForProductModelTabletShow;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.ProductModel.Queries.GetAllValueTypeForProductModelTabletShow;
+
+public interface IGetAllValueTypeForProductModelTabletShowService
+{
+    ResultDto<List<ResultGetAllValueTypeForProductModelTabletShowDto>> GetAllValueTypeForProductModelTabletShow();
+}

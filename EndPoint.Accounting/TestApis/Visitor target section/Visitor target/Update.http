@@ -1,0 +1,19 @@
+// Update visitor target
+PUT {{HostAddress}}/VisitorTarget
+Content-Type: application/json
+Authorization: {{UserToken}}
+
+{
+    "visitorTargetId": "1a5195c5-f308-464d-866b-90efa2f204ca",
+    "products": [
+        {
+            "productModelId": "A9156EF2-5D2D-4D0F-9CA8-A68F756AEAB0",
+            "targetDetails": [
+                {
+                  "unitId": "FB55901D-82E0-44D1-9A67-82C3549A266F",
+                  "volumeTarget": 2
+                }
+            ]
+        }
+    ]
+}

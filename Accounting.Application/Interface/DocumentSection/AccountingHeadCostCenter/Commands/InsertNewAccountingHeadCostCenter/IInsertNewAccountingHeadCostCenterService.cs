@@ -1,0 +1,12 @@
+﻿using Accounting.Application.Services.DocumentSection.AccountingHeadCostCenter.Commands.InsertNewAccountingHeadCostCenter;
+using Accounting.Application.Services.DocumentSection.AccountingHeadCostCenter.Forms;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.AccountingHeadCostCenter.Commands.InsertNewAccountingHeadCostCenter;
+
+
+
+public interface IInsertNewAccountingHeadCostCenterService
+{
+    ResultDto<ResultInsertNewAccountingHeadCostCenterService> InsertNewAccountingHeadCostCenter(NewAccountingHeadCostCenterFrm request);
+}

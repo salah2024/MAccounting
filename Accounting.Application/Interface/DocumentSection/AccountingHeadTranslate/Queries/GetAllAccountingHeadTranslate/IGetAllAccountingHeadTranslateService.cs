@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.DocumentSection.AccountingHeadTranslate.Queries.GetAllAccountingHeadTranslate;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.AccountingHeadSection.AccountingHeadTranslate.Queries.GetAllAccountingHeadTranslate;
+
+public interface IGetAllAccountingHeadTranslateService
+{
+    ResultDto<List<ResultGetAllAccountingHeadTranslateDto>> GetAllAccountingHeadTranslate(RequestGetAllAccountingHeadTranslateDto Request);
+}

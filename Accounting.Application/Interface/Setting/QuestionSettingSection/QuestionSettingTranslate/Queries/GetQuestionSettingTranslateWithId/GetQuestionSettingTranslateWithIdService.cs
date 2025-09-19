@@ -1,0 +1,9 @@
+﻿using Accounting.Common.Dto;
+using Accounting.Application.Services.Setting.QuestionSettingSection.Queries.QuestionSettingTranslate.Queries.GetQuestionSettingTranslateWithId;
+
+namespace Accounting.Application.Interface.BaseInfoSection.QuestionSettingTranslate.Queries.GetQuestionSettingTranslateWithId;
+
+public interface IGetQuestionSettingTranslateWithIdService
+{
+    ResultDto<ResultGetQuestionSettingTranslateWithIdDto> GetQuestionSettingTranslateWithId(RequestGetQuestionSettingTranslateWithIdDto Request);
+}

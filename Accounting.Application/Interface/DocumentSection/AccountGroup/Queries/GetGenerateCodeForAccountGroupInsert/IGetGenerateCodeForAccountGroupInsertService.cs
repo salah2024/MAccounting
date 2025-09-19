@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.DocumentSection.AccountGroup.Queries.GetGenerateCodeForAccountGroupInsert;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.AccountGroup.Queries.GetGenerateCodeForAccountGroupInsert;
+
+public interface IGetGenerateCodeForAccountGroupInsertService
+{
+    ResultDto<ResultGetGenerateCodeForAccountGroupInsertDto> GetGenerateCodeForAccountGroupInsert();
+}

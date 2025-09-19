@@ -1,0 +1,435 @@
+﻿<script src="/assets/js/jquery.min.js"></script>
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/plugins/fontawesome/js/all.min.js"></script>
+<script src="/assets/plugins/aos-master/dist/aos.js"></script>
+<script src="/assets/js/droopmenu.js"></script>
+<script src="/assets/js/nouislider.min.js"></script>
+<script src="/assets/js/pagination.js"></script>
+
+<script src="/assets/js/owl.carousel.min.js"></script>
+<script src="/assets/js/nav-tabs.js"></script>
+<script src="/assets/js/swiper-bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.3/photoswipe.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/4.1.3/photoswipe-ui-default.min.js"></script>
+<script src="/assets/js/product-gallery.js"></script>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="/assets/js/scripts.js"></script>
+<script src="/assets/JSTree/dist/jstree.min.js"></script>
+
+<script>
+    window.addEventListener("load", (event) => {
+        GetAllMenu(CurrentLang);
+        GetAllKeyForTranslate(CurrentLang);
+    });
+
+    function setActiveLang(Lang, Obj) {
+        localStorage.setItem("ActiveLang", Lang);
+        OldObj = $('.spanLangActive');
+        OldObj.removeClass('spanLangActive');
+        OldObj.addClass('spanLang');
+        $('#hdfCurrentLangId').val(Lang);
+        GetAllKeyForTranslate(Lang);
+        GetAllMenu(Lang);
+        GetBrnds(Lang);
+        GetGuilds(Lang);
+        //$(Obj).addClass('spanLangActive');
+        //$(Obj).removeClass('spanLang');
+        //switch(Lang){
+        //    case 'Ku':{
+        //        GetAllKeyForTranslate('ku-IR');
+        //        break;
+        //    }
+        //    case 'Fa':{
+        //        GetAllKeyForTranslate('fa-IR');
+        //        break;
+        //    }
+        //    case 'Ar':{
+        //        GetAllKeyForTranslate('ar-IQ');
+        //        break;
+        //    }
+        //}
+    }
+
+    function GetAllMenu(langId) {
+        $.ajax({
+            type: "POST",
+            url: "Home/GetAllMenu",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                LangId: langId
+            }),
+            success: function (response) {
+                $('#divMenu').html(response);
+                $('#divWaiting').hide();
+                $('.droopmenu-navbar').droopmenu({
+                    dmArrow: true,
+                    dmArrowDirection: 'dmarrowdown'
+                });
+            },
+            error: function (response) {
+                $('#divWaiting').hide();
+            }
+        });
+    }
+
+    function GetBrnds(langId) {
+        $.ajax({
+            type: "POST",
+            url: "Home/GetAllBrand",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                LangName: langId
+            }),
+            success: function (response) {
+                $('#divBrand').html(response);
+                $('#divWaiting').hide();
+            },
+            error: function (response) {
+                $('#divWaiting').hide();
+            }
+        });
+    }
+    function GetGuilds(langId) {
+        $.ajax({
+            type: "POST",
+            url: "Home/GetAllGuild",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                LangName: langId
+            }),
+            success: function (response) {
+                $('#divGuild').html(response);
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+    function ShowProductDetails(langId) {
+        AdditionalCode = $('#hdfAdditionalCode').val();
+        $.ajax({
+            type: "POST",
+            url: "ShowProductDetails/ShowDetails",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                AdditionalCode: AdditionalCode,
+                LangName: langId
+            }),
+            success: function (response) {
+                $('#divProductDetails').html(response);
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+    function GetAllKeyForTranslate(To) {
+        switch (To) {
+            case "Ku":
+            case "ku-IR":
+                $('#Langku-IR').addClass('spanLangActive');
+                $('#Langku-IR').removeClass('spanLang');
+                To = "ku-IR";
+                break;
+
+            case "Fa":
+            case "fa-IR":
+                $('#Langfa-IR').addClass('spanLangActive');
+                $('#Langfa-IR').removeClass('spanLang');
+                To = "fa-IR";
+                break;
+
+            case 'Ar':
+            case 'ar-IQ':
+                $('#Langar-IQ').addClass('spanLangActive');
+                $('#Langar-IQ').removeClass('spanLang');
+                To = "ar-IQ";
+                break;
+
+        }
+
+        lst = [];
+        $('[translate-key]').each(function () {
+            a = this.getAttribute("translate-key");
+            lst.push(a);
+        });
+        $.ajax({
+            type: "POST",
+            url: "Home/GetTranslate",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                ToLang: To,
+                lstKeys: lst
+            }),
+            success: function (response) {
+                $('#divWaiting').hide();
+
+                data = response.data;
+                for (var i = 0; i <= data.length - 1; i++) {
+                    KeyName = data[i].languageKeyName;
+                    equal = data[i].equal;
+                    $('[translate-key]').each(function () {
+                        if (this.getAttribute("translate-key") == KeyName) {
+                            $(this).html(' ' + equal);
+                        }
+                    });
+                }
+                data.each(function () {
+                    KeyName = this.languageKeyName;
+                    equal = this.equal;
+                    $('[translate-key]').each(function () {
+                        if (this.getAttribute("translate-key") == KeyName) {
+                            this.setAttribute("translate-key", equal);
+                        }
+                    });
+                });
+
+            },
+            error: function (response) {
+                $('#divWaiting').hide();
+            }
+        });
+    }
+
+    function numberWithCommas(x) {
+        return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    function getQueryParams(url) {
+        const paramArr = url.slice(url.indexOf('?') + 1).split('&');
+        return paramArr;
+    }
+
+    var typingTimer;                //timer identifier
+    var doneTypingInterval = 500;  //time in ms, 0.5 seconds
+    var $input = $('#inSearch');
+
+    //on keyup, start the countdown
+    $input.on('keyup', function () {
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(doneTyping, doneTypingInterval);
+    });
+
+    //on keydown, clear the countdown
+    $input.on('keydown', function () {
+        clearTimeout(typingTimer);
+    });
+
+    //user is "finished typing," do something
+    function doneTyping() {
+        //do something
+        Search();
+    }
+
+    $('body').click(function (event) {
+        if (event.target.className != "mySwiper" && event.target.id != "divShowResultSearch" && event.target.id != "inSearch" &&
+            event.target.id != "btnPrev" && event.target.id != "btnNext") {
+            $('#divShowResultSearch').hide();
+            $('#inSearch').val('');
+        }
+    });
+
+
+    function Search() {
+        var $input = $('#inSearch').val();
+        var LangName = $('#hdfCurrentLangId').val();
+        if ($input.length > 1) {
+            $.ajax({
+                type: "POST",
+                url: "Search/GetCategoriesInSearch",
+                contentType: "application/json; charset=utf-8",
+                async: false,
+                data: JSON.stringify({
+                    Name: $input,
+                    LangName: LangName,
+                }),
+                success: function (response) {
+                    $('#divShowResultSearch').show();
+                    $('#divShowResultSearch').html(response);
+
+                    showSlides(1, 0);
+                    showSlides(1, 1);
+                },
+                error: function (response) {
+                }
+            });
+        }
+        else
+            $('#divShowResultSearch').hide();
+    }
+
+    var slideIndex = [1, 1];
+    var slideId = ["mySlides1", "mySlides1"]
+
+    function plusSlides(n, no) {
+        showSlides(slideIndex[no] += n, no);
+    }
+
+    function showSlides(n, no) {
+        var i;
+        var x = document.getElementsByClassName(slideId[no]);
+        if (n > x.length) { slideIndex[no] = 1 }
+        if (n < 1) { slideIndex[no] = x.length }
+        for (i = 0; i < x.length; i++) {
+            x[i].style.display = "none";
+        }
+        x[slideIndex[no] - 1].style.display = "block";
+    }
+
+
+    function LoadDataClick(Obj, CurrentPage, PageSize) {
+        //var CategoryId = $('#hdfCategory').val();
+        //var PageSize = $('#hdfPageSize').val();
+        var CategoryId = "";
+        switch (Obj) {
+            case "Tab1":
+                {
+                    CategoryId = $('#hdfBestSelling_Tab1').val();//"0C1586F5-25BD-4260-8A15-3D054756A6AF";
+                    $('#hdfCategory').val(CategoryId);
+                    break;
+                }
+            case "Tab2":
+                {
+                    CategoryId = $('#hdfBestSelling_Tab2').val();//"16dcf033-68a9-47a3-ae08-0e15cf004f44";
+                    $('#hdfCategory').val(CategoryId);
+                    break;
+                }
+            case "Tab3":
+                {
+                    CategoryId = $('#hdfBestSelling_Tab3').val();//"368abaca-253e-4ae8-9ea1-9665408abb76";
+                    $('#hdfCategory').val(CategoryId);
+                    break;
+                }
+            case "Tab4":
+                {
+                    CategoryId = $('#hdfBestSelling_Tab4').val();//"f63667fe-4bc6-44ba-9c1a-57655eb2064d";
+                    $('#hdfCategory').val(CategoryId);
+                    break;
+                }
+            case "Featured":
+                {
+                    CategoryId = $('#hdfTab1').val();//"e18802f3-5d67-4b50-9caa-feda2f293af8";
+                    $('#hdfCategory').val(CategoryId);
+                    break;
+                }
+            case "OnSale":
+                {
+                    CategoryId = $('#hdfTab2').val();//"0e2a5cd3-8091-4b34-9162-546f2ab99e7d";
+                    $('#hdfCategory').val(CategoryId);
+                    break;
+                }
+            case "MostVisited":
+                {
+                    CategoryId = $('#hdfTab3').val();//"f8ed44d1-bce5-4441-87c9-ca3c6419a920";
+                    $('#hdfCategory').val(CategoryId);
+                    break;
+                }
+        }
+        GetData(CategoryId, CurrentPage, PageSize, Obj);
+    }
+
+    function GetData(CategoryId, CurrentPage, PageSize, Tab) {
+        CurrentLang = $('#hdfCurrentLangId').val();
+        CurrentLang = localStorage.getItem("ActiveLang");
+        if (CurrentLang == null) {
+            CurrentLang = CurrentLangId;
+        }
+        $.ajax({
+            type: "POST",
+            url: "Home/IndexVC",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                CategoryId: CategoryId,
+                ProductId: null,
+                MinPrice: null,
+                MaxPrice: null,
+                Filter: null,
+                Page: CurrentPage,
+                PageSize: PageSize,
+                LangName: CurrentLang
+
+            }),
+            success: function (response) {
+                $('#' + Tab).html(response);
+            },
+            error: function (response) {
+            }
+        });
+    }
+
+    function TodaySpecialProduct(CategoryId, CurrentPage, PageSize) {
+        CurrentLangId = $('#hdfCurrentLangId').val();
+        $.ajax({
+            type: "POST",
+            url: "Home/TodaySpecialProduct",
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                CategoryId: CategoryId,
+                ProductId: null,
+                MinPrice: null,
+                MaxPrice: null,
+                Filter: null,
+                Page: CurrentPage,
+                PageSize: PageSize,
+                LangName: CurrentLangId
+
+            }),
+            success: function (response) {
+                $('#offRight').html(response);
+            },
+            error: function (response) {
+            }
+        });
+    }
+    function ChPage(CurrentPage, Type) {
+        CurrentLangId = $('#hdfCurrentLangId').val();
+        var Url = Type == "1" ? "Home/IndexVC" : "Home/ShowProductModelList";
+
+        onlyAvailable = $('#only-available').is(':checked');
+        if ($('#hdfSetLimitPrice').val() == 'true') {
+            priceRangeFrom = $('#hdfMinPrice').val() == "" ? null : $('#hdfMinPrice').val();
+            priceRangeTo = $('#hdfMaxPrice').val() == "" ? null : $('#hdfMaxPrice').val();
+        }
+        else {
+            priceRangeFrom = null;
+            priceRangeTo = null;
+        }
+        var CategoryId = $('#hdfCategory').val() == "" ? null : $('#hdfCategory').val();
+        var BrandId = $('#hdfBrand').val() == "" ? null : $('#hdfBrand').val();
+        var GuildId = $('#hdfGuild').val() == "" ? null : $('#hdfGuild').val();
+        var PageSize = $('#hdfPageSize').val();
+        $.ajax({
+            type: "POST",
+            url: Url,
+            contentType: "application/json; charset=utf-8",
+            async: false,
+            data: JSON.stringify({
+                CategoryId: CategoryId,
+                ProductId: null,
+                BrandId: BrandId,
+                GuildId: GuildId,
+                MinPrice: priceRangeFrom,
+                MaxPrice: priceRangeTo,
+                Filter: null,
+                Page: CurrentPage,
+                PageSize: PageSize,
+                OnlyAvailable: onlyAvailable,
+                LangName: CurrentLang
+            }),
+            success: function (response) {
+                $('#divPro').html(response);
+            },
+            error: function (response) {
+            }
+        });
+    }
+</script>
+
+

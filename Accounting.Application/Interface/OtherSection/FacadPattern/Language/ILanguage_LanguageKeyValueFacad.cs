@@ -1,0 +1,18 @@
+﻿using Accounting.Application.Interface.LanguageSection.Language_LanguageKeyValue.Commands.NewLanguage_LanguageKeyValue;
+using Accounting.Application.Interface.LanguageSection.Language_LanguageKeyValue.Queries.GetLanguageAndLanguageKeyValueEqualAll;
+using Accounting.Application.Interface.LanguageSection.Language_LanguageKeyValue.Commands.UpdateLanguage_LanguageKeyValue;
+using Accounting.Application.Interface.LanguageSection.Language_LanguageKeyValue.Queries.GetLanguageAndLanguageKeyValueEqualWithId;
+using Accounting.Application.Interface.LanguageSection.Language_LanguageKeyValue.Queries.GetLanguageAndLanguageKeyValueEqualWithLanguageId;
+using Accounting.Application.Interface.LanguageSection.Language_LanguageKeyValue.Queries.GetLanguageAndLanguageKeyValueEqualWithLanguageName;
+
+namespace Accounting.Application.Interface.OtherSection.FacadPattern.Language;
+
+public interface ILanguage_LanguageKeyValueFacad
+{
+    IInsertNewLanguage_LanguageKeyValueService insertNewLanguage_LanguageKeyValueService { get; }
+    IGetLanguageAndLanguageKeyValueEqualAllService getLanguageAndLanguageKeyValueEqualAllService { get; }
+    IGetLanguageAndLanguageKeyValueEqualWithLanguageIdService getLanguageAndLanguageKeyValueEqualWithLanguageIdService { get; }
+    IGetLanguageAndLanguageKeyValueEqualWithLanguageNameService getLanguageAndLanguageKeyValueEqualWithLanguageNameService { get; }
+    IUpdateLanguage_LanguageKeyValueService updateLanguage_languageKeyValueService { get; }
+    IGetLanguageAndLanguageKeyValueEqualWithIdService getLanguageAndLanguageKeyValueEqualWithIdService { get; }
+}

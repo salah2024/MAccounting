@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Services.DocumentSection.DocumentDetailsFiles.Queries.GetDocumentDetailsFilesWithId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.DocumentSection.DocumentDetailsFiles.Queries.GetDocumentDetailsFilesWithId;
+
+public interface IGetDocumentDetailsFilesWithIdService
+{
+    ResultDto<ResultDocumentDetailsFilesWithIdDto> GetDocumentDetailsFilesWithId(RequestDocumentDetailsFilesWithIdDto Request);
+}

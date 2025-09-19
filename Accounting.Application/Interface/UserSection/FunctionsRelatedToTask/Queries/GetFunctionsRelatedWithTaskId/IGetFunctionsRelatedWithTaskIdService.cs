@@ -1,0 +1,9 @@
+﻿using Accounting.Application.Service.UserSection.FunctionsRelatedToTask.Queries.GetFunctionsRelatedWithTaskId;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.UserSection.FunctionsRelatedToTask.Queries.GetFunctionsRelatedWithTaskId;
+
+public interface IGetFunctionsRelatedWithTaskIdService
+{
+    ResultDto<List<ResultGetFunctionsRelatedWithTaskIdDto>> GetFunctionsRelatedWithTaskId(RequestGetFunctionsRelatedWithTaskIdDto request);
+}

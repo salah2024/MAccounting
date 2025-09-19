@@ -1,0 +1,11 @@
+﻿using Accounting.Application.Services.Setting.QuestionSettingSection.Queries.QuestionSettingTranslate.Queries.GetAllLanguageForQuestionSettingTranslate;
+using Accounting.Common.Dto;
+
+namespace Accounting.Application.Interface.ProductSection.QuestionSettingTranslate.Queries.GetAllLanguageForQuestionSettingTranslate;
+
+
+
+public interface IGetAllLanguageForQuestionSettingTranslateService
+{
+    ResultDto<List<ResultGetAllLanguageForQuestionSettingTranslateDto>> GetAllLanguageForQuestionSettingTranslate();
+}
